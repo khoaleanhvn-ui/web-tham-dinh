@@ -9,6 +9,7 @@ import { BoCheDuLieuCaNhan } from '../nghiep-vu/ai/BoCheDuLieuCaNhan.js';
 import { KhoPhienRaSoat } from '../nghiep-vu/kho/KhoPhienRaSoat.js';
 import { KhoCauHinh } from '../nghiep-vu/kho/KhoCauHinh.js';
 import { KhoMauVanBan } from '../nghiep-vu/kho/KhoMauVanBan.js';
+import { KhoThuVienVanBan } from '../nghiep-vu/kho/KhoThuVienVanBan.js';
 import { BoSoanThao } from '../nghiep-vu/noi-dung/BoSoanThao.js';
 
 /**
@@ -21,6 +22,7 @@ export class DichVuTroLy extends DichVuCoSo {
     this.khoPhien = new KhoPhienRaSoat(kho);
     this.khoCauHinh = new KhoCauHinh(kho);
     this.khoMau = new KhoMauVanBan(kho, boChua.Lay('khoTinh'));
+    this.khoThuVien = new KhoThuVienVanBan(kho, boChua.Lay('khoTinh'));
   }
 
   get boChon() { return this.boChua.Lay('boChonTroLy'); }
@@ -180,7 +182,9 @@ export class DichVuTroLy extends DichVuCoSo {
       ra.soDoanDuThao = dl.duThao ? dl.duThao.doan.length : 0;
     } else {
       const maBamHienTai = await DichVuTroLy.MaBam(dt, Object.keys(goi.maBamDoan || {}).map(Number));
-      const kq = BoTiepNhanKetQuaAI.TiepNhan(dt.phien, goi, ketQua, { cauHinh: await this.khoCauHinh.Doc(), maBamHienTai });
+      const kq = BoTiepNhanKetQuaAI.TiepNhan(dt.phien, goi, ketQua, {
+        cauHinh: await this.khoCauHinh.Doc(), maBamHienTai, ngay: this.dongHo.LayNgayVn(), thuVien: await this.khoThuVien.TatCa(),
+      });
       Object.assign(ra, { soSuaDoi: kq.soSuaDoi, soDeXuat: kq.soDeXuat, soMucChuyenDeXuat: kq.soMucChuyenDeXuat, soPhepTinh: kq.soPhepTinh });
       ra.canhBao.push(...kq.canhBao);
       ra.conCho = BoTiepNhanKetQuaAI.DanhDauDaNhan(dt.phien, goi.maGoi);

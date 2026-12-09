@@ -20,7 +20,7 @@ export class BoTiepNhanKetQuaAI {
    * @param {PhienRaSoat} phien
    * @param {object} goi GoiLenhAI đã lưu trong phiên (maGoi, phan, cacPhanViec, maBamDoan, bangThay)
    * @param {object} ketQua khối `ketQua` câu trả lời AI
-   * @param {{cauHinh:object, maBamHienTai:Record<string,string>}} nguCanh
+   * @param {{cauHinh:object, maBamHienTai:Record<string,string>, ngay?:string, thuVien?:object[]}} nguCanh ngay dd/mm/yyyy ghi vào nhãn nguồn
    * @returns {{soSuaDoi:number, soDeXuat:number, soPhepTinh:number, soMucChuyenDeXuat:number, canhBao:string[], cacMaLoi:object[]}}
    */
   static TiepNhan(phien, goi, ketQua, nguCanh) {
@@ -28,7 +28,8 @@ export class BoTiepNhanKetQuaAI {
     const canhBao = [];
     const cacMaLoi = [];
     const lech = BoKiemNeo.SoMaBam(goi.maBamDoan, nguCanh.maBamHienTai);
-    if (lech.length) canhBao.push(`Chữ của ${lech.length} đoạn đã khác lúc tạo gói (đoạn ${lech.slice(0, 5).join(', ')}…); các mục ở đó được kiểm lại neo.`);
+    const doanLech = new Set(lech);
+    if (lech.length) canhBao.push(`Chữ của ${lech.length} đoạn đã khác lúc tạo gói (đoạn ${lech.slice(0, 5).join(', ')}…); chỗ sửa ở đó được chuyển thành đề xuất.`);
     const boNguon = new BoKiemTraNguon(nguCanh.cauHinh.nguon_tra_cuu);
     const soLe = Number(nguCanh.cauHinh.lam_tron_so_le ?? 2);
     let soSuaDoi = 0;
@@ -42,21 +43,38 @@ export class BoTiepNhanKetQuaAI {
     const KhoangDaCo = (doan) => phien.duLieu.muc
       .filter((m) => m.loai === 'sua_doi' && m.trangThai !== 'Bo' && m.duLieu.doan === doan)
       .map((m) => BoKiemNeo.KhoangSuaDoi(m.duLieu, Chu(doan))).filter(Boolean);
+    // AC-14 (L-002): sửa đổi không áp được thì chuyển thành đề xuất kèm ghi chú, không bỏ mất
+    const ChuyenDeXuat = (s, buoc, lyDo, giuNeo) => {
+      ThemDeXuat({
+        doan: Chu(s.doan) === null ? null : s.doan, neo: giuNeo ? s.cu || s.chen_sau : undefined, lan: giuNeo ? s.lan : undefined,
+        nhom: s.nhom || 'Chính tả', muc_do: 'Góp ý',
+        van_de: `AI đề nghị sửa “${s.cu || s.chen_sau || ''}” → “${s.moi || ''}”${s.ly_do ? ` (${s.ly_do})` : ''} nhưng ${lyDo} – chưa áp vào văn bản.`,
+        de_xuat: s.moi || '',
+      }, buoc);
+      soMucChuyenDeXuat += 1;
+    };
     const ThemSuaDoi = (s, buoc, nhanMuc) => {
       const text = Chu(s.doan);
-      if (text === null) { canhBao.push(`${nhanMuc}: không có đoạn ${s.doan}.`); cacMaLoi.push({ muc: nhanMuc, ma: 'E_KHONG_TIM_THAY_NEO' }); return; }
+      if (text === null) {
+        canhBao.push(`${nhanMuc}: không có đoạn ${s.doan} – chuyển thành đề xuất.`);
+        cacMaLoi.push({ muc: nhanMuc, ma: 'E_KHONG_TIM_THAY_NEO' });
+        ChuyenDeXuat(s, buoc, `không có đoạn ${s.doan}`, false);
+        return;
+      }
+      if (doanLech.has(s.doan)) {
+        ChuyenDeXuat(s, buoc, `chữ đoạn ${s.doan} đã khác lúc tạo gói`, false);
+        return;
+      }
       const khoang = BoKiemNeo.KhoangSuaDoi(s, text);
       if (!khoang) {
-        canhBao.push(`${nhanMuc}: không thấy “${s.cu || s.chen_sau}” ở đoạn ${s.doan} – bỏ qua.`);
+        const lan = BoKiemNeo.ChuanLan(s.lan);
+        canhBao.push(`${nhanMuc}: không thấy “${s.cu || s.chen_sau}” ở đoạn ${s.doan}${lan > 1 ? ` (lần thứ ${lan})` : ''} – chuyển thành đề xuất.`);
         cacMaLoi.push({ muc: nhanMuc, ma: 'E_KHONG_TIM_THAY_NEO' });
+        ChuyenDeXuat(s, buoc, `không thấy chữ đó ở đoạn ${s.doan}${lan > 1 ? ` (lần thứ ${lan})` : ''}`, false);
         return;
       }
       if (KhoangDaCo(s.doan).some((k) => BoKiemNeo.ChongLan(k, khoang))) {
-        ThemDeXuat({
-          doan: s.doan, neo: s.cu || s.chen_sau, lan: s.lan, nhom: s.nhom || 'Chính tả', muc_do: 'Góp ý',
-          van_de: `AI đề nghị sửa “${s.cu || ''}” → “${s.moi || ''}” (${s.ly_do || ''}) nhưng trùng chỗ đã sửa.`, de_xuat: s.moi || '',
-        }, buoc);
-        soMucChuyenDeXuat += 1;
+        ChuyenDeXuat(s, buoc, 'trùng chỗ đã sửa', true);
         return;
       }
       const duLieu = { doan: s.doan, cu: s.cu, moi: s.moi ?? '', lan: s.lan, nhom: s.nhom, ly_do: s.ly_do };
@@ -82,7 +100,7 @@ export class BoTiepNhanKetQuaAI {
         }
       }
       if (d.nhom === 'Pháp lý' || d0.nguon) {
-        const nhan = boNguon.GanNhan(d);
+        const nhan = boNguon.GanNhan(d, { ngay: nguCanh.ngay, thuVien: nguCanh.thuVien });
         if (!nhan.hopLe) { canhBao.push(nhan.canhBao); cacMaLoi.push({ muc: `de_xuat[${k}]`, ma: 'E_THIEU_NGUON' }); }
       }
       ThemDeXuat(d);
