@@ -6,7 +6,7 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 
 | Cổng | Sau lệnh | Nội dung nghiệm thu | Trạng thái |
 |---|---|---|---|
-| G1 | Lệnh 1 (chặng 0, 1A) | Kết quả phép thử S1–S3; chốt QĐ-20 trở đi | Đang làm Lệnh 1 |
+| G1 | Lệnh 1 (chặng 0, 1A) | Kết quả phép thử S1–S3; chốt QĐ-20 trở đi | **Chờ nghiệm thu** (Lệnh 1 xong 09/12/2026) |
 | G2 | Lệnh 2 (chặng 1B, 2, 3) | AC-01, 02, 03, 07, 09 | Chưa tới |
 | G3 | Lệnh 3 (chặng 4) – MVP-1 | AC-04, 05, 08, 12, 13, 14, 15, 17, 18, 20 | Chưa tới |
 | G4 | Lệnh 4, sau chặng 5 – MVP | AC-05, 06, 07, 10, 11, 16, 19, 21 | Chưa tới |
@@ -18,18 +18,19 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 
 ## Đang làm
 
-- Lệnh 1 – chặng 1A: trang phép thử S1, S2, S3; phiếu thử.
+- Lệnh 1 xong (chặng 0, 1A). Dừng, chờ cổng G1: người dùng làm `docs/phieu-thu-nghiem-1a.md`, luồng 1 đăng artifact S3 và chốt QĐ theo kết quả thử.
 
 ## Việc tiếp theo
 
-- Lệnh 1 – chặng 1A: trang phép thử S1, S2, S3 trong `thu-nghiem/`; `docs/phieu-thu-nghiem-1a.md`.
+- Sau khi luồng 1 ghi G1 "Đạt" và QĐ của G1: dán Lệnh 2 (chặng 1B, 2, 3).
+- Lưu ý cho Lệnh 2–3 (nêu ở báo cáo Lệnh 1): `tro-ly/` không được nhập `nghiep-vu/mo-hinh/` theo quy tắc tầng (QĐ-22) – `TroLyCauNoi.TaoGoiLenh` trả `GoiLenhAI[]` cần luồng 1 quyết định: trả dữ liệu thuần rồi `DichVuTroLy` dựng model, hay cho `tro-ly/` nhập `mo-hinh/`.
 
 ## Việc chỉ người dùng làm được
 
-- [ ] Cài Git, Node.js LTS, Claude Code trên máy test (Windows 11, RAM 8 GB).
-- [ ] Tạo kho GitHub riêng tư `web-tham-dinh`, nhánh `giai-doan-2`; đưa gói bàn giao vào kho.
+- [x] Cài Git, Node.js LTS, Claude Code trên máy test (Windows 11, RAM 8 GB).
+- [x] Tạo kho GitHub riêng tư `web-tham-dinh`, nhánh `giai-doan-2`; đưa gói bàn giao vào kho.
 - [ ] Gắn kho vào phiên luồng 1 để rà soát mã thật.
-- [ ] Dán Lệnh 1 vào Claude Code.
+- [x] Dán Lệnh 1 vào Claude Code.
 - [ ] Sau Lệnh 1: làm phép thử S1 (Netlify, Mắt Bão), S2 (ChatGPT, Gemini, Claude), S3 (4 kiểu người mở) theo `docs/phieu-thu-nghiem-1a.md`; gửi kết quả cho luồng 1.
 - [ ] Sinh kết quả mong đợi cho ca-03, ca-04 bằng skill Python (hoặc nhờ luồng 1) – khi Claude Code báo ở Lệnh 2.
 - [ ] Sau Lệnh 3: thử cầu nối với 3 AI thật (AC-13).
@@ -42,3 +43,5 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 09/12/2026 – Lệnh 1/chặng 0 – khởi tạo kho, thu-vien-ngoai, du-lieu, cong-cu (KiemTraTenGoi, KiemTraHopDong) – npm test đạt 21/21, 0 vi phạm – commit 1dbe991, 1076925, 5650e51, 875b59b
 - 09/12/2026 – Lệnh 1/chặng 1A – S1 (trang thử CSP, máy chủ tĩnh, Playwright) – Chrome + Edge 6/6 đạt: 11/11 đường gửi bị chặn, 0 yêu cầu ra ngoài; đối chứng tắt CSP thấy 11 đường – commit 2a42441
 - 09/12/2026 – Lệnh 1/chặng 1A – S2 (gói mẫu v0 ca-01 9.973 ký tự/4 phần việc, lời nhắc nháp, bộ kiểm tối thiểu) – Playwright 12/12 – commit 53b9196
+- 09/12/2026 – Lệnh 1/chặng 1A – S3 (trang thử claude.ai 5 mô-đun, KHA-NANG.md; Playwright ngoài claude.ai + giả lập claude.use 4/4) – commit 242d73f
+- 09/12/2026 – Lệnh 1/chặng 1A – phiếu thử `docs/phieu-thu-nghiem-1a.md`; QĐ-25…27; Playwright tổng 22/22 (Chrome, Edge); npm test 21/21 – Lệnh 1 xong, chờ G1
