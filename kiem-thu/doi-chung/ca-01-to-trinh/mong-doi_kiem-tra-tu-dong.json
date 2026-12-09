@@ -1,0 +1,386 @@
+{
+  "canh_bao": [],
+  "the_thuc": {
+    "kho_giay": "210.0x297.0",
+    "le": {
+      "tren": 20.0,
+      "duoi": 20.0,
+      "trai": 30.0,
+      "phai": 20.0
+    },
+    "phong_chu": {
+      "Times New Roman": 1
+    },
+    "co_chu": {
+      "14.0": 1
+    },
+    "van_de": []
+  },
+  "dong_dia_danh": 1,
+  "phat_hien": [
+    {
+      "doan": 0,
+      "vi_tri": 30,
+      "cu": "ÒA",
+      "moi": "OÀ",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": true,
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)",
+      "id": "A1"
+    },
+    {
+      "doan": 1,
+      "vi_tri": 6,
+      "cu": "ÒA",
+      "moi": "OÀ",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": true,
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)",
+      "id": "A2"
+    },
+    {
+      "doan": 1,
+      "vi_tri": 70,
+      "cu": "òa",
+      "moi": "oà",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": true,
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)",
+      "id": "A3"
+    },
+    {
+      "doan": 1,
+      "vi_tri": 79,
+      "cu": "5",
+      "moi": "05",
+      "nhom": "Thể thức",
+      "chac_chan": true,
+      "ly_do": "Ngày nhỏ hơn 10 phải thêm số 0 phía trước (Phụ lục I NĐ 30/2020)",
+      "id": "A4"
+    },
+    {
+      "doan": 1,
+      "vi_tri": 87,
+      "cu": "2",
+      "moi": "02",
+      "nhom": "Thể thức",
+      "chac_chan": true,
+      "ly_do": "Tháng 1, 2 phải thêm số 0 phía trước (Phụ lục I NĐ 30/2020)",
+      "id": "A5"
+    },
+    {
+      "doan": 7,
+      "vi_tri": 27,
+      "cu": "của của",
+      "moi": "của",
+      "nhom": "Lặp từ",
+      "chac_chan": true,
+      "ly_do": "Lặp từ \"của\"",
+      "id": "A6"
+    },
+    {
+      "doan": 7,
+      "vi_tri": 58,
+      "cu": "sát nhập",
+      "moi": "sáp nhập",
+      "nhom": "Chính tả",
+      "chac_chan": true,
+      "ly_do": "Viết sai chính tả: \"sát nhập\" → \"sáp nhập\"",
+      "id": "A7"
+    },
+    {
+      "doan": 7,
+      "vi_tri": 86,
+      "cu": "trên địa bàn trên địa bàn",
+      "moi": "trên địa bàn",
+      "nhom": "Lặp từ",
+      "chac_chan": true,
+      "ly_do": "Lặp cụm \"trên địa bàn\"",
+      "id": "A8"
+    },
+    {
+      "doan": 7,
+      "vi_tri": 112,
+      "cu": "Phường",
+      "moi": "phường",
+      "nhom": "Viết hoa",
+      "chac_chan": true,
+      "ly_do": "Danh từ chung chỉ đơn vị hành chính đứng trước tên riêng: viết thường (Phụ lục II NĐ 30/2020)",
+      "id": "A9"
+    },
+    {
+      "doan": 7,
+      "vi_tri": 126,
+      "cu": "òa",
+      "moi": "oà",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": true,
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)",
+      "id": "A10"
+    },
+    {
+      "doan": 7,
+      "vi_tri": 128,
+      "cu": " ,",
+      "moi": ", ",
+      "nhom": "Dấu câu",
+      "chac_chan": true,
+      "ly_do": "Sai vị trí dấu cách quanh dấu câu",
+      "id": "A11"
+    },
+    {
+      "doan": 9,
+      "vi_tri": 13,
+      "cu": "điều",
+      "moi": "Điều",
+      "nhom": "Viết hoa",
+      "chac_chan": true,
+      "ly_do": "Viện dẫn điều: viết hoa chữ cái đầu (Phụ lục II NĐ 30/2020)",
+      "id": "A12"
+    },
+    {
+      "doan": 9,
+      "vi_tri": 29,
+      "cu": "Khoản",
+      "moi": "khoản",
+      "nhom": "Viết hoa",
+      "chac_chan": true,
+      "ly_do": "Viện dẫn khoản, điểm giữa câu: viết thường (Phụ lục II NĐ 30/2020)",
+      "id": "A13"
+    },
+    {
+      "doan": 9,
+      "vi_tri": 79,
+      "cu": "ủy",
+      "moi": "uỷ",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": false,
+      "ly_do": "Nghi là tên người – giữ đúng như giấy tờ tuỳ thân; chỉ sửa theo quy ước (hoà, thuỷ) nếu đúng tên giấy tờ",
+      "id": "A14"
+    },
+    {
+      "doan": 26,
+      "vi_tri": 21,
+      "cu": "30/02/2026",
+      "moi": null,
+      "nhom": "Ngày tháng",
+      "chac_chan": false,
+      "ly_do": "Ngày không tồn tại: 30/02/2026 – đề nghị cơ quan soạn thảo kiểm tra",
+      "id": "A15"
+    }
+  ],
+  "sua_doi_de_nghi": [
+    {
+      "id": "A1",
+      "doan": 0,
+      "vi_tri": 30,
+      "cu": "ÒA",
+      "moi": "OÀ",
+      "nhom": "Quy ước dấu thanh",
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+    },
+    {
+      "id": "A2",
+      "doan": 1,
+      "vi_tri": 6,
+      "cu": "ÒA",
+      "moi": "OÀ",
+      "nhom": "Quy ước dấu thanh",
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+    },
+    {
+      "id": "A3",
+      "doan": 1,
+      "vi_tri": 70,
+      "cu": "òa",
+      "moi": "oà",
+      "nhom": "Quy ước dấu thanh",
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+    },
+    {
+      "id": "A4",
+      "doan": 1,
+      "vi_tri": 79,
+      "cu": "5",
+      "moi": "05",
+      "nhom": "Thể thức",
+      "ly_do": "Ngày nhỏ hơn 10 phải thêm số 0 phía trước (Phụ lục I NĐ 30/2020)"
+    },
+    {
+      "id": "A5",
+      "doan": 1,
+      "vi_tri": 87,
+      "cu": "2",
+      "moi": "02",
+      "nhom": "Thể thức",
+      "ly_do": "Tháng 1, 2 phải thêm số 0 phía trước (Phụ lục I NĐ 30/2020)"
+    },
+    {
+      "id": "A6",
+      "doan": 7,
+      "vi_tri": 27,
+      "cu": "của của",
+      "moi": "của",
+      "nhom": "Lặp từ",
+      "ly_do": "Lặp từ \"của\""
+    },
+    {
+      "id": "A7",
+      "doan": 7,
+      "vi_tri": 58,
+      "cu": "sát nhập",
+      "moi": "sáp nhập",
+      "nhom": "Chính tả",
+      "ly_do": "Viết sai chính tả: \"sát nhập\" → \"sáp nhập\""
+    },
+    {
+      "id": "A8",
+      "doan": 7,
+      "vi_tri": 86,
+      "cu": "trên địa bàn trên địa bàn",
+      "moi": "trên địa bàn",
+      "nhom": "Lặp từ",
+      "ly_do": "Lặp cụm \"trên địa bàn\""
+    },
+    {
+      "id": "A9",
+      "doan": 7,
+      "vi_tri": 112,
+      "cu": "Phường",
+      "moi": "phường",
+      "nhom": "Viết hoa",
+      "ly_do": "Danh từ chung chỉ đơn vị hành chính đứng trước tên riêng: viết thường (Phụ lục II NĐ 30/2020)"
+    },
+    {
+      "id": "A10",
+      "doan": 7,
+      "vi_tri": 126,
+      "cu": "òa",
+      "moi": "oà",
+      "nhom": "Quy ước dấu thanh",
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+    },
+    {
+      "id": "A11",
+      "doan": 7,
+      "vi_tri": 128,
+      "cu": " ,",
+      "moi": ", ",
+      "nhom": "Dấu câu",
+      "ly_do": "Sai vị trí dấu cách quanh dấu câu"
+    },
+    {
+      "id": "A12",
+      "doan": 9,
+      "vi_tri": 13,
+      "cu": "điều",
+      "moi": "Điều",
+      "nhom": "Viết hoa",
+      "ly_do": "Viện dẫn điều: viết hoa chữ cái đầu (Phụ lục II NĐ 30/2020)"
+    },
+    {
+      "id": "A13",
+      "doan": 9,
+      "vi_tri": 29,
+      "cu": "Khoản",
+      "moi": "khoản",
+      "nhom": "Viết hoa",
+      "ly_do": "Viện dẫn khoản, điểm giữa câu: viết thường (Phụ lục II NĐ 30/2020)"
+    }
+  ],
+  "van_ban_vien_dan": [
+    {
+      "doan": 4,
+      "so_hieu": null,
+      "kieu": "luật (chưa ghi số)",
+      "loai": "Luật",
+      "ngay": null,
+      "la_dong_can_cu": true,
+      "ngu_canh": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "doan": 5,
+      "so_hieu": "30/2020/NĐ-CP",
+      "kieu": "QPPL/có năm",
+      "loai": "Nghị định",
+      "ngay": "05/3/2020",
+      "la_dong_can_cu": true,
+      "ngu_canh": "Căn cứ Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ về công tác văn thư;"
+    },
+    {
+      "doan": 6,
+      "so_hieu": "123/KH-UBND",
+      "kieu": "hành chính/cá biệt",
+      "loai": "Kế hoạch",
+      "ngay": "10/01/2025",
+      "la_dong_can_cu": true,
+      "ngu_canh": "Căn cứ Kế hoạch số 123/KH-UBND ngày 10/01/2025 của UBND thị xã Cai Lậy về phát triển văn hoá."
+    }
+  ],
+  "viet_tat": [
+    {
+      "viet_tat": "UBND",
+      "so_lan": 2,
+      "doan_dau_tien": 6,
+      "thong_dung": true
+    },
+    {
+      "viet_tat": "KT-XH",
+      "so_lan": 1,
+      "doan_dau_tien": 9,
+      "thong_dung": true
+    }
+  ],
+  "tu_loi_thoi": [
+    {
+      "doan": 4,
+      "vi_tri": 7,
+      "cum_tu": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015",
+      "goi_y": "Luật Tổ chức chính quyền địa phương năm 2015 và Luật số 65/2025/QH15 đã được thay thế; luật hiện hành (tại thời điểm soạn skill) là Luật số 72/2025/QH15 – PHẢI xác minh lại hiệu lực.",
+      "ngu_canh": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "doan": 6,
+      "vi_tri": 51,
+      "cum_tu": "UBND thị xã",
+      "goi_y": "Cơ quan cấp huyện/thị xã/thị trấn đã kết thúc hoạt động sau sắp xếp 2025; kiểm tra tên cơ quan hiện hành.",
+      "ngu_canh": "ăn cứ Kế hoạch số 123/KH-UBND ngày 10/01/2025 của UBND thị xã Cai Lậy về phát triển văn hoá."
+    },
+    {
+      "doan": 6,
+      "vi_tri": 56,
+      "cum_tu": "thị xã Cai Lậy",
+      "goi_y": "Thị xã (vd. thị xã Cai Lậy) không còn là đơn vị hành chính từ 01/7/2025; kiểm tra tên gọi hiện hành.",
+      "ngu_canh": " Kế hoạch số 123/KH-UBND ngày 10/01/2025 của UBND thị xã Cai Lậy về phát triển văn hoá."
+    },
+    {
+      "doan": 9,
+      "vi_tri": 107,
+      "cum_tu": "Sở Kế hoạch và Đầu tư",
+      "goi_y": "Cơ quan kế hoạch và đầu tư đã hợp nhất vào cơ quan tài chính năm 2025; kiểm tra tên hiện hành.",
+      "ngu_canh": " chí Nguyễn Thị Thu Thủy làm Trưởng ban; phối hợp Sở Kế hoạch và Đầu tư và UBND các khu phố để phát triển KT-XH."
+    }
+  ],
+  "bang_chu": [
+    {
+      "doan": 10,
+      "so": "120.500.000",
+      "chu": "Một trăm hai mươi triệu năm trăm nghìn đồng",
+      "trang_thai": "dung"
+    },
+    {
+      "doan": 10,
+      "so": "45.000.000",
+      "chu": "Bốn mươi lăm triệu đồng chẵn",
+      "trang_thai": "dung"
+    },
+    {
+      "doan": 10,
+      "so": "70.500.000",
+      "chu": "Bảy mươi triệu đồng",
+      "trang_thai": "sai",
+      "chu_doc_ra": "70.000.000"
+    }
+  ],
+  "cho_trong": []
+}

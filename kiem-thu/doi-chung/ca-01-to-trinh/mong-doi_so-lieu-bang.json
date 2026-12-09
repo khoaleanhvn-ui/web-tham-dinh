@@ -1,0 +1,22 @@
+[
+  {
+    "bang": 1,
+    "thong_tin": "Bỏ qua cột STT/tỷ lệ/năm: 2. Cột tỷ lệ phải kiểm bằng chế độ 'kiem'."
+  },
+  {
+    "bang": 2,
+    "hang_tong": 5,
+    "cot": 3,
+    "tieu_de_cot": "kinh phí (đồng)",
+    "nhan_dong": "Tổng cộng",
+    "gia_tri_ghi": "125.500.000",
+    "tong_may": "120.500.000",
+    "so_dong_cong": 3,
+    "khoi": "phía trên",
+    "luu_y": "Nếu bảng có dòng nhóm/tiểu mục thì tổng máy có thể cộng trùng – Claude phải xem lại cấu trúc trước khi kết luận."
+  },
+  {
+    "bang": 2,
+    "thong_tin": "Bỏ qua cột STT/tỷ lệ/năm: 1. Cột tỷ lệ phải kiểm bằng chế độ 'kiem'."
+  }
+]

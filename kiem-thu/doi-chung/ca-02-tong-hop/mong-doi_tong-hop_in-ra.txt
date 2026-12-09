@@ -1,0 +1,36 @@
+KỲ BÁO CÁO: Tháng 11/2026 (tổng hợp từ báo cáo tuần 1–4)   (lũy kế tính từ: đầu năm 2026)
+
+[HS] Hồ sơ TTHC tiếp nhận (hồ sơ) – NGHI NGỜ
+   Trong kỳ: 113   Lũy kế: 1.345
+   Cách 1: 30 + 25 + 27 + 31 = 113; Cách 2: 1.345 − 1.230 (lũy kế mốc) = 115
+   Phán đoán: Tuần 2: số 1.285 không ghi nhãn → xác định là LŨY KẾ vì bằng lũy kế suy từ kỳ sau (1.312 − 27)
+   ⚠ Lệch lũy kế ở Tuần 4: 1.312 + 31 = 1.343 ≠ 1.345 (ghi trong nguồn)
+   ⚠ Hai cách tính lệch nhau: cộng số trong kỳ = 113; chênh lệch lũy kế = 115
+
+[DH] Hồ sơ giải quyết đúng hạn (hồ sơ) – NGHI NGỜ
+   Trong kỳ: 109   Lũy kế: 1.274
+   Cách 1: 29 + 25 + 25 + 30 = 109; Cách 2: 1.274 − 1.190 (lũy kế mốc) = 84
+   ⚠ Lệch lũy kế ở Tuần 3: 1.244 + 25 = 1.269 ≠ 1.244 (ghi trong nguồn)
+   ⚠ Tuần 3 có số trong kỳ và lũy kế giống hệt Tuần 2 – nghi chép lại, chưa cập nhật
+   ⚠ Hai cách tính lệch nhau: cộng số trong kỳ = 109; chênh lệch lũy kế = 84
+
+[TL] Tỷ lệ giải quyết đúng hạn (%) – NGHI NGỜ
+   Trong kỳ: 96,46   Lũy kế: 96,46
+   109 / 113 × 100 = 96,46%
+   ⚠ Tử số hoặc mẫu số chưa chắc chắn
+
+[TB] Tin bài tuyên truyền (tin bài) – CHẮC CHẮN
+   Trong kỳ: 18   Lũy kế: 133
+   Cách 1: 5 + 4 + 6 + 3 = 18; Cách 2: 133 − 115 (lũy kế mốc) = 18
+
+[NS] Thu ngân sách (triệu đồng) – KHÁ CHẮC
+   Trong kỳ: 780   Lũy kế: 9.230,5
+   Cách 1: 210 + 240 + 180 + 150 = 780; Cách 2: 9.230,5 − 8.450,5 (lũy kế mốc) = 780
+   Phán đoán: Có số suy ra từ đẳng thức lũy kế (Tuần 1: lũy kế suy ra = 8.450,5 + 210; Tuần 2: số trong kỳ suy ra = 8.900,5 − 8.660,5), hai cách tính chưa độc lập hoàn toàn
+
+[HN] Số hộ nghèo hiện có (hộ) – CHẮC CHẮN
+   Trong kỳ: 45   Lũy kế: 45
+   Lấy số tại thời điểm mới nhất: Tuần 4 = 45 (chỉ tiêu trạng thái, không cộng dồn)
+
+==> 9 chỗ được điền; 4 chú thích ĐỀ XUẤT về số liệu.
+Đã gộp vào /tmp/kq0.json

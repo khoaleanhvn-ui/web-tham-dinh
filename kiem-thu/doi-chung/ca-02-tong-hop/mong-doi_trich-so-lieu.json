@@ -1,0 +1,333 @@
+{
+  "so_lieu": [
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 1",
+      "so": "85",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Tiếp nhận 85 hồ sơ, lũy kế từ đầu năm 1.230 hồ sơ; giải quyết đúng hạn 8"
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 1",
+      "so": "1.230",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Tiếp nhận 85 hồ sơ, lũy kế từ đầu năm 1.230 hồ sơ; giải quyết đúng hạn 82 hồ sơ (lũy kế 1.190 hồ sơ)."
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 1",
+      "so": "82",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Tiếp nhận 85 hồ sơ, lũy kế từ đầu năm 1.230 hồ sơ; giải quyết đúng hạn 82 hồ sơ (lũy kế 1.190 hồ sơ)."
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 1",
+      "so": "1.190",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Tiếp nhận 85 hồ sơ, lũy kế từ đầu năm 1.230 hồ sơ; giải quyết đúng hạn 82 hồ sơ (lũy kế 1.190 hồ sơ)."
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 2",
+      "so": "12",
+      "don_vi": "tin",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Đăng tải 12 tin bài (lũy kế 115 tin bài)."
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 2",
+      "so": "115",
+      "don_vi": "tin",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Đăng tải 12 tin bài (lũy kế 115 tin bài)."
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 3",
+      "so": "46",
+      "don_vi": "hộ",
+      "nhan_goi_y": "khong_ro",
+      "cau": "Số hộ nghèo hiện có: 46 hộ."
+    },
+    {
+      "file": "BC-thang-10.docx",
+      "vi_tri": "đoạn 4",
+      "so": "8.450,5",
+      "don_vi": "triệu đồng",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Thu ngân sách lũy kế 8.450,5 triệu đồng."
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 0",
+      "so": "30",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Trong tuần tiếp nhận 30 hồ sơ (lũy kế 1.260 hồ sơ); giải quyết đúng hạn 29 hồ sơ, n"
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.260",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Trong tuần tiếp nhận 30 hồ sơ (lũy kế 1.260 hồ sơ); giải quyết đúng hạn 29 hồ sơ, nâng tổng số lên 1.21"
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 0",
+      "so": "29",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Trong tuần tiếp nhận 30 hồ sơ (lũy kế 1.260 hồ sơ); giải quyết đúng hạn 29 hồ sơ, nâng tổng số lên 1.219 hồ sơ."
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.219",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Trong tuần tiếp nhận 30 hồ sơ (lũy kế 1.260 hồ sơ); giải quyết đúng hạn 29 hồ sơ, nâng tổng số lên 1.219 hồ sơ."
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 1",
+      "so": "5",
+      "don_vi": "tin",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Đăng tải 5 tin bài (lũy kế 120 tin bài). Hộ nghèo: 46 hộ."
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 1",
+      "so": "120",
+      "don_vi": "tin",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Đăng tải 5 tin bài (lũy kế 120 tin bài). Hộ nghèo: 46 hộ."
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 1",
+      "so": "46",
+      "don_vi": "hộ",
+      "nhan_goi_y": "khong_ro",
+      "cau": "Đăng tải 5 tin bài (lũy kế 120 tin bài). Hộ nghèo: 46 hộ."
+    },
+    {
+      "file": "BC-tuan-1.docx",
+      "vi_tri": "đoạn 2",
+      "so": "210",
+      "don_vi": "triệu đồng",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Thu ngân sách trong tuần 210 triệu đồng."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.285",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "khong_ro",
+      "cau": "Tiếp nhận 1.285 hồ sơ; giải quyết đúng hạn 25 hồ sơ (lũy kế 1.244 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 0",
+      "so": "25",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Tiếp nhận 1.285 hồ sơ; giải quyết đúng hạn 25 hồ sơ (lũy kế 1.244 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.244",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Tiếp nhận 1.285 hồ sơ; giải quyết đúng hạn 25 hồ sơ (lũy kế 1.244 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 1",
+      "so": "4",
+      "don_vi": "tin",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Đăng tải 4 tin bài (lũy kế 124 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 1",
+      "so": "124",
+      "don_vi": "tin",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Đăng tải 4 tin bài (lũy kế 124 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 1",
+      "so": "45",
+      "don_vi": "hộ",
+      "nhan_goi_y": "khong_ro",
+      "cau": "Đăng tải 4 tin bài (lũy kế 124 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-2.docx",
+      "vi_tri": "đoạn 2",
+      "so": "8.900,5",
+      "don_vi": "triệu đồng",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Thu ngân sách lũy kế 8.900,5 triệu đồng."
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "Bảng 1, hàng 2, cột 2",
+      "so": "180",
+      "don_vi": "",
+      "nhan_goi_y": "ky_nay",
+      "cau": "[Thu ngân sách (triệu đồng)] cột “Trong tuần”"
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "Bảng 1, hàng 2, cột 3",
+      "so": "9.080,5",
+      "don_vi": "",
+      "nhan_goi_y": "luy_ke",
+      "cau": "[Thu ngân sách (triệu đồng)] cột “Lũy kế”"
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 0",
+      "so": "27",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Trong tuần tiếp nhận 27 hồ sơ (lũy kế 1.312 hồ sơ); giải quyết đúng hạn 25 hồ sơ (l"
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.312",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Trong tuần tiếp nhận 27 hồ sơ (lũy kế 1.312 hồ sơ); giải quyết đúng hạn 25 hồ sơ (lũy kế 1.244 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 0",
+      "so": "25",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Trong tuần tiếp nhận 27 hồ sơ (lũy kế 1.312 hồ sơ); giải quyết đúng hạn 25 hồ sơ (lũy kế 1.244 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.244",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Trong tuần tiếp nhận 27 hồ sơ (lũy kế 1.312 hồ sơ); giải quyết đúng hạn 25 hồ sơ (lũy kế 1.244 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 1",
+      "so": "6",
+      "don_vi": "tin",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Đăng tải 6 tin bài (lũy kế 130 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 1",
+      "so": "130",
+      "don_vi": "tin",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Đăng tải 6 tin bài (lũy kế 130 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-3.docx",
+      "vi_tri": "đoạn 1",
+      "so": "45",
+      "don_vi": "hộ",
+      "nhan_goi_y": "khong_ro",
+      "cau": "Đăng tải 6 tin bài (lũy kế 130 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 0",
+      "so": "31",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Trong tuần tiếp nhận 31 hồ sơ (lũy kế 1.345 hồ sơ); giải quyết đúng hạn 30 hồ sơ (l"
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.345",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Trong tuần tiếp nhận 31 hồ sơ (lũy kế 1.345 hồ sơ); giải quyết đúng hạn 30 hồ sơ (lũy kế 1.274 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 0",
+      "so": "30",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Trong tuần tiếp nhận 31 hồ sơ (lũy kế 1.345 hồ sơ); giải quyết đúng hạn 30 hồ sơ (lũy kế 1.274 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 0",
+      "so": "1.274",
+      "don_vi": "hồ sơ",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Trong tuần tiếp nhận 31 hồ sơ (lũy kế 1.345 hồ sơ); giải quyết đúng hạn 30 hồ sơ (lũy kế 1.274 hồ sơ)."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 1",
+      "so": "3",
+      "don_vi": "tin",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Đăng tải 3 tin bài (lũy kế 133 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 1",
+      "so": "133",
+      "don_vi": "tin",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Đăng tải 3 tin bài (lũy kế 133 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 1",
+      "so": "45",
+      "don_vi": "hộ",
+      "nhan_goi_y": "khong_ro",
+      "cau": "Đăng tải 3 tin bài (lũy kế 133 tin bài). Hộ nghèo: 45 hộ."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 2",
+      "so": "150",
+      "don_vi": "triệu đồng",
+      "nhan_goi_y": "ky_nay",
+      "cau": "Thu ngân sách trong tuần 150 triệu đồng (lũy kế 9.230,5 triệu đồng)."
+    },
+    {
+      "file": "BC-tuan-4.docx",
+      "vi_tri": "đoạn 2",
+      "so": "9.230,5",
+      "don_vi": "triệu đồng",
+      "nhan_goi_y": "luy_ke",
+      "cau": "Thu ngân sách trong tuần 150 triệu đồng (lũy kế 9.230,5 triệu đồng)."
+    }
+  ],
+  "van_ban": []
+}

@@ -1,0 +1,207 @@
+{
+ "van_ban": {
+  "ten_file": "TTr-hoi-thi-van-nghe.docx",
+  "loai": "Tờ trình",
+  "trich_yeu": "phê duyệt Kế hoạch tổ chức Hội thi văn nghệ năm 2026",
+  "co_quan_soan_thao": "Phòng Văn hoá - Xã hội",
+  "nguoi_ky_du_kien": "Chủ tịch UBND phường",
+  "che_do": "Thẩm định đầy đủ"
+ },
+ "phieu_trinh": {
+  "loai_nguoi_ky": "truong_phong",
+  "don_vi": "PHÒNG VĂN HOÁ - XÃ HỘI",
+  "ho_ten": ""
+ },
+ "sua_doi": [
+  {
+   "id": "A1",
+   "doan": 0,
+   "vi_tri": 30,
+   "cu": "ÒA",
+   "moi": "OÀ",
+   "nhom": "Quy ước dấu thanh",
+   "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+  },
+  {
+   "id": "A2",
+   "doan": 1,
+   "vi_tri": 6,
+   "cu": "ÒA",
+   "moi": "OÀ",
+   "nhom": "Quy ước dấu thanh",
+   "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+  },
+  {
+   "id": "A3",
+   "doan": 1,
+   "vi_tri": 70,
+   "cu": "òa",
+   "moi": "oà",
+   "nhom": "Quy ước dấu thanh",
+   "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+  },
+  {
+   "id": "A4",
+   "doan": 1,
+   "vi_tri": 79,
+   "cu": "5",
+   "moi": "05",
+   "nhom": "Thể thức",
+   "ly_do": "Ngày nhỏ hơn 10 phải thêm số 0 phía trước (Phụ lục I NĐ 30/2020)"
+  },
+  {
+   "id": "A5",
+   "doan": 1,
+   "vi_tri": 87,
+   "cu": "2",
+   "moi": "02",
+   "nhom": "Thể thức",
+   "ly_do": "Tháng 1, 2 phải thêm số 0 phía trước (Phụ lục I NĐ 30/2020)"
+  },
+  {
+   "id": "A6",
+   "doan": 7,
+   "vi_tri": 27,
+   "cu": "của của",
+   "moi": "của",
+   "nhom": "Lặp từ",
+   "ly_do": "Lặp từ \"của\""
+  },
+  {
+   "id": "A7",
+   "doan": 7,
+   "vi_tri": 58,
+   "cu": "sát nhập",
+   "moi": "sáp nhập",
+   "nhom": "Chính tả",
+   "ly_do": "Viết sai chính tả: \"sát nhập\" → \"sáp nhập\""
+  },
+  {
+   "id": "A8",
+   "doan": 7,
+   "vi_tri": 86,
+   "cu": "trên địa bàn trên địa bàn",
+   "moi": "trên địa bàn",
+   "nhom": "Lặp từ",
+   "ly_do": "Lặp cụm \"trên địa bàn\""
+  },
+  {
+   "id": "A9",
+   "doan": 7,
+   "vi_tri": 112,
+   "cu": "Phường",
+   "moi": "phường",
+   "nhom": "Viết hoa",
+   "ly_do": "Danh từ chung chỉ đơn vị hành chính đứng trước tên riêng: viết thường (Phụ lục II NĐ 30/2020)"
+  },
+  {
+   "id": "A10",
+   "doan": 7,
+   "vi_tri": 126,
+   "cu": "òa",
+   "moi": "oà",
+   "nhom": "Quy ước dấu thanh",
+   "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+  },
+  {
+   "id": "A11",
+   "doan": 7,
+   "vi_tri": 128,
+   "cu": " ,",
+   "moi": ", ",
+   "nhom": "Dấu câu",
+   "ly_do": "Sai vị trí dấu cách quanh dấu câu"
+  },
+  {
+   "id": "A12",
+   "doan": 9,
+   "vi_tri": 13,
+   "cu": "điều",
+   "moi": "Điều",
+   "nhom": "Viết hoa",
+   "ly_do": "Viện dẫn điều: viết hoa chữ cái đầu (Phụ lục II NĐ 30/2020)"
+  },
+  {
+   "id": "A13",
+   "doan": 9,
+   "vi_tri": 29,
+   "cu": "Khoản",
+   "moi": "khoản",
+   "nhom": "Viết hoa",
+   "ly_do": "Viện dẫn khoản, điểm giữa câu: viết thường (Phụ lục II NĐ 30/2020)"
+  },
+  {
+   "id": "S1",
+   "doan": 8,
+   "cu": "15%",
+   "moi": "13,26%",
+   "nhom": "Số liệu",
+   "ly_do": "(12.345,6 - 10.900)/10.900 × 100 = 13,26% (kiểm bằng máy, làm tròn 2 chữ số thập phân)"
+  },
+  {
+   "id": "S2",
+   "doan": 25,
+   "cu": "125.500.000",
+   "moi": "120.500.000",
+   "nhom": "Số liệu",
+   "ly_do": "Tổng các dòng chi tiết = 45.000.000 + 70.500.000 + 5.000.000 = 120.500.000"
+  },
+  {
+   "id": "S3",
+   "doan": 10,
+   "cu": "Bảy mươi triệu đồng",
+   "moi": "Bảy mươi triệu năm trăm nghìn đồng",
+   "nhom": "Số liệu",
+   "ly_do": "Số bằng chữ không khớp số bằng số 70.500.000"
+  }
+ ],
+ "de_xuat": [
+  {
+   "id": "D1",
+   "doan": 4,
+   "neo": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015",
+   "nhom": "Pháp lý",
+   "muc_do": "Lỗi thời",
+   "van_de": "Căn cứ Luật Tổ chức chính quyền địa phương năm 2015 đã hết hiệu lực.",
+   "de_xuat": "Thay bằng: Căn cứ Luật Tổ chức chính quyền địa phương số 72/2025/QH15 ngày 16 tháng 6 năm 2025;",
+   "can_cu": "Luật số 72/2025/QH15 (THỬ NGHIỆM – chưa xác minh)",
+   "nguon": "(thử nghiệm)"
+  },
+  {
+   "id": "D2",
+   "doan": 6,
+   "neo": "UBND thị xã Cai Lậy",
+   "nhom": "Pháp lý",
+   "muc_do": "Lỗi thời",
+   "van_de": "Thị xã Cai Lậy không còn là đơn vị hành chính từ 01/7/2025; văn bản căn cứ của UBND thị xã cần xác định còn được áp dụng không.",
+   "de_xuat": "Xác minh hiệu lực; thay bằng văn bản của UBND tỉnh/phường hiện hành nếu có.",
+   "can_cu": "Nghị quyết số 202/2025/QH15; Nghị quyết số 1663/NQ-UBTVQH15"
+  },
+  {
+   "id": "D3",
+   "doan": 26,
+   "neo": "30/02/2026",
+   "nhom": "Nội dung",
+   "muc_do": "Chưa rõ",
+   "van_de": "Ngày 30/02/2026 không tồn tại.",
+   "de_xuat": "Cơ quan soạn thảo xác định lại ngày tổ chức."
+  },
+  {
+   "id": "D4",
+   "doan": 27,
+   "neo": "Hội đồng nhân dân phường",
+   "nhom": "Pháp lý",
+   "muc_do": "Cần xác minh",
+   "van_de": "Kế hoạch tổ chức hội thi thuộc thẩm quyền phê duyệt của Chủ tịch UBND phường hay HĐND phường?",
+   "de_xuat": "Xác định đúng cấp có thẩm quyền phê duyệt; nếu thuộc Chủ tịch UBND thì đổi nơi trình."
+  },
+  {
+   "id": "D5",
+   "doan": null,
+   "nhom": "Thể thức",
+   "muc_do": "Góp ý",
+   "van_de": "Lề phải 20 mm (trong giới hạn); tên loại văn bản chưa in đậm.",
+   "de_xuat": "Định dạng tên loại, trích yếu in đậm theo Phụ lục I NĐ 30/2020."
+  }
+ ]
+}

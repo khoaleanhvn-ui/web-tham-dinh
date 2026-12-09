@@ -1,0 +1,38 @@
+{
+  "van_ban": {
+    "ten_file": "TTr-hoi-thi-van-nghe.docx",
+    "loai": "Tờ trình",
+    "so_ky_hieu": "",
+    "trich_yeu": "phê duyệt Kế hoạch tổ chức Hội thi văn nghệ năm 2026",
+    "co_quan_soan_thao": "Phòng Văn hoá - Xã hội",
+    "nguoi_ky_du_kien": "Chủ tịch UBND phường",
+    "che_do": "Thẩm định đầy đủ"
+  },
+  "phieu_trinh": {
+    "loai_nguoi_ky": "truong_phong",
+    "don_vi": "PHÒNG VĂN HOÁ - XÃ HỘI",
+    "ho_ten": "",
+    "ngay": "auto",
+    "kinh_gui": "Chủ tịch Uỷ ban nhân dân phường",
+    "de_nghi": ""
+  },
+  "tom_tat": "Một câu nêu 2–3 vấn đề quan trọng nhất (tuỳ chọn).",
+  "sua_doi": [
+    {"id": "A7", "doan": 7, "vi_tri": 30, "cu": "của của", "moi": "của", "nhom": "Lặp từ", "ly_do": "Lặp từ \"của\""},
+    {"id": "S1", "doan": 8, "cu": "15%", "moi": "13,26%", "nhom": "Số liệu",
+     "ly_do": "(12.345,6 - 10.900) / 10.900 × 100 = 13,26% (kiểm bằng máy, làm tròn 2 chữ số thập phân)"},
+    {"id": "S4", "doan": 12, "chen_sau": "Căn cứ Nghị định", "moi": " số", "nhom": "Chính tả", "ly_do": "Thiếu chữ \"số\" trước số hiệu"}
+  ],
+  "de_xuat": [
+    {"id": "D1", "doan": 4, "neo": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015",
+     "nhom": "Pháp lý", "muc_do": "Lỗi thời",
+     "van_de": "Căn cứ đã hết hiệu lực.",
+     "de_xuat": "Thay bằng: Căn cứ Luật Tổ chức chính quyền địa phương …;",
+     "can_cu": "Điều … Luật số …",
+     "nguon": "https://… (tra cứu ngày …)"},
+    {"id": "D5", "doan": null, "nhom": "Thể thức", "muc_do": "Góp ý",
+     "vi_tri_mo_ta": "Phần đầu văn bản",
+     "van_de": "Tên loại văn bản chưa in đậm.",
+     "de_xuat": "Định dạng tên loại, trích yếu in đậm, cỡ 14 (Phụ lục I NĐ 30/2020)."}
+  ]
+}

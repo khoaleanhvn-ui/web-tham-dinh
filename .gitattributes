@@ -1,0 +1,6 @@
+# Giữ ký tự xuống dòng LF cho mọi tệp chữ (tránh lệch bộ đối chứng trên Windows)
+* text=auto eol=lf
+*.docx binary
+*.xlsx binary
+*.woff2 binary
+*.zip binary

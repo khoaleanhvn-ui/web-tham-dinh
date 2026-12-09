@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đang xử lý dự thảo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1b1f1d}a:hover{color:#b3122b}
+button{font:inherit}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #ffffff; color: #1b1f1d; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px max(4vw, 20px); border-bottom: 1px solid #e3e3de">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#b3122b" stroke-width="2"></circle><path d="M10 15.5l3.2 3.2L20 11.8" fill="none" stroke="#b3122b" stroke-width="2" stroke-linecap="round"></path></svg>
+      Trợ lý thẩm định dự thảo
+    </a>
+    <span style="font-size: 14px; color: #5d625f">Bạn có thể rời trang – kết quả từng bước đã được lưu</span>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 36px max(4vw, 20px) 40px; display: flex; flex-direction: column; gap: 30px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+        <span style="font-size: 14px; color: #5d625f">Tờ trình · 6 trang · 182 đoạn · Thẩm định đầy đủ</span>
+        <h1 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; overflow-wrap: anywhere">TTr-hoi-thi-van-nghe.docx</h1>
+      </div>
+      <button type="button" style="min-height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #1b1f1d; background: #ffffff; color: #1b1f1d; font-weight: 600; cursor: pointer">Dừng xử lý</button>
+    </div>
+
+    <ol aria-label="Phiếu xử lý" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 2px solid #1b1f1d; border-radius: 4px">
+      <sc-for list="{{buoc}}" as="b" hint-placeholder-count="7">
+        <li style="position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 14px; border-right: 1px solid #c9ccc8; background: {{b.nen}}">
+          <span style="font-family: Tinos, 'Times New Roman', serif; font-size: 28px; line-height: 1; font-weight: 700; color: {{b.mauSo}}">{{b.so}}</span>
+          <span style="font-weight: 600; font-size: 15px">{{b.ten}}</span>
+          <span style="font-size: 13px; color: #4a4f4c; line-height: 1.4">{{b.trangThai}}</span>
+          <sc-if value="{{b.xong}}" hint-placeholder-val="{{false}}">
+            <span aria-hidden="true" style="position: absolute; right: 10px; bottom: 12px; transform: rotate(-12deg); border: 2px solid #b3122b; border-radius: 6px; padding: 2px 8px; color: #b3122b; font-weight: 700; font-size: 13px; letter-spacing: 1px">ĐÃ XONG</span>
+          </sc-if>
+          <sc-if value="{{b.dangChay}}" hint-placeholder-val="{{false}}">
+            <span style="margin-top: auto; height: 6px; border-radius: 3px; background: #e3e3de; overflow: hidden; display: block"><span style="display: block; width: 62%; height: 6px; background: #1b1f1d"></span></span>
+          </sc-if>
+        </li>
+      </sc-for>
+    </ol>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <section aria-label="Sổ ghi phát hiện" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5d625f">Sổ ghi – phát hiện mới nhất</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #1b1f1d">
+          <sc-for list="{{so}}" as="d" hint-placeholder-count="6">
+            <li style="display: grid; grid-template-columns: 82px 130px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid #e3e3de; font-size: 15px">
+              <span style="color: #5d625f">{{d.vt}}</span>
+              <span style="font-weight: 600">{{d.nhom}}</span>
+              <span style="overflow-wrap: anywhere">{{d.nd}}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </section>
+      <aside aria-label="Tạm tính" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 14px; background: #fafaf7; border: 1px solid #e3e3de">
+        <div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 44px; font-weight: 700; line-height: 1; background: #ffe45c; padding: 0 6px">16</span><span>chỗ đã sửa thẳng</span></div>
+        <div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 44px; font-weight: 700; line-height: 1; color: #b3122b">3</span><span>đề xuất chờ duyệt</span></div>
+        <p style="margin: 0; font-size: 14px; color: #4a4f4c">Bước 4 đang đo khổ giấy, lề, phông và soát thể thức theo Nghị định 30. Bước 5–6 sẽ dùng AI của bạn qua cầu nối.</p>
+        <a href="KetQua.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; background: #1b1f1d; color: #ffffff; font-weight: 600; text-decoration: none">Xem kết quả đến bước này</a>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ds = [
+      ['1', 'Tiếp nhận', 'Không có dấu mật · không phải văn bản Đảng', 'xong'],
+      ['2', 'Làm sạch', '13 lỗi chính tả, lặp từ, dấu câu, viết hoa', 'xong'],
+      ['3', 'Số liệu', '3 phép tính sai · 1 dòng tổng lệch', 'xong'],
+      ['4', 'Thể thức', 'Đang soát phần đầu, căn cứ, chữ ký…', 'chay'],
+      ['5', 'Nội dung', 'Chờ', 'cho'],
+      ['6', 'Pháp lý', 'Chờ', 'cho'],
+      ['7', 'Xuất tệp', 'Chờ', 'cho']
+    ];
+    const buoc = ds.map(([so, ten, trangThai, t]) => ({ so, ten, trangThai,
+      xong: t === 'xong', dangChay: t === 'chay',
+      nen: t === 'chay' ? '#fff8d6' : '#ffffff',
+      mauSo: t === 'cho' ? '#9aa09c' : '#b3122b' }));
+    const so = [
+      ['Đoạn 26', 'Ngày tháng', '“30/02/2026” không tồn tại → đề xuất'],
+      ['Bảng 2', 'Số liệu', 'Tổng cộng 125.500.000 → 120.500.000'],
+      ['Đoạn 8', 'Số liệu', 'Tăng 15% → 13,26% (máy tính lại)'],
+      ['Đoạn 9', 'Viết hoa', '“khoản 2 điều 5” → “khoản 2 Điều 5”'],
+      ['Đoạn 7', 'Lặp từ', '“trên địa bàn trên địa bàn” → bỏ lặp'],
+      ['Đoạn 7', 'Chính tả', '“sát nhập” → “sáp nhập”']
+    ].map(([vt, nhom, nd]) => ({ vt, nhom, nd }));
+    return { buoc, so };
+  }
+}
+</script>
+</body>
+</html>

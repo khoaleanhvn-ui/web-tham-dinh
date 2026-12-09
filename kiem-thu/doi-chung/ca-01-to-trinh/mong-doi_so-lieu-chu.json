@@ -1,0 +1,21 @@
+[
+  {
+    "doan": 10,
+    "so": "120.500.000",
+    "chu": "Một trăm hai mươi triệu năm trăm nghìn đồng",
+    "trang_thai": "dung"
+  },
+  {
+    "doan": 10,
+    "so": "45.000.000",
+    "chu": "Bốn mươi lăm triệu đồng chẵn",
+    "trang_thai": "dung"
+  },
+  {
+    "doan": 10,
+    "so": "70.500.000",
+    "chu": "Bảy mươi triệu đồng",
+    "trang_thai": "sai",
+    "chu_doc_ra": "70.000.000"
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "_ghi_chu": "Dữ liệu cho kiem_tra_tu_dong.py. 'chinh_ta': lỗi CHẮC CHẮN sai -> từ đúng (khớp nguyên từ, không phân biệt hoa thường, giữ kiểu hoa của chữ đầu). Chỉ thêm cặp nào chắc chắn sai trong MỌI ngữ cảnh. 'tu_loi_thoi': chỉ để CẢNH BÁO, không bao giờ tự sửa.",
+  "chinh_ta": {
+    "sát nhập": "sáp nhập",
+    "xát nhập": "sáp nhập",
+    "bàng giao": "bàn giao",
+    "chuẩn đoán": "chẩn đoán",
+    "sơ xuất": "sơ suất",
+    "tựu chung": "tựu trung",
+    "nổ lực": "nỗ lực",
+    "sử lý": "xử lý",
+    "sử lí": "xử lí",
+    "dải quyết": "giải quyết",
+    "chách nhiệm": "trách nhiệm",
+    "kiểm xoát": "kiểm soát",
+    "sắp sếp": "sắp xếp",
+    "xắp xếp": "sắp xếp",
+    "xắp sếp": "sắp xếp",
+    "xâu sát": "sâu sát",
+    "sâu xát": "sâu sát",
+    "xát sao": "sát sao",
+    "sát xao": "sát sao",
+    "chiển khai": "triển khai",
+    "chuyên nghành": "chuyên ngành",
+    "nghành": "ngành",
+    "ngiêm túc": "nghiêm túc",
+    "giảm xút": "giảm sút",
+    "suất sắc": "xuất sắc",
+    "sản suất": "sản xuất",
+    "đề suất": "đề xuất",
+    "năng xuất": "năng suất",
+    "công xuất": "công suất",
+    "bổ xung": "bổ sung",
+    "sung quanh": "xung quanh",
+    "dữ gìn": "giữ gìn",
+    "truẩn bị": "chuẩn bị",
+    "trú trọng": "chú trọng",
+    "chỉnh chu": "chỉn chu",
+    "sáng lạng": "xán lạn",
+    "xán lạng": "xán lạn",
+    "bứt xúc": "bức xúc",
+    "vô hình chung": "vô hình trung",
+    "chín mùi": "chín muồi",
+    "cọ sát": "cọ xát",
+    "chiệt để": "triệt để",
+    "chân trọng": "trân trọng",
+    "lảng phí": "lãng phí",
+    "thực hiên": "thực hiện",
+    "dám sát": "giám sát",
+    "sét duyệt": "xét duyệt",
+    "kiễm tra": "kiểm tra",
+    "kiếm tra": "kiểm tra",
+    "trử lượng": "trữ lượng",
+    "dự chữ": "dự trữ",
+    "chung tâm": "trung tâm",
+    "quyết liêt": "quyết liệt",
+    "tổ chưc": "tổ chức",
+    "hiệu qủa": "hiệu quả",
+    "kết qủa": "kết quả",
+    "qủa": "quả",
+    "thủ tuc": "thủ tục",
+    "khắc phục hâu quả": "khắc phục hậu quả"
+  },
+  "lap_hop_le": [
+    "từ từ",
+    "ngày ngày",
+    "người người",
+    "nhà nhà",
+    "ai ai",
+    "đâu đâu",
+    "đời đời",
+    "mãi mãi",
+    "lâu lâu",
+    "thường thường",
+    "dần dần",
+    "đều đều",
+    "xa xa",
+    "gần gần",
+    "nhiều nhiều",
+    "vừa vừa",
+    "hơi hơi",
+    "năm năm",
+    "tháng tháng",
+    "chiều chiều",
+    "sáng sáng",
+    "tối tối",
+    "đêm đêm",
+    "cao cao",
+    "thấp thấp",
+    "nhỏ nhỏ",
+    "to to"
+  ],
+  "tu_chuc_nang": [
+    "của",
+    "và",
+    "các",
+    "những",
+    "được",
+    "là",
+    "cho",
+    "trong",
+    "với",
+    "để",
+    "đã",
+    "sẽ",
+    "đang",
+    "theo",
+    "tại",
+    "về",
+    "có",
+    "không",
+    "này",
+    "đó",
+    "thì",
+    "mà",
+    "nhưng",
+    "hoặc",
+    "cũng",
+    "vẫn",
+    "đến",
+    "trên",
+    "dưới",
+    "việc",
+    "một",
+    "bị",
+    "do",
+    "vì",
+    "nên",
+    "khi",
+    "nếu",
+    "như",
+    "ra",
+    "vào",
+    "lại",
+    "đối",
+    "tới",
+    "từng",
+    "mỗi",
+    "cùng",
+    "hay",
+    "rằng",
+    "bằng"
+  ],
+  "tu_loi_thoi": [
+    {
+      "mau": "\\bcấp huyện\\b",
+      "goi_y": "Từ 01/7/2025 không còn cấp huyện (chính quyền địa phương 2 cấp). Xác định cơ quan kế thừa nhiệm vụ (UBND tỉnh, sở hoặc UBND cấp xã)."
+    },
+    {
+      "mau": "\\b(?:UBND|Uỷ ban nhân dân|Ủy ban nhân dân|HĐND|Hội đồng nhân dân|Công an|Thanh tra|Ban Chỉ huy Quân sự)\\s+(?:huyện|thị xã|thị trấn)\\b",
+      "goi_y": "Cơ quan cấp huyện/thị xã/thị trấn đã kết thúc hoạt động sau sắp xếp 2025; kiểm tra tên cơ quan hiện hành."
+    },
+    {
+      "mau": "\\bhuyện (?:[A-ZĐÀ-Ỹ]\\w*)(?: [A-ZĐÀ-Ỹ]\\w*)*",
+      "goi_y": "Địa danh cấp huyện đã không còn là đơn vị hành chính; kiểm tra cách gọi hiện hành (nếu chỉ nhắc lịch sử thì giữ nguyên)."
+    },
+    {
+      "mau": "\\bthị xã (?:[A-ZĐÀ-Ỹ]\\w*)(?: [A-ZĐÀ-Ỹ]\\w*)*",
+      "goi_y": "Thị xã (vd. thị xã Cai Lậy) không còn là đơn vị hành chính từ 01/7/2025; kiểm tra tên gọi hiện hành."
+    },
+    {
+      "mau": "\\bthị trấn (?:[A-ZĐÀ-Ỹ]\\w*)(?: [A-ZĐÀ-Ỹ]\\w*)*",
+      "goi_y": "Thị trấn đã được sắp xếp thành xã/phường mới; kiểm tra tên gọi hiện hành."
+    },
+    {
+      "mau": "\\btỉnh Tiền Giang\\b",
+      "goi_y": "Tỉnh Tiền Giang đã sắp xếp vào tỉnh Đồng Tháp (khoản 21 Điều 1 Nghị quyết số 202/2025/QH15). Kiểm tra văn bản của tỉnh Tiền Giang cũ còn được áp dụng hay đã được thay thế."
+    },
+    {
+      "mau": "\\bPhường\\s+\\d+\\b",
+      "goi_y": "Phường đặt tên theo số (vd. Phường 1, thị xã Cai Lậy cũ) đã được sắp xếp; kiểm tra theo Nghị quyết số 1663/NQ-UBTVQH15."
+    },
+    {
+      "mau": "\\b(?:Sở|Bộ|Phòng)\\s+Kế hoạch và Đầu tư\\b",
+      "goi_y": "Cơ quan kế hoạch và đầu tư đã hợp nhất vào cơ quan tài chính năm 2025; kiểm tra tên hiện hành."
+    },
+    {
+      "mau": "\\b(?:Sở|Bộ|Phòng)\\s+Lao động\\s*[-–,]?\\s*Thương binh",
+      "goi_y": "Ngành lao động - thương binh và xã hội đã được sắp xếp năm 2025 (chủ yếu vào ngành nội vụ); kiểm tra cơ quan hiện hành."
+    },
+    {
+      "mau": "\\b(?:Sở|Bộ)\\s+Thông tin và Truyền thông\\b",
+      "goi_y": "Ngành thông tin và truyền thông đã hợp nhất với khoa học và công nghệ năm 2025; kiểm tra tên hiện hành."
+    },
+    {
+      "mau": "\\b(?:Sở|Bộ)\\s+Giao thông vận tải\\b",
+      "goi_y": "Ngành giao thông vận tải đã hợp nhất vào ngành xây dựng năm 2025; kiểm tra tên hiện hành."
+    },
+    {
+      "mau": "\\b(?:Sở|Bộ|Phòng)\\s+Tài nguyên và Môi trường\\b",
+      "goi_y": "Ngành tài nguyên và môi trường đã hợp nhất với nông nghiệp (Nông nghiệp và Môi trường) năm 2025; kiểm tra tên hiện hành."
+    },
+    {
+      "mau": "\\b(?:Sở|Bộ)\\s+Nông nghiệp và Phát triển nông thôn\\b",
+      "goi_y": "Đã hợp nhất thành ngành Nông nghiệp và Môi trường năm 2025; kiểm tra tên hiện hành."
+    },
+    {
+      "mau": "\\bPhòng\\s+(?:Tài chính\\s*[-–]\\s*Kế hoạch|Nội vụ|Tư pháp|Y tế|Giáo dục và Đào tạo|Văn hoá và Thông tin|Văn hóa và Thông tin|Quản lý đô thị|Kinh tế(?!,?\\s*Hạ tầng))\\b",
+      "goi_y": "Đây là phòng chuyên môn cấp huyện cũ. Cấp phường hiện có các cơ quan chuyên môn khác (vd. Văn phòng HĐND và UBND, Phòng Kinh tế, Hạ tầng và Đô thị, Phòng Văn hoá - Xã hội); kiểm tra tên đúng."
+    },
+    {
+      "mau": "\\b77/2015/QH13\\b|\\bLuật Tổ chức chính quyền địa phương (?:năm |ngày 19 tháng 6 năm )?2015\\b|\\b65/2025/QH15\\b",
+      "goi_y": "Luật Tổ chức chính quyền địa phương năm 2015 và Luật số 65/2025/QH15 đã được thay thế; luật hiện hành (tại thời điểm soạn skill) là Luật số 72/2025/QH15 – PHẢI xác minh lại hiệu lực."
+    },
+    {
+      "mau": "\\b80/2015/QH13\\b|\\bLuật Ban hành văn bản quy phạm pháp luật (?:năm |ngày 22 tháng 6 năm )?2015\\b",
+      "goi_y": "Luật Ban hành văn bản quy phạm pháp luật năm 2015 đã được thay thế bởi luật năm 2025 – xác minh số hiệu, hiệu lực."
+    }
+  ]
+}

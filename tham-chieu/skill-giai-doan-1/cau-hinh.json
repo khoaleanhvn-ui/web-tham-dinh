@@ -1,0 +1,39 @@
+{
+  "_ghi_chu": "Cấu hình đơn vị. Sửa trực tiếp file này rồi đóng gói lại skill nếu thông tin thay đổi. Tên các phòng chuyên môn dưới đây cần người dùng xác nhận lại.",
+  "tinh": "Đồng Tháp",
+  "ten_co_quan": "Uỷ ban nhân dân phường Thanh Hoà",
+  "ten_co_quan_in_hoa": ["UỶ BAN NHÂN DÂN", "PHƯỜNG THANH HOÀ"],
+  "co_quan_chu_quan_viet_tat": "UBND PHƯỜNG THANH HOÀ",
+  "ky_hieu_co_quan": "UBND",
+  "dia_danh": "Thanh Hoà",
+  "don_vi_truc_thuoc": [
+    {"ten": "Văn phòng Hội đồng nhân dân và Uỷ ban nhân dân", "in_hoa": "VĂN PHÒNG HĐND VÀ UBND", "viet_tat": "VP", "chuc_vu_truong": "CHÁNH VĂN PHÒNG"},
+    {"ten": "Phòng Kinh tế, Hạ tầng và Đô thị", "in_hoa": "PHÒNG KINH TẾ, HẠ TẦNG VÀ ĐÔ THỊ", "viet_tat": "KTHTĐT", "chuc_vu_truong": "TRƯỞNG PHÒNG"},
+    {"ten": "Phòng Văn hoá - Xã hội", "in_hoa": "PHÒNG VĂN HOÁ - XÃ HỘI", "viet_tat": "VHXH", "chuc_vu_truong": "TRƯỞNG PHÒNG"}
+  ],
+  "nguoi_ky": {
+    "truong_phong": {"quyen_han": "", "chuc_vu": "TRƯỞNG PHÒNG", "kinh_gui": "Chủ tịch Uỷ ban nhân dân phường", "y_kien_lanh_dao": true},
+    "pho_chu_tich": {"quyen_han": "KT. CHỦ TỊCH", "chuc_vu": "PHÓ CHỦ TỊCH", "kinh_gui": "Chủ tịch Uỷ ban nhân dân phường", "y_kien_lanh_dao": true},
+    "chu_tich": {"quyen_han": "", "chuc_vu": "CHỦ TỊCH", "kinh_gui": "[cần bổ sung nơi trình]", "y_kien_lanh_dao": false}
+  },
+  "nguoi_ky_mac_dinh": "truong_phong",
+  "ky_hieu_phieu_trinh": "PTr",
+  "quy_uoc_dau_thanh": "cu",
+  "lam_tron_so_le": 2,
+  "co_chu_noi_dung": 14,
+  "thu_muc_noi_bo": "",
+  "tac_gia_sua_doi": "Claude rà soát",
+  "gop_nhom_nho": ["Khoảng trắng", "Dấu câu", "Quy ước dấu thanh"],
+  "viet_tat_thong_dung": ["UBND", "HĐND", "MTTQ", "VN", "TP", "KT-XH", "QP-AN", "ANTT", "CNTT", "CCHC", "TTHC"],
+  "nguon_tra_cuu": [
+    {"thu_tu": 1, "ten": "Cổng TTĐT Chính phủ – Hệ thống văn bản", "mien": ["chinhphu.vn", "vanban.chinhphu.vn"]},
+    {"thu_tu": 2, "ten": "Cổng Pháp luật quốc gia", "mien": ["phapluat.gov.vn"]},
+    {"thu_tu": 3, "ten": "Cơ sở dữ liệu quốc gia về pháp luật", "mien": ["vbpl.vn"]},
+    {"thu_tu": 4, "ten": "Công báo Chính phủ", "mien": ["congbao.chinhphu.vn"]},
+    {"thu_tu": 5, "ten": "Thư viện Pháp luật (nguồn tìm nhanh, thứ cấp)", "mien": ["thuvienphapluat.vn"]},
+    {"thu_tu": 6, "ten": "Công báo tỉnh Đồng Tháp", "mien": ["congbao.dongthap.gov.vn"]},
+    {"thu_tu": 7, "ten": "Cổng TTĐT tỉnh Đồng Tháp", "mien": ["dongthap.gov.vn"]},
+    {"thu_tu": 8, "ten": "Cổng TTĐT các xã, phường, sở ngành; nguồn khác", "mien": []},
+    {"thu_tu": 9, "ten": "Thư mục văn bản lưu trữ nội bộ trên máy người dùng", "mien": []}
+  ]
+}

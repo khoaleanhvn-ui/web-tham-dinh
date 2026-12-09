@@ -1,0 +1,2 @@
+[{"id":"T1","doan":8,"mo_ta":"Tỷ lệ thu so dự toán","bieu_thuc":"vn('12.345,6')/vn('15.000')*100","gia_tri_ghi":"82,3"},
+ {"id":"T2","doan":8,"mo_ta":"Tăng so cùng kỳ","bieu_thuc":"(vn('12.345,6')-vn('10.900'))/vn('10.900')*100","gia_tri_ghi":"15"}]

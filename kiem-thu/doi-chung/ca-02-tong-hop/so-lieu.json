@@ -1,0 +1,50 @@
+{
+ "ky_bao_cao": "Tháng 11/2026 (tổng hợp từ báo cáo tuần 1–4)",
+ "luy_ke_tu": "đầu năm 2026",
+ "nguon": [
+  {"id":"M","file":"BC-thang-10.docx","ky":"Tháng 10/2026 (đã ban hành)","la_moc":true},
+  {"id":"T1","file":"BC-tuan-1.docx","ky":"Tuần 1","thu_tu":1},
+  {"id":"T2","file":"BC-tuan-2.docx","ky":"Tuần 2","thu_tu":2},
+  {"id":"T3","file":"BC-tuan-3.docx","ky":"Tuần 3","thu_tu":3},
+  {"id":"T4","file":"BC-tuan-4.docx","ky":"Tuần 4","thu_tu":4}
+ ],
+ "chi_tieu": [
+  {"ma":"HS","ten":"Hồ sơ TTHC tiếp nhận","don_vi":"hồ sơ","loai":"dong_chay",
+   "dien_vao":[{"doan":3,"cu":"…","lan":1,"truong":"ky_nay"},{"doan":3,"cu":"…","lan":2,"truong":"luy_ke"}]},
+  {"ma":"DH","ten":"Hồ sơ giải quyết đúng hạn","don_vi":"hồ sơ","loai":"dong_chay",
+   "dien_vao":[{"doan":3,"cu":"…","lan":3,"truong":"ky_nay"},{"doan":3,"cu":"…","lan":4,"truong":"luy_ke"}]},
+  {"ma":"TL","ten":"Tỷ lệ giải quyết đúng hạn","don_vi":"%","loai":"ty_le","tu_so":"DH","mau_so":"HS","co_so":"ky_nay",
+   "dien_vao":[{"doan":3,"cu":"…","lan":5,"truong":"ky_nay"}]},
+  {"ma":"TB","ten":"Tin bài tuyên truyền","don_vi":"tin bài","loai":"dong_chay",
+   "dien_vao":[{"doan":4,"cu":"…","lan":1,"truong":"ky_nay"},{"doan":4,"cu":"…","lan":2,"truong":"luy_ke"},
+               {"doan":11,"cu":"","truong":"ky_nay"},{"doan":12,"cu":"","truong":"luy_ke"}]},
+  {"ma":"NS","ten":"Thu ngân sách","don_vi":"triệu đồng","loai":"dong_chay",
+   "dien_vao":[{"doan":5,"cu":"…","lan":1,"truong":"ky_nay"},{"doan":5,"cu":"…","lan":2,"truong":"luy_ke"},
+               {"doan":14,"cu":"","truong":"ky_nay"},{"doan":15,"cu":"","truong":"luy_ke"}]},
+  {"ma":"HN","ten":"Số hộ nghèo hiện có","don_vi":"hộ","loai":"ton","dien_vao":[{"doan":6,"cu":"…","lan":1,"truong":"ky_nay"}]}
+ ],
+ "gia_tri": [
+  {"ma":"HS","nguon":"M","ky_nay":"85","luy_ke":"1.230","vi_tri":"đoạn 1"},
+  {"ma":"HS","nguon":"T1","ky_nay":"30","luy_ke":"1.260","vi_tri":"đoạn 0"},
+  {"ma":"HS","nguon":"T2","khong_ro":"1.285","vi_tri":"đoạn 0"},
+  {"ma":"HS","nguon":"T3","ky_nay":"27","luy_ke":"1.312","vi_tri":"đoạn 0"},
+  {"ma":"HS","nguon":"T4","ky_nay":"31","luy_ke":"1.345","vi_tri":"đoạn 0"},
+  {"ma":"DH","nguon":"M","ky_nay":"82","luy_ke":"1.190"},
+  {"ma":"DH","nguon":"T1","ky_nay":"29","luy_ke":"1.219"},
+  {"ma":"DH","nguon":"T2","ky_nay":"25","luy_ke":"1.244"},
+  {"ma":"DH","nguon":"T3","ky_nay":"25","luy_ke":"1.244"},
+  {"ma":"DH","nguon":"T4","ky_nay":"30","luy_ke":"1.274"},
+  {"ma":"TB","nguon":"M","ky_nay":"12","luy_ke":"115"},
+  {"ma":"TB","nguon":"T1","ky_nay":"5","luy_ke":"120"},
+  {"ma":"TB","nguon":"T2","ky_nay":"4","luy_ke":"124"},
+  {"ma":"TB","nguon":"T3","ky_nay":"6","luy_ke":"130"},
+  {"ma":"TB","nguon":"T4","ky_nay":"3","luy_ke":"133"},
+  {"ma":"NS","nguon":"M","luy_ke":"8.450,5"},
+  {"ma":"NS","nguon":"T1","ky_nay":"210"},
+  {"ma":"NS","nguon":"T2","luy_ke":"8.900,5"},
+  {"ma":"NS","nguon":"T3","ky_nay":"180","luy_ke":"9.080,5","vi_tri":"Bảng 1"},
+  {"ma":"NS","nguon":"T4","ky_nay":"150","luy_ke":"9.230,5"},
+  {"ma":"HN","nguon":"M","so":"46"},
+  {"ma":"HN","nguon":"T1","so":"46"},{"ma":"HN","nguon":"T2","so":"45"},{"ma":"HN","nguon":"T3","so":"45"},{"ma":"HN","nguon":"T4","so":"45"}
+ ]
+}

@@ -1,0 +1,201 @@
+{
+  "van_ban": {
+    "doi_chieu_nguon": true
+  },
+  "sua_doi": [
+    {
+      "id": "TH6",
+      "doan": 4,
+      "cu": "…",
+      "lan": 1,
+      "moi": "18",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Tin bài tuyên truyền (trong kỳ) – Chắc chắn; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH7",
+      "doan": 4,
+      "cu": "…",
+      "lan": 2,
+      "moi": "133",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Tin bài tuyên truyền (lũy kế) – Chắc chắn; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH8",
+      "doan": 11,
+      "cu": "",
+      "lan": 1,
+      "moi": "18",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Tin bài tuyên truyền (trong kỳ) – Chắc chắn; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH9",
+      "doan": 12,
+      "cu": "",
+      "lan": 1,
+      "moi": "133",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Tin bài tuyên truyền (lũy kế) – Chắc chắn; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH10",
+      "doan": 5,
+      "cu": "…",
+      "lan": 1,
+      "moi": "780",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Thu ngân sách (trong kỳ) – Khá chắc; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH11",
+      "doan": 5,
+      "cu": "…",
+      "lan": 2,
+      "moi": "9.230,5",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Thu ngân sách (lũy kế) – Khá chắc; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH12",
+      "doan": 14,
+      "cu": "",
+      "lan": 1,
+      "moi": "780",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Thu ngân sách (trong kỳ) – Khá chắc; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH13",
+      "doan": 15,
+      "cu": "",
+      "lan": 1,
+      "moi": "9.230,5",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Thu ngân sách (lũy kế) – Khá chắc; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    },
+    {
+      "id": "TH14",
+      "doan": 6,
+      "cu": "…",
+      "lan": 1,
+      "moi": "45",
+      "nhom": "Tổng hợp số liệu",
+      "ly_do": "Số hộ nghèo hiện có (giá trị) – Chắc chắn; cách tính tại mục Số liệu tổng hợp của phiếu trình"
+    }
+  ],
+  "de_xuat": [
+    {
+      "id": "TH-DHS",
+      "doan": 3,
+      "neo": "…",
+      "lan": 1,
+      "nhom": "Số liệu",
+      "muc_do": "Chưa rõ",
+      "van_de": "Hồ sơ TTHC tiếp nhận: CHƯA ĐIỀN – Lệch lũy kế ở Tuần 4: 1.312 + 31 = 1.343 ≠ 1.345 (ghi trong nguồn); Hai cách tính lệch nhau: cộng số trong kỳ = 113; chênh lệch lũy kế = 115; Tuần 2: số 1.285 không ghi nhãn → xác định là LŨY KẾ vì bằng lũy kế suy từ kỳ sau (1.312 − 27)",
+      "de_xuat": "Xác minh với bộ phận cung cấp số liệu rồi điền. Cách tính đối chiếu: mục Số liệu tổng hợp, Bảng tổng hợp số liệu (Excel).",
+      "noi_dung_goc": "…"
+    },
+    {
+      "id": "TH-DDH",
+      "doan": 3,
+      "neo": "…",
+      "lan": 3,
+      "nhom": "Số liệu",
+      "muc_do": "Chưa rõ",
+      "van_de": "Hồ sơ giải quyết đúng hạn: CHƯA ĐIỀN – Lệch lũy kế ở Tuần 3: 1.244 + 25 = 1.269 ≠ 1.244 (ghi trong nguồn); Tuần 3 có số trong kỳ và lũy kế giống hệt Tuần 2 – nghi chép lại, chưa cập nhật; Hai cách tính lệch nhau: cộng số trong kỳ = 109; chênh lệch lũy kế = 84",
+      "de_xuat": "Xác minh với bộ phận cung cấp số liệu rồi điền. Cách tính đối chiếu: mục Số liệu tổng hợp, Bảng tổng hợp số liệu (Excel).",
+      "noi_dung_goc": "…"
+    },
+    {
+      "id": "TH-DTL",
+      "doan": 3,
+      "neo": "…",
+      "lan": 5,
+      "nhom": "Số liệu",
+      "muc_do": "Chưa rõ",
+      "van_de": "Tỷ lệ giải quyết đúng hạn: CHƯA ĐIỀN – Tử số hoặc mẫu số chưa chắc chắn",
+      "de_xuat": "Xác minh với bộ phận cung cấp số liệu rồi điền. Cách tính đối chiếu: mục Số liệu tổng hợp, Bảng tổng hợp số liệu (Excel).",
+      "noi_dung_goc": "…"
+    },
+    {
+      "id": "TH-DNS",
+      "doan": 5,
+      "neo": "…",
+      "lan": 1,
+      "nhom": "Số liệu",
+      "muc_do": "Cần xác minh",
+      "van_de": "Thu ngân sách: đã điền trong kỳ 780, lũy kế 9.230,5, trong kỳ 780, lũy kế 9.230,5 nhưng cần kiểm tra – Có số suy ra từ đẳng thức lũy kế (Tuần 1: lũy kế suy ra = 8.450,5 + 210; Tuần 2: số trong kỳ suy ra = 8.900,5 − 8.660,5), hai cách tính chưa độc lập hoàn toàn",
+      "de_xuat": "Xác minh với bộ phận cung cấp số liệu rồi xác nhận. Cách tính đối chiếu: mục Số liệu tổng hợp, Bảng tổng hợp số liệu (Excel).",
+      "noi_dung_goc": "…"
+    }
+  ],
+  "tong_hop_so_lieu": {
+    "ky_bao_cao": "Tháng 11/2026 (tổng hợp từ báo cáo tuần 1–4)",
+    "luy_ke_tu": "đầu năm 2026",
+    "nguon": "Tháng 10/2026 (đã ban hành) (BC-thang-10.docx); Tuần 1 (BC-tuan-1.docx); Tuần 2 (BC-tuan-2.docx); Tuần 3 (BC-tuan-3.docx); Tuần 4 (BC-tuan-4.docx)",
+    "chi_tieu": [
+      {
+        "ma": "HS",
+        "ten": "Hồ sơ TTHC tiếp nhận",
+        "don_vi": "hồ sơ",
+        "ky_nay": "113",
+        "luy_ke": "1.345",
+        "cach_tinh": "Cách 1: 30 + 25 + 27 + 31 = 113; Cách 2: 1.345 − 1.230 (lũy kế mốc) = 115",
+        "muc": "Nghi ngờ",
+        "canh_bao": "Lệch lũy kế ở Tuần 4: 1.312 + 31 = 1.343 ≠ 1.345 (ghi trong nguồn); Hai cách tính lệch nhau: cộng số trong kỳ = 113; chênh lệch lũy kế = 115; Tuần 2: số 1.285 không ghi nhãn → xác định là LŨY KẾ vì bằng lũy kế suy từ kỳ sau (1.312 − 27)"
+      },
+      {
+        "ma": "DH",
+        "ten": "Hồ sơ giải quyết đúng hạn",
+        "don_vi": "hồ sơ",
+        "ky_nay": "109",
+        "luy_ke": "1.274",
+        "cach_tinh": "Cách 1: 29 + 25 + 25 + 30 = 109; Cách 2: 1.274 − 1.190 (lũy kế mốc) = 84",
+        "muc": "Nghi ngờ",
+        "canh_bao": "Lệch lũy kế ở Tuần 3: 1.244 + 25 = 1.269 ≠ 1.244 (ghi trong nguồn); Tuần 3 có số trong kỳ và lũy kế giống hệt Tuần 2 – nghi chép lại, chưa cập nhật; Hai cách tính lệch nhau: cộng số trong kỳ = 109; chênh lệch lũy kế = 84"
+      },
+      {
+        "ma": "TL",
+        "ten": "Tỷ lệ giải quyết đúng hạn",
+        "don_vi": "%",
+        "ky_nay": "96,46",
+        "luy_ke": "",
+        "cach_tinh": "109 / 113 × 100 = 96,46%",
+        "muc": "Nghi ngờ",
+        "canh_bao": "Tử số hoặc mẫu số chưa chắc chắn"
+      },
+      {
+        "ma": "TB",
+        "ten": "Tin bài tuyên truyền",
+        "don_vi": "tin bài",
+        "ky_nay": "18",
+        "luy_ke": "133",
+        "cach_tinh": "Cách 1: 5 + 4 + 6 + 3 = 18; Cách 2: 133 − 115 (lũy kế mốc) = 18",
+        "muc": "Chắc chắn",
+        "canh_bao": ""
+      },
+      {
+        "ma": "NS",
+        "ten": "Thu ngân sách",
+        "don_vi": "triệu đồng",
+        "ky_nay": "780",
+        "luy_ke": "9.230,5",
+        "cach_tinh": "Cách 1: 210 + 240 + 180 + 150 = 780; Cách 2: 9.230,5 − 8.450,5 (lũy kế mốc) = 780",
+        "muc": "Khá chắc",
+        "canh_bao": "Có số suy ra từ đẳng thức lũy kế (Tuần 1: lũy kế suy ra = 8.450,5 + 210; Tuần 2: số trong kỳ suy ra = 8.900,5 − 8.660,5), hai cách tính chưa độc lập hoàn toàn"
+      },
+      {
+        "ma": "HN",
+        "ten": "Số hộ nghèo hiện có",
+        "don_vi": "hộ",
+        "ky_nay": "45",
+        "luy_ke": "",
+        "cach_tinh": "Lấy số tại thời điểm mới nhất: Tuần 4 = 45 (chỉ tiêu trạng thái, không cộng dồn)",
+        "muc": "Chắc chắn",
+        "canh_bao": ""
+      }
+    ]
+  }
+}
