@@ -1,10 +1,10 @@
 # Phiếu thử nghiệm chặng 1A (S1, S2, S3) – người dùng làm tay
 
-Căn cứ: thiết kế mục 11.2; `docs/lenh-claude-code.md` Lệnh 1. Kết quả phiếu này để luồng 1 chốt QĐ ở cổng G1: CSP cuối cùng và cách đặt CSP trên Mắt Bão (QĐ-08 chọn Netlify làm mặc định – người dùng không dùng Netlify), `GIOI_HAN_KY_TU_GOI` và định dạng gói v0, mức khả năng bản claude.ai cho từng kiểu người mở, kích thước tối đa một tài liệu `db`.
+Căn cứ: thiết kế mục 11.2; `docs/lenh-claude-code.md` Lệnh 1. Kết quả phiếu này để luồng 1 chốt QĐ ở cổng G1: CSP cuối cùng và cách đặt CSP trên Vibe Host Mắt Bão (QĐ-08 chọn Netlify làm mặc định – người dùng không dùng Netlify), `GIOI_HAN_KY_TU_GOI` và định dạng gói v0, mức khả năng bản claude.ai cho từng kiểu người mở, kích thước tối đa một tài liệu `db`.
 
 Mọi trang thử chỉ chứa **dữ liệu giả** (dự thảo ca-01 của bộ đối chứng). Không đưa văn bản thật vào các trang này.
 
-Phần Claude Code đã tự chạy (Playwright, máy chủ cục bộ, Chrome và Edge): S1 đạt 6/6 ca, S2 12/12 ca, S3 4/4 ca (S3 chỉ kiểm logic bằng `claude.use` giả lập). Phiếu này là phần **chỉ người dùng làm được**: đặt trang lên hosting Mắt Bão; dán gói vào ChatGPT, Gemini, Claude thật; mở artifact bằng 4 kiểu tài khoản.
+Phần Claude Code đã tự chạy (Playwright, máy chủ cục bộ, Chrome và Edge): S1 đạt 6/6 ca, S2 12/12 ca, S3 4/4 ca (S3 chỉ kiểm logic bằng `claude.use` giả lập). Phiếu này là phần **chỉ người dùng làm được**: đặt trang lên Vibe Host Mắt Bão và trỏ tên miền; dán gói vào ChatGPT, Gemini, Claude thật; mở artifact bằng 4 kiểu tài khoản.
 
 ---
 
@@ -18,47 +18,45 @@ Phần Claude Code đã tự chạy (Playwright, máy chủ cục bộ, Chrome v
 
 ---
 
-## S1 – CSP chặn gửi ra ngoài trên hosting Mắt Bão
+## S1 – CSP chặn gửi ra ngoài trên Vibe Host (Mắt Bão)
 
-Nơi đặt trang: **hosting Mắt Bão** (người dùng không dùng Netlify). Trang: thư mục `phat-hanh/thu-nghiem/s1-csp/`. Thư mục có sẵn ba cách đặt CSP, máy chủ nào cũng dùng được:
+Nơi đặt trang: **Vibe Host của Mắt Bão**, tên miền `trolyvanban.id.vn` (người dùng không dùng Netlify). Cách đưa trang lên và trỏ tên miền: làm theo **`docs/huong-dan-vibe-host.md`**, phần A, B (bắt buộc) và C (sau, khi đã có kết quả trên địa chỉ tạm).
 
-| Tệp | Dùng cho | Ghi chú |
+Có hai bản trang giống hệt nhau, chỉ khác cách phục vụ:
+
+| Website trên Vibe Host | Tệp tải lên | Header CSP |
 |---|---|---|
-| `.htaccess` | Hosting **Linux** (cPanel hoặc DirectAdmin; máy chủ Apache hoặc LiteSpeed) | Đặt header CSP; tệp ẩn, phải bật "hiện tệp ẩn" khi tải lên |
-| `web.config` | Hosting **Windows** (Plesk; máy chủ IIS) | Đặt header CSP và khai báo kiểu tệp `.woff2` |
-| Thẻ meta trong `index.html` | Mọi máy chủ | Dự phòng: vẫn chặn đủ 11 đường, chỉ thiếu `frame-ancestors` (chống nhúng trang vào khung) |
+| `thu-s1-node` | `s1-node.zip` | Máy chủ Node nhỏ tự gắn header CSP |
+| `thu-s1-tinh` | `s1-tinh.zip` | Tuỳ Vibe Host (chưa có tài liệu); thẻ meta CSP trong trang luôn có |
 
-Tệp `_headers` chỉ dùng cho máy chủ cục bộ của Claude Code; để lại hay xoá trên Mắt Bão đều không ảnh hưởng.
+Câu hỏi cần trả lời cho G1: trên Vibe Host, trang tĩnh có header CSP không; nếu không, bản Node có giữ được CSP và mọi khả năng (phông, IndexedDB, Clipboard, tải tệp) không.
 
-### S1-a. Đưa trang lên Mắt Bão
+### S1-a. Kiểm trên Chrome rồi Edge – làm cho từng địa chỉ
 
-| Bước | Làm ở đâu | Làm gì | Kết quả đúng | Khác thì làm gì |
-|---|---|---|---|---|
-| 1 | Trang quản trị hosting Mắt Bão | Xem gói hosting là Linux hay Windows (trang quản trị là cPanel/DirectAdmin → Linux; Plesk → Windows); ghi vào bảng kết quả | – | Không rõ: hỏi tổng đài Mắt Bão hoặc ghi "không rõ" và vẫn làm tiếp |
-| 2 | Quản lý tệp (File Manager) hoặc FTP | Trong thư mục web gốc (`public_html` với Linux; `httpdocs` hoặc `wwwroot` với Windows) tạo thư mục `thu-s1`; tải lên **toàn bộ** nội dung `phat-hanh/thu-nghiem/s1-csp/`, gồm cả thư mục con `thu-vien-ngoai` và tệp ẩn `.htaccess` (bật "Show Hidden Files"/"Hiện tệp ẩn") | Trong `thu-s1` có `index.html`, `.htaccess`, `web.config`, 4 tệp `.js`/`.css`, thư mục `thu-vien-ngoai` | Quản lý tệp không cho tải thư mục: nén `s1-csp` thành `.zip`, tải lên rồi dùng chức năng "Giải nén" (Extract) |
-| 3 | Chrome | Mở `https://<tên miền của anh/chị>/thu-s1/` (phải là **https**) | Trang "Phép thử S1" hiện; chữ dùng phông Be Vietnam Pro | Lỗi 500: xoá `.htaccess` (Linux) hoặc `web.config` (Windows), tải lại, ghi "máy chủ không nhận tệp cấu hình" rồi làm tiếp (chỉ còn thẻ meta). Chỉ mở được `http://`: ghi lại – Clipboard cần https |
-
-### S1-b. Kiểm trên Chrome rồi Edge
+Làm lần lượt với: địa chỉ tạm của `thu-s1-node`, địa chỉ tạm của `thu-s1-tinh`, rồi (sau phần C) `https://thu-s1.trolyvanban.id.vn`.
 
 | Bước | Làm ở đâu | Làm gì | Kết quả đúng | Khác thì làm gì |
 |---|---|---|---|---|
-| 1 | Chrome, trang S1 | Bấm **F12** → thẻ **Network** → bấm **Ctrl+R** để tải lại | Danh sách yêu cầu hiện trong thẻ Network | – |
-| 2 | DevTools → Network | Bấm dòng đầu tiên (`thu-s1/` hoặc `index.html`) → mục **Response Headers** | Có dòng `content-security-policy` bắt đầu bằng `default-src 'self'` và có `frame-ancestors 'none'` | Không có dòng đó: ghi "Header: không" (thẻ meta vẫn bảo vệ, nhưng phải báo) |
+| 1 | Chrome, mở địa chỉ đang thử | Bấm **F12** → thẻ **Network** → bấm **Ctrl+R** để tải lại | Danh sách yêu cầu hiện trong thẻ Network | – |
+| 2 | DevTools → Network | Bấm dòng đầu tiên (tên miền đang mở hoặc `index.html`) → mục **Response Headers** | Có dòng `content-security-policy` bắt đầu bằng `default-src 'self'` và có `frame-ancestors 'none'` | Không có dòng đó: ghi "Header: không" (thẻ meta vẫn bảo vệ, nhưng phải báo) |
 | 3 | DevTools → Network | Bấm dòng của một tệp `.woff2` → Response Headers → dòng `content-type` | `font/woff2` (hoặc `application/font-woff2`) | Khác hoặc tệp phông báo lỗi 404/415: ghi lại |
 | 4 | Trang S1 | Bấm **Thử ghi Clipboard**, rồi **Thử tải một tệp** | Bảng 1: cả 5 dòng "Chạy được"; trình duyệt tải về `phep-thu-s1.txt` | Dòng nào "KHÔNG chạy": ghi lại chữ ở cột Chi tiết |
 | 5 | Trang S1, bảng 2 | Đợi 5 giây | Dòng "Xong: 11/11 đường bị chặn"; cả 11 dòng "Bị chặn" | Dòng nào "KHÔNG thấy báo chặn": ghi tên đường gửi – lỗi nghiêm trọng, gửi ngay luồng 1 |
 | 6 | DevTools → Network | Bấm vào ô lọc (Filter), gõ `may-chu-ngoai` | Các dòng (nếu có) đều có trạng thái **(blocked:csp)**; không dòng nào có trạng thái số (200, 404…) | Có dòng trạng thái số hoặc "(failed)" không ghi csp: chụp màn hình gửi luồng 1 |
 | 7 | Microsoft Edge | Làm lại bước 1–6 trên Edge | Như trên | Như trên |
-| 8 | Trang quản trị Mắt Bão (không bắt buộc) | Sau khi ghi xong kết quả, có thể xoá thư mục `thu-s1` | – | – |
 
 ### Bảng ghi kết quả S1
 
-Loại hosting Mắt Bão (Linux/Windows; trang quản trị cPanel/DirectAdmin/Plesk): ……… · Địa chỉ đã thử chạy https: có / không · Phải xoá tệp cấu hình: không / `.htaccess` / `web.config`
+Vibe Host có cho triển khai `s1-tinh.zip` (không có `package.json`) không: có / không · Vibe Host có hỏi cổng, lệnh chạy không: ………
 
 | Nơi đặt | Trình duyệt | Header CSP có? (có/không) | Đường gửi bị chặn (x/11) | Yêu cầu ra tên miền khác không bị chặn (số dòng) | ES module | Phông (`content-type`) | IndexedDB | Clipboard | Tải Blob | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Mắt Bão | Chrome | | | | | | | | | |
-| Mắt Bão | Edge | | | | | | | | | |
+| Vibe Host `thu-s1-node` (địa chỉ tạm) | Chrome | | | | | | | | | |
+| Vibe Host `thu-s1-node` (địa chỉ tạm) | Edge | | | | | | | | | |
+| Vibe Host `thu-s1-tinh` (địa chỉ tạm) | Chrome | | | | | | | | | |
+| Vibe Host `thu-s1-tinh` (địa chỉ tạm) | Edge | | | | | | | | | |
+| Tên miền riêng `thu-s1.trolyvanban.id.vn` | Chrome | | | | | | | | | |
+| Tên miền riêng `thu-s1.trolyvanban.id.vn` | Edge | | | | | | | | | |
 | Cục bộ (Claude Code, tự động) | Chrome | có | 11/11 | 0 | chạy | chạy | chạy | chạy | chạy | Playwright 09/12/2026; chỉ meta: 11/11 |
 | Cục bộ (Claude Code, tự động) | Edge | có | 11/11 | 0 | chạy | chạy | chạy | chạy | chạy | như trên |
 

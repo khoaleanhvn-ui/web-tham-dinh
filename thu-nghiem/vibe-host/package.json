@@ -1,0 +1,14 @@
+{
+  "name": "thu-s1-csp",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Trang thử S1 (CSP) cho Vibe Host – máy chủ Node tự gắn header CSP",
+  "type": "module",
+  "main": "may-chu.js",
+  "scripts": {
+    "start": "node may-chu.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
