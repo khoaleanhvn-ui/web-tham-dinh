@@ -41,3 +41,4 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – commit <mã>`
 - 09/12/2026 – Lệnh 1/chặng 0 – khởi tạo kho, thu-vien-ngoai, du-lieu, cong-cu (KiemTraTenGoi, KiemTraHopDong) – npm test đạt 21/21, 0 vi phạm – commit 1dbe991, 1076925, 5650e51, 875b59b
 - 09/12/2026 – Lệnh 1/chặng 1A – S1 (trang thử CSP, máy chủ tĩnh, Playwright) – Chrome + Edge 6/6 đạt: 11/11 đường gửi bị chặn, 0 yêu cầu ra ngoài; đối chứng tắt CSP thấy 11 đường – commit 2a42441
+- 09/12/2026 – Lệnh 1/chặng 1A – S2 (gói mẫu v0 ca-01 9.973 ký tự/4 phần việc, lời nhắc nháp, bộ kiểm tối thiểu) – Playwright 12/12 – commit 53b9196
