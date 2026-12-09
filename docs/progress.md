@@ -1,50 +1,58 @@
 # Tiến độ
 
-Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1). Lệnh tiếp tục: "Làm tiếp theo docs/progress.md".
+Cập nhật cuối mỗi phiên (Claude Code). Lệnh tiếp tục: "Làm tiếp theo docs/progress.md".
 
-## Cổng
+## Cách làm hiện hành (QĐ-30)
 
-| Cổng | Sau lệnh | Nội dung nghiệm thu | Trạng thái |
-|---|---|---|---|
-| G1 | Lệnh 1 (chặng 0, 1A) | Kết quả phép thử S1–S3; chốt QĐ-20 trở đi | **Chờ nghiệm thu** (Lệnh 1 xong 09/12/2026) |
-| G2 | Lệnh 2 (chặng 1B, 2, 3) | AC-01, 02, 03, 07, 09 | Chưa tới |
-| G3 | Lệnh 3 (chặng 4) – MVP-1 | AC-04, 05, 08, 12, 13, 14, 15, 17, 18, 20 | Chưa tới |
-| G4 | Lệnh 4, sau chặng 5 – MVP | AC-05, 06, 07, 10, 11, 16, 19, 21 | Chưa tới |
-| – | Lệnh 4, chặng 6, 7 | Toàn bộ AC-01…21; thí điểm 2–3 cán bộ; người dùng đồng ý gộp `main` | Chưa tới |
+Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các cổng G1–G4. Claude Code làm liền Lệnh 2–4 (chặng 1B…7), rồi triển khai lên Vibe Host (Mắt Bão), tên miền `trolyvanban.id.vn`. Người dùng vẫn duyệt bản cuối trước khi gộp `main`.
 
 ## Đã xong
 
-- 08/12/2026 – Luồng 1: thiết kế 1.0 (chốt QĐ-01…19, CC-1…CC-7), `CLAUDE.md`, `decisions.md`, `acceptance-criteria.md` (AC-01…21), `so-loi.md`, `kiem-tra-truoc-phat-hanh.md`, `lenh-claude-code.md` (4 lệnh), bộ đối chứng ca-01, ca-02, skill giai đoạn 1 trong `tham-chieu/`.
+- 08/12/2026 – Luồng 1: thiết kế 1.0, `CLAUDE.md`, `decisions.md`, `acceptance-criteria.md`, `so-loi.md`, `kiem-tra-truoc-phat-hanh.md`, `lenh-claude-code.md`, bộ đối chứng ca-01, ca-02, skill giai đoạn 1.
+- Lệnh 1 (chặng 0, 1A): khởi tạo kho, công cụ kiểm, phép thử S1–S3.
+- Chặng 1B–3: tầng `loi/`, `cong/`, `van-ban/` (đọc/sửa .docx có theo dõi, phiếu trình NĐ30, xlsx), `nghiep-vu/` (9 quy tắc kiểm, số liệu, trích/tổng hợp số liệu, phiên 7 bước, AI, pháp lý, kho). Đối chứng ca-01, ca-02 trùng 100% bản Python.
+- Chặng 4–5: `tro-ly/` (cầu nối ChatGPT/Gemini/Claude/AI khác, Claude trực tiếp trên claude.ai), `dich-vu/` (7 dịch vụ, hợp đồng `hop-dong/v1`), gốc ghép `loi/UngDung.js`, kiểm thử luồng U1, U2 qua tầng dịch vụ.
+- Giao diện: `index.html` (CSP thẻ meta), design token, 11 thành phần, `GiaoDienChinh`, 15 màn hình. Đã chạy thử trong trình duyệt với bản đóng gói có header CSP: văn bản mẫu → rà nhanh → kết quả (tô vàng, phím J/K/A/B) → tải bản sửa, phiếu trình; thẩm định đầy đủ → chọn trợ lý → cầu nối (xem trước, che dữ liệu cá nhân, sao chép có dự phòng, dán kết quả, câu nhắc sửa); tổng hợp số liệu (5 tệp giả ca-02 → 41 số → xem lại nhãn); thư viện; cấu hình; lịch sử.
+- Đóng gói: `npm run dong-goi` → `phat-hanh/doc-lap/`, `phat-hanh/trolyvanban-doc-lap.zip`, `phat-hanh/claude-ai/` (QĐ-32). Hướng dẫn đưa lên: `docs/huong-dan-vibe-host.md`.
 
-## Đang làm
+## Kiểm thử hiện có
 
-- Lệnh 1 xong (chặng 0, 1A). Dừng, chờ cổng G1: người dùng làm `docs/phieu-thu-nghiem-1a.md`, luồng 1 đăng artifact S3 và chốt QĐ theo kết quả thử.
+- `npm test`: 44/44 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
+- `npm run kiem-thu-trinh-duyet` (Chrome): 12/12, gồm ca trang sản phẩm (AC-12: có header CSP, 0 yêu cầu ra tên miền khác, không lỗi console, tải được bản sửa và phiếu trình).
 
-## Việc tiếp theo
+| Nhóm AC | Tình trạng |
+|---|---|
+| AC-02, 03, 07 (logic), 09, 12 | Có ca tự động, đạt |
+| AC-08, 10, 14, 15, 17, 20 | Có ca ở tầng dịch vụ/trợ lý cho một phần mã lỗi và luồng; chưa có ca trình duyệt riêng cho từng AC |
+| AC-01, 04, 05, 11, 16, 19, 21 | Chức năng đã có trong giao diện; chưa có ca Playwright riêng |
+| AC-18 | Cần ca-04 (sinh bằng skill Python, cần python-docx) |
+| AC-06, 13 | Kiểm tay: 2 tài khoản claude.ai; dán kết quả từ 3 AI thật |
 
-- Sau khi luồng 1 ghi G1 "Đạt" và QĐ của G1: dán Lệnh 2 (chặng 1B, 2, 3).
-- **Cho luồng 1 (G1):** người dùng báo 09/12/2026 **không dùng Netlify, có Vibe Host của Mắt Bão và tên miền `trolyvanban.id.vn`**. QĐ-08 (Netlify mặc định, Mắt Bão phương án hai) và các chỗ nhắc Netlify (thiết kế mục 1, 8.3 `netlify.toml`, 10.4, 11.2–11.3; Lệnh 4 `netlify.toml`; AC G1) cần luồng 1 sửa. Claude Code không tự đổi QĐ-08 (CLAUDE.md §7a). Phiếu thử S1 đã chuyển sang Vibe Host (hai bản: tĩnh và Node tự gắn CSP – QĐ-29); hướng dẫn đưa lên và trỏ tên miền: `docs/huong-dan-vibe-host.md`.
-- Lưu ý cho Lệnh 2–3 (nêu ở báo cáo Lệnh 1): `tro-ly/` không được nhập `nghiep-vu/mo-hinh/` theo quy tắc tầng (QĐ-22) – `TroLyCauNoi.TaoGoiLenh` trả `GoiLenhAI[]` cần luồng 1 quyết định: trả dữ liệu thuần rồi `DichVuTroLy` dựng model, hay cho `tro-ly/` nhập `mo-hinh/`.
+## Việc tiếp theo (Claude Code)
+
+1. Chặng 6 chưa làm: `DichVuMau`, `DichVuSoanThao`, `ManHinhMau`, `ManHinhSoanThao` (việc "Soạn từ mẫu" đang hiện "sắp có").
+2. Thêm ca Playwright cho AC-01, 04, 11, 15, 16, 19, 21, và ca `[E_…]` đủ 28 mã lỗi (AC-10).
+3. ca-03, ca-04: cần người dùng cho phép cài `python-docx` (hoặc luồng 1 sinh kết quả mong đợi).
+4. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
 ## Việc chỉ người dùng làm được
 
-- [x] Cài Git, Node.js LTS, Claude Code trên máy test (Windows 11, RAM 8 GB).
-- [x] Tạo kho GitHub riêng tư `web-tham-dinh`, nhánh `giai-doan-2`; đưa gói bàn giao vào kho.
-- [ ] Gắn kho vào phiên luồng 1 để rà soát mã thật.
-- [x] Dán Lệnh 1 vào Claude Code.
-- [ ] Sau Lệnh 1: làm phép thử S1 (Vibe Host Mắt Bão, theo `docs/huong-dan-vibe-host.md`), S2 (ChatGPT, Gemini, Claude), S3 (4 kiểu người mở) theo `docs/phieu-thu-nghiem-1a.md`; gửi kết quả cho luồng 1.
-- [ ] Sinh kết quả mong đợi cho ca-03, ca-04 bằng skill Python (hoặc nhờ luồng 1) – khi Claude Code báo ở Lệnh 2.
-- [ ] Sau Lệnh 3: thử cầu nối với 3 AI thật (AC-13).
-- [ ] Sau chặng 5: thử AC-06 bằng 2 tài khoản claude.ai; cung cấp văn bản pháp luật công khai đầu tiên cho thư viện.
-- [ ] Đặt bản chính thức lên Vibe Host, tên miền `trolyvanban.id.vn` (cách làm chốt sau G1); chia sẻ bản claude.ai; chọn 2–3 cán bộ thí điểm.
+- [ ] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host, đặt header CSP, gắn `trolyvanban.id.vn`, kiểm theo mục 5 của `docs/huong-dan-vibe-host.md`.
+- [ ] Thử cầu nối với ChatGPT, Gemini, Claude thật (AC-13).
+- [ ] Thử bản claude.ai bằng 2 tài khoản (AC-06); chia sẻ bản claude.ai.
+- [ ] Cho phép cài `python-docx` để sinh ca-03, ca-04, hoặc nhờ luồng 1.
+- [ ] Duyệt bản cuối, đồng ý gộp `giai-doan-2` vào `main`.
 
 ## Nhật ký phiên
 
 Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – commit <mã>`
 - 09/12/2026 – Lệnh 1/chặng 0 – khởi tạo kho, thu-vien-ngoai, du-lieu, cong-cu (KiemTraTenGoi, KiemTraHopDong) – npm test đạt 21/21, 0 vi phạm – commit 1dbe991, 1076925, 5650e51, 875b59b
-- 09/12/2026 – Lệnh 1/chặng 1A – S1 (trang thử CSP, máy chủ tĩnh, Playwright) – Chrome + Edge 6/6 đạt: 11/11 đường gửi bị chặn, 0 yêu cầu ra ngoài; đối chứng tắt CSP thấy 11 đường – commit 2a42441
-- 09/12/2026 – Lệnh 1/chặng 1A – S2 (gói mẫu v0 ca-01 9.973 ký tự/4 phần việc, lời nhắc nháp, bộ kiểm tối thiểu) – Playwright 12/12 – commit 53b9196
-- 09/12/2026 – Lệnh 1/chặng 1A – S3 (trang thử claude.ai 5 mô-đun, KHA-NANG.md; Playwright ngoài claude.ai + giả lập claude.use 4/4) – commit 242d73f
-- 09/12/2026 – Lệnh 1/chặng 1A – phiếu thử `docs/phieu-thu-nghiem-1a.md`; QĐ-25…27; Playwright tổng 22/22 (Chrome, Edge); npm test 21/21 – Lệnh 1 xong, chờ G1
-- 09/12/2026 – Lệnh 1/chặng 1A – người dùng không dùng Netlify: S1 thêm `web.config` (IIS), bổ sung `.htaccess` (kiểu tệp); phiếu thử S1 chỉ còn Mắt Bão; chờ luồng 1 sửa QĐ-08
-- 09/12/2026 – Lệnh 1/chặng 1A – nơi đặt là Vibe Host + `trolyvanban.id.vn`: thêm `s1-tinh.zip`, `s1-node.zip` (máy chủ Node tự gắn CSP, đã thử cục bộ), `docs/huong-dan-vibe-host.md`, sửa phiếu S1; QĐ-29
+- 09/12/2026 – Lệnh 1/chặng 1A – S1, S2, S3, phiếu thử, QĐ-25…29 – Playwright 22/22 – commit 2a42441, 53b9196, 242d73f, 6d7e5fa, 7f7e749, f71c207
+- 09/12/2026 – QĐ-30: bỏ phiếu thử và cổng, làm trọn gói – commit 2434f39
+- 09/12/2026 – chặng 1B – loi, cong, TaiLieuDocx, SoThapPhan, 9 quy tắc kiểm, BoKiemTraSoLieu; đối chứng ca-01 – commit 3155d5f
+- 09/12/2026 – chặng 2 – van-ban (sửa có theo dõi, chú thích, phiếu trình, xlsx); đối chứng bản sửa ca-01 – commit ebfe9b5
+- 09/12/2026 – chặng 3 – so-lieu (trích, tổng hợp lũy kế); đối chứng ca-02 trùng 100% – commit cea363d, b1e50aa
+- 09/12/2026 – chặng 4–5 – nghiep-vu (phiên, AI, kho, pháp lý), tro-ly, dich-vu, hop-dong v1; QĐ-31 – commit 07939f2
+- 09/12/2026 – chặng 4–5 – UngDung, kiểm thử luồng U1/U2 – npm test 44/44 – commit 35d6e08
+- 09/12/2026 – giao diện – index.html, CSS, 11 thành phần, 15 màn; chạy thử trình duyệt các luồng – commit 39bcf73
+- 09/12/2026 – chặng 7 – DongGoiPhatHanh, ca Playwright trang sản phẩm (AC-12); QĐ-32; hướng dẫn Vibe Host – Playwright Chrome 12/12, npm test 44/44 – commit f91b065 và commit kèm tệp này
