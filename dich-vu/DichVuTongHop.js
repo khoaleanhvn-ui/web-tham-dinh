@@ -2,6 +2,9 @@ import { DichVuCoSo } from './DichVuCoSo.js';
 import { DichVuRaSoat } from './DichVuRaSoat.js';
 import { LoiUngDung } from '../loi/LoiUngDung.js';
 import { TaiLieuDocx } from '../van-ban/TaiLieuDocx.js';
+import { TrinhTaoBanSua } from '../van-ban/TrinhTaoBanSua.js';
+import { TrinhXuatXlsx } from '../van-ban/TrinhXuatXlsx.js';
+import { TrinhBam } from '../cong/TrinhBam.js';
 import { BoTrichSoLieu } from '../nghiep-vu/so-lieu/BoTrichSoLieu.js';
 import { BoTongHopSoLieu } from '../nghiep-vu/so-lieu/BoTongHopSoLieu.js';
 import { QuyTacChoTrong } from '../nghiep-vu/kiem-tra/QuyTacChoTrong.js';
@@ -17,6 +20,8 @@ export class DichVuTongHop extends DichVuCoSo {
     const kho = boChua.Lay('khoDuLieu');
     this.khoPhien = new KhoPhienRaSoat(kho);
     this.khoCauHinh = new KhoCauHinh(kho);
+    /** Tệp mẫu trong bộ nhớ khi trang mở. */
+    this.nhiPhanMau = new Map();
   }
 
   static TenTep(tep, macDinh) {
@@ -41,9 +46,11 @@ export class DichVuTongHop extends DichVuCoSo {
       }
       let choTrong = [];
       let tenTepMau = '';
+      let nhiMau = null;
       if (yeuCau.tepMau) {
         tenTepMau = DichVuTongHop.TenTep(yeuCau.tepMau, 'mau.docx');
-        const taiLieu = await TaiLieuDocx.Mo(await DichVuRaSoat.DocTep(DichVuTongHop.NoiDungTep(yeuCau.tepMau)));
+        nhiMau = await DichVuRaSoat.DocTep(DichVuTongHop.NoiDungTep(yeuCau.tepMau));
+        const taiLieu = await TaiLieuDocx.Mo(nhiMau);
         const doanText = taiLieu.LayDanhSachDoan().map((d) => [d.chiSo, d.LayChu()]);
         choTrong = new QuyTacChoTrong({ cauHinh: await this.khoCauHinh.Doc(), duLieu: {} }).KiemToanVan(taiLieu, doanText);
       }
@@ -54,6 +61,10 @@ export class DichVuTongHop extends DichVuCoSo {
         cacTep, ungVienSo: kq.so_lieu, vanBanNguon: kq.van_ban, choTrong, tenTepMau,
       });
       phien.duLieu.soLieu = phien.TaoBangNhanMau();
+      if (nhiMau) {
+        phien.duLieu.maBamMau = await TrinhBam.BamNhiPhan(nhiMau);
+        this.nhiPhanMau.set(phien.phienTongHopId, nhiMau);
+      }
       await this.khoPhien.LuuTongHop(phien);
       return { phienTongHopId: phien.phienTongHopId, ungVienSo: kq.so_lieu, vanBanNguon: kq.van_ban, choTrong, bangNhanMau: phien.duLieu.soLieu };
     });
@@ -136,6 +147,33 @@ export class DichVuTongHop extends DichVuCoSo {
       await this.khoPhien.Luu(phien, this.dongHo.LayChuoiIso());
       this.Phat('phien-thay-doi', { phienId: phien.phienId });
       return { buoc: 'SoLieu', trangThai: phien.LayTrangThai('SoLieu'), ...DichVuRaSoat.DemMuc(phien, 'SoLieu'), canhBao };
+    });
+  }
+
+  /** Xuất mẫu đã điền số (theo dõi thay đổi + chú thích ĐỀ XUẤT) hoặc bảng .xlsx. YeuCau {phienTongHopId, loai, tep?} */
+  XuatTep(yeuCau) {
+    return this.BocPhanHoi('DichVuTongHop.XuatTep', yeuCau, async () => {
+      const p = await this.khoPhien.DocTongHop(yeuCau.phienTongHopId);
+      const kq = p.duLieu.ketQua;
+      if (!kq) throw new LoiUngDung('E_DAU_VAO', 'Chưa tổng hợp số liệu.');
+      const taiXuong = this.boChua.Lay('taiXuong');
+      if (yeuCau.loai === 'BangTongHop') {
+        return taiXuong.LuuTep('Bang-tong-hop-so-lieu.xlsx', await TrinhXuatXlsx.Tao(kq.tong_hop_so_lieu), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      }
+      let nhi = this.nhiPhanMau.get(p.phienTongHopId) || null;
+      if (yeuCau.tep) {
+        nhi = await DichVuRaSoat.DocTep(yeuCau.tep);
+        if (p.duLieu.maBamMau && await TrinhBam.BamNhiPhan(nhi) !== p.duLieu.maBamMau) throw new LoiUngDung('E_DAU_VAO', 'Tệp vừa chọn khác tệp mẫu đã dùng để tổng hợp.');
+        this.nhiPhanMau.set(p.phienTongHopId, nhi);
+      }
+      if (!nhi) throw new LoiUngDung('E_DAU_VAO', 'Cần chọn lại tệp mẫu báo cáo để điền số.', { canTepGoc: true });
+      const ch = await this.khoCauHinh.Doc();
+      const { nhiPhan, baoCao } = await TrinhTaoBanSua.Tao(nhi, { van_ban: {}, phieu_trinh: {}, sua_doi: kq.sua_doi, de_xuat: kq.de_xuat }, {
+        tacGia: ch.tac_gia_sua_doi || 'Trợ lý rà soát', ngay: this.dongHo.LayChuoiIso(), gopNhomNho: ch.gop_nhom_nho || [],
+      });
+      const goc = (p.duLieu.tenTepMau || 'mau.docx').replace(/\.docx$/iu, '');
+      const daLuu = await taiXuong.LuuTep(`${goc}_da-dien-so.docx`, nhiPhan, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      return { ...daLuu, baoCao: { soSua: baoCao.soSua, soChuThich: baoCao.soChuThich, loi: baoCao.loi } };
     });
   }
 }

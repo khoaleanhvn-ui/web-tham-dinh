@@ -821,6 +821,44 @@
     "gia_tri"
    ],
    "additionalProperties": true
+  },
+  "DichVuRaSoat.TaoPhienThu": {
+   "type": "object",
+   "properties": {
+    "cheDo": {
+     "enum": [
+      "DayDu",
+      "RaNhanh"
+     ]
+    }
+   },
+   "required": [
+    "cheDo"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTongHop.XuatTep": {
+   "type": "object",
+   "properties": {
+    "phienTongHopId": {
+     "type": "string",
+     "pattern": "^TH-[A-Z2-7]{8,12}$"
+    },
+    "loai": {
+     "enum": [
+      "MauDaDien",
+      "BangTongHop"
+     ]
+    },
+    "tep": {
+     "description": "tệp mẫu chọn lại (khi trang đã đóng)"
+    }
+   },
+   "required": [
+    "phienTongHopId",
+    "loai"
+   ],
+   "additionalProperties": false
   }
  }
 }

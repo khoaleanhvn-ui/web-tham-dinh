@@ -122,6 +122,13 @@ export class DichVuRaSoat extends DichVuCoSo {
     });
   }
 
+  /** Mở dự thảo giả để thử (Tờ trình mẫu, dữ liệu minh hoạ). YeuCau {cheDo} → PhienTomTat */
+  async TaoPhienThu(yeuCau) {
+    const kiem = await this.BocPhanHoi('DichVuRaSoat.TaoPhienThu', yeuCau, async () => TrinhDocTep.DocTuDiaChi(new URL('../du-lieu/van-ban-thu/to-trinh-thu.docx', import.meta.url)));
+    if (!kiem.ok) return kiem;
+    return this.TaoPhien({ tep: kiem.duLieu, tenTep: 'To-trinh-thu.docx', cheDo: yeuCau.cheDo });
+  }
+
   /** YeuCau {phienId, buoc} → KetQuaBuoc */
   ChayBuoc(yeuCau) {
     return this.BocPhanHoi('DichVuRaSoat.ChayBuoc', yeuCau, async () => {

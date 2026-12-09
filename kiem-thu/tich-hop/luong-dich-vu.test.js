@@ -224,3 +224,24 @@ test('luồng U2 tổng hợp số liệu: trích → lưu bảng nhãn → tổ
   const mongDoi = (await readFile(new URL('mong-doi_tong-hop_in-ra.txt', THU_MUC), 'utf8')).replace(/\r\n/gu, '\n').split('\nĐã gộp vào')[0].trim();
   assert.equal(th.duLieu.banIn.trim(), mongDoi);
 });
+
+test('tổng hợp: xuất mẫu đã điền số và bảng .xlsx; văn bản thử mở được', async () => {
+  const { boChua, raSoat, taiXuong } = TaoUngDung();
+  const tongHop = boChua.Lay('dichVuTongHop');
+  const THU_MUC = new URL('../doi-chung/ca-02-tong-hop/', import.meta.url);
+  const tepNguon = [{ tenTep: 'BC-tuan-1.docx', duLieu: new Uint8Array(await readFile(new URL('nguon/BC-tuan-1.docx', THU_MUC))) }];
+  const trich = await tongHop.TrichSoLieu({ tepNguon, tepMau: { tenTep: 'mau.docx', duLieu: new Uint8Array(await readFile(new URL('mau.docx', THU_MUC))) } });
+  const { phienTongHopId } = trich.duLieu;
+  await tongHop.LuuBangNhan({ phienTongHopId, soLieu: JSON.parse(await readFile(new URL('so-lieu.json', THU_MUC), 'utf8')) });
+  await tongHop.TongHop({ phienTongHopId });
+  const mau = await tongHop.XuatTep({ phienTongHopId, loai: 'MauDaDien' });
+  assert.equal(mau.ok, true, JSON.stringify(mau.loi));
+  assert.equal(mau.duLieu.tenTep, 'mau_da-dien-so.docx');
+  assert.ok(mau.duLieu.baoCao.soSua > 0);
+  const bang = await tongHop.XuatTep({ phienTongHopId, loai: 'BangTongHop' });
+  assert.equal(bang.ok, true, JSON.stringify(bang.loi));
+  assert.ok(taiXuong.LayTep('Bang-tong-hop-so-lieu.xlsx'));
+  const thu = await raSoat.TaoPhienThu({ cheDo: 'RaNhanh' });
+  assert.equal(thu.ok, true, JSON.stringify(thu.loi));
+  assert.equal(thu.duLieu.tenTep, 'To-trinh-thu.docx');
+});

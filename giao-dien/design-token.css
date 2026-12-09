@@ -1,0 +1,33 @@
+/* Token màu, chữ, khoảng cách (thiết kế mục 4.3; mẫu luồng 2 trong docs/giao-dien/). */
+:root {
+  --mauChu: #1b1f1d;
+  --mauChuPhu: #5d625f;
+  --mauChuVua: #4a4f4c;
+  --mauNen: #ffffff;
+  --mauNenNhat: #fafaf7;
+  --mauNenXam: #f3f3ef;
+  --mauVien: #c9ccc8;
+  --mauVienNhat: #e3e3de;
+  --mauVienKhay: #7a807c;
+  --mauNhan: #b3122b;
+  --mauNhanDam: #8a1a2b;
+  --mauDaSua: #ffe45c;
+  --mauNenDaSua: #fff8d6;
+  --mauDeXuat: #b3122b;
+  --mauChacChan: #2f6b4f;
+  --mauNenChacChan: #e6f1ea;
+  --mauKhaChac: #9a5b00;
+  --mauNenKhaChac: #fbefd9;
+  --mauNghiNgo: #7a1f5c;
+  --mauNenNghiNgo: #f6e6f0;
+  --mauTieuDiem: #1d5fd1;
+
+  --phongChu: 'Be Vietnam Pro', system-ui, 'Segoe UI', sans-serif;
+  --phongVanBan: Tinos, 'Times New Roman', serif;
+  --coChu: 16px;
+  --coChuNho: 14px;
+  --coChuNhoNhat: 13px;
+  --boGoc: 10px;
+  --boGocLon: 18px;
+  --vungCham: 44px;
+}

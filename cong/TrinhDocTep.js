@@ -15,6 +15,21 @@ export class TrinhDocTep {
   }
 
   /**
+   * Đọc tệp đi kèm trang (cùng nguồn), vd. văn bản thử. Node: đọc từ đĩa.
+   * @param {URL} diaChi
+   * @returns {Promise<Uint8Array>}
+   */
+  static async DocTuDiaChi(diaChi) {
+    if (diaChi.protocol === 'file:') {
+      const { readFile } = await import('node:fs/promises');
+      return new Uint8Array(await readFile(diaChi));
+    }
+    const phanHoi = await fetch(diaChi);
+    if (!phanHoi.ok) throw new LoiUngDung('E_DAU_VAO', 'Không mở được văn bản thử.');
+    return new Uint8Array(await phanHoi.arrayBuffer());
+  }
+
+  /**
    * @param {number} kichThuoc byte
    * @param {number} [gioiHanMb]
    */
