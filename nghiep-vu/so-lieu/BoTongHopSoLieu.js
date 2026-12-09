@@ -265,6 +265,8 @@ export class BoTongHopSoLieu {
       tong_hop_so_lieu: { ky_bao_cao: dl.ky_bao_cao || '', luy_ke_tu: dl.luy_ke_tu || '', nguon: tenNguon, chi_tieu: tom },
       chiTiet,
       banIn: dongIn.join('\n'),
+      // Cảnh báo (thiết kế 4.5): thiếu báo cáo kỳ trước thì chỉ tính được một cách, mức cao nhất "Khá chắc"
+      cacMaLoi: mocN ? [] : [{ ma: 'E_THIEU_MOC_LUY_KE' }],
     };
   }
 

@@ -123,7 +123,7 @@ export class DichVuTongHop extends DichVuCoSo {
       await this.khoPhien.LuuTongHop(p);
       return {
         chiTieu: th.tong_hop_so_lieu.chi_tieu, suaDoi: th.sua_doi, deXuat: th.de_xuat, tongHopSoLieu: th.tong_hop_so_lieu,
-        banIn: th.banIn, chiTiet: th.chiTiet, canhBao, thieuMocLuyKe: !soLieu.nguon.some((n) => n.la_moc),
+        banIn: th.banIn, chiTiet: th.chiTiet, canhBao, thieuMocLuyKe: th.cacMaLoi.some((m) => m.ma === 'E_THIEU_MOC_LUY_KE'),
       };
     });
   }
