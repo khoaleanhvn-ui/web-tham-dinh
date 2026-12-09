@@ -17,6 +17,8 @@ import { DichVuTongHop } from '../dich-vu/DichVuTongHop.js';
 import { DichVuThuVien } from '../dich-vu/DichVuThuVien.js';
 import { DichVuCauHinh } from '../dich-vu/DichVuCauHinh.js';
 import { DichVuNguoiDung } from '../dich-vu/DichVuNguoiDung.js';
+import { DichVuMau } from '../dich-vu/DichVuMau.js';
+import { DichVuSoanThao } from '../dich-vu/DichVuSoanThao.js';
 
 /**
  * Gốc ghép thành phần (QĐ-22): nhận biết môi trường, lấy khả năng nền tảng, đăng ký mọi đối tượng dùng chung,
@@ -48,7 +50,9 @@ export class UngDung {
       .DangKy('dichVuTongHop', (b) => new DichVuTongHop(b))
       .DangKy('dichVuThuVien', (b) => new DichVuThuVien(b))
       .DangKy('dichVuCauHinh', (b) => new DichVuCauHinh(b))
-      .DangKy('dichVuNguoiDung', (b) => new DichVuNguoiDung(b));
+      .DangKy('dichVuNguoiDung', (b) => new DichVuNguoiDung(b))
+      .DangKy('dichVuMau', (b) => new DichVuMau(b))
+      .DangKy('dichVuSoanThao', (b) => new DichVuSoanThao(b));
     return boChua;
   }
 

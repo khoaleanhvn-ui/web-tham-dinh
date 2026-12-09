@@ -8,9 +8,10 @@ export class TrinhDungLoiNhac {
     NoiDung: { ten: 'Kiểm tra nội dung', khoa: ['de_xuat'], tep: 'kiem-tra-noi-dung.md', toanVan: false },
     PhapLy: { ten: 'Thẩm định pháp lý', khoa: ['de_xuat'], tep: 'tham-dinh-phap-ly.md', toanVan: false },
     LapBangSoLieu: { ten: 'Lập bảng số liệu', khoa: ['so_lieu'], tep: 'lap-bang-so-lieu.md', toanVan: false },
+    SoanDanY: { ten: 'Soạn dự thảo theo mẫu', khoa: ['duThao'], tep: 'soan-dan-y.md', toanVan: false },
   });
 
-  static CAC_TEP = ['khung-goi.md', 'lam-sach.md', 'trich-phep-tinh.md', 'kiem-tra-noi-dung.md', 'tham-dinh-phap-ly.md', 'lap-bang-so-lieu.md', 'sua-ket-qua.md'];
+  static CAC_TEP = ['khung-goi.md', 'lam-sach.md', 'trich-phep-tinh.md', 'kiem-tra-noi-dung.md', 'tham-dinh-phap-ly.md', 'lap-bang-so-lieu.md', 'soan-dan-y.md', 'sua-ket-qua.md'];
 
   static XUONG_DONG = '↵';
 
@@ -65,6 +66,7 @@ export class TrinhDungLoiNhac {
     const ketQua = {};
     for (const k of ['sua_doi', 'de_xuat', 'phep_tinh']) if (cacKhoa.includes(k)) ketQua[k] = [];
     if (cacKhoa.includes('so_lieu')) ketQua.so_lieu = { ky_bao_cao: '', luy_ke_tu: '', nguon: [], chi_tieu: [], gia_tri: [] };
+    if (cacKhoa.includes('duThao')) ketQua.duThao = { tieuDe: '', doan: [] };
     return JSON.stringify({ maGoi, phan, ketQua });
   }
 
@@ -101,6 +103,9 @@ export class TrinhDungLoiNhac {
     if (cacPhanViec.includes('PhapLy')) ra.push('# VĂN BẢN VIỆN DẪN MÁY TRÍCH', ...(pl.vanBanVienDan || []));
     if (cacPhanViec.includes('LapBangSoLieu')) {
       ra.push('# NGUỒN', ...(pl.nguon || []), '# ỨNG VIÊN SỐ', ...(pl.ungVienSo || []), '# CHỖ TRỐNG TRONG MẪU', ...(pl.choTrong || []));
+    }
+    if (cacPhanViec.includes('SoanDanY')) {
+      ra.push('# YÊU CẦU SOẠN', ...(pl.yeuCauSoan || []), '# KHUNG MẪU (đề mục và câu đầu các đoạn trong mẫu của đơn vị)', ...(pl.khungMau || []), ...(pl.viDu || []));
     }
     return ra;
   }

@@ -1,5 +1,6 @@
 import { PhienRaSoat } from '../phien/PhienRaSoat.js';
 import { PhienTongHop } from '../phien/PhienTongHop.js';
+import { PhienSoanThao } from '../phien/PhienSoanThao.js';
 import { ChuyenDoiLuocDo } from './ChuyenDoiLuocDo.js';
 import { LoiUngDung } from '../../loi/LoiUngDung.js';
 
@@ -59,5 +60,17 @@ export class KhoPhienRaSoat {
     const duLieu = await this.kho.Doc('phienTongHop', id);
     if (!duLieu) throw new LoiUngDung('E_KHONG_TIM_THAY_PHIEN', 'Không tìm thấy phiên tổng hợp số liệu này.', { phienTongHopId: id });
     return new PhienTongHop(ChuyenDoiLuocDo.NangCap(duLieu));
+  }
+
+  /** Phiên soạn thảo (U8) lưu chung kho với phiên tổng hợp, mã bắt đầu "ST-". */
+  async LuuSoanThao(phienSoanThao) {
+    await this.kho.Ghi('phienTongHop', phienSoanThao.phienSoanThaoId, phienSoanThao.SangJson());
+  }
+
+  /** @throws {LoiUngDung} E_KHONG_TIM_THAY_PHIEN */
+  async DocSoanThao(id) {
+    const duLieu = await this.kho.Doc('phienTongHop', id);
+    if (!duLieu || duLieu.loaiPhien !== 'SoanThao') throw new LoiUngDung('E_KHONG_TIM_THAY_PHIEN', 'Không tìm thấy phiên soạn thảo này.', { phienSoanThaoId: id });
+    return new PhienSoanThao(ChuyenDoiLuocDo.NangCap(duLieu));
   }
 }

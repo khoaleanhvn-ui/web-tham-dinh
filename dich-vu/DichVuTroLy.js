@@ -8,6 +8,8 @@ import { BoTiepNhanKetQuaAI } from '../nghiep-vu/ai/BoTiepNhanKetQuaAI.js';
 import { BoCheDuLieuCaNhan } from '../nghiep-vu/ai/BoCheDuLieuCaNhan.js';
 import { KhoPhienRaSoat } from '../nghiep-vu/kho/KhoPhienRaSoat.js';
 import { KhoCauHinh } from '../nghiep-vu/kho/KhoCauHinh.js';
+import { KhoMauVanBan } from '../nghiep-vu/kho/KhoMauVanBan.js';
+import { BoSoanThao } from '../nghiep-vu/noi-dung/BoSoanThao.js';
 
 /**
  * Điều phối AI (thiết kế 5.3): soạn yêu cầu (Nghiệp vụ) → trợ lý dựng gói / gọi trực tiếp → kiểm, tiếp nhận kết quả.
@@ -18,6 +20,7 @@ export class DichVuTroLy extends DichVuCoSo {
     const kho = boChua.Lay('khoDuLieu');
     this.khoPhien = new KhoPhienRaSoat(kho);
     this.khoCauHinh = new KhoCauHinh(kho);
+    this.khoMau = new KhoMauVanBan(kho);
   }
 
   get boChon() { return this.boChua.Lay('boChonTroLy'); }
@@ -26,8 +29,9 @@ export class DichVuTroLy extends DichVuCoSo {
     return { gomLamSach: tuyChon.gomLamSach !== false, cheDuLieuCaNhan: tuyChon.cheDuLieuCaNhan !== false };
   }
 
-  /** Phiên rà soát hoặc phiên tổng hợp theo yêu cầu. */
+  /** Phiên rà soát, phiên tổng hợp hoặc phiên soạn thảo theo yêu cầu. */
   async DocDoiTuong(yeuCau) {
+    if (yeuCau.phienSoanThaoId) return { loai: 'SoanThao', phien: await this.khoPhien.DocSoanThao(yeuCau.phienSoanThaoId) };
     if (yeuCau.phienTongHopId) return { loai: 'TongHop', phien: await this.khoPhien.DocTongHop(yeuCau.phienTongHopId) };
     if (!yeuCau.phienId) throw new LoiUngDung('E_DAU_VAO', 'Thiếu mã phiên.');
     return { loai: 'RaSoat', phien: await this.khoPhien.Doc(yeuCau.phienId) };
@@ -35,16 +39,18 @@ export class DichVuTroLy extends DichVuCoSo {
 
   async LuuDoiTuong(dt) {
     if (dt.loai === 'TongHop') await this.khoPhien.LuuTongHop(dt.phien);
+    else if (dt.loai === 'SoanThao') await this.khoPhien.LuuSoanThao(dt.phien);
     else await this.khoPhien.Luu(dt.phien, this.dongHo.LayChuoiIso());
-    this.Phat('phien-thay-doi', { phienId: dt.phien.duLieu.phienId || dt.phien.duLieu.phienTongHopId });
+    this.Phat('phien-thay-doi', { phienId: dt.phien.duLieu.phienSoanThaoId || dt.phien.duLieu.phienId || dt.phien.duLieu.phienTongHopId });
   }
 
   /** Dựng gói (không lưu). */
   async DungGoi(dt, tuyChon, maGoi) {
     const cauHinh = await this.khoCauHinh.Doc();
-    const soan = dt.loai === 'TongHop'
-      ? BoSoanYeuCauAI.SoanTongHop(dt.phien, { tuyChon })
-      : BoSoanYeuCauAI.Soan(dt.phien, { cauHinh, tuyChon });
+    let soan;
+    if (dt.loai === 'TongHop') soan = BoSoanYeuCauAI.SoanTongHop(dt.phien, { tuyChon });
+    else if (dt.loai === 'SoanThao') soan = BoSoanThao.SoanYeuCau(dt.phien, await this.khoMau.Doc(dt.phien.duLieu.mauId), { tuyChon });
+    else soan = BoSoanYeuCauAI.Soan(dt.phien, { cauHinh, tuyChon });
     const cacPhan = await this.boChon.LayTroLyDungGoi().TaoGoiLenh(soan.yeuCau, {
       maGoi, gioiHan: CauHinhUngDung.LayGiaTri('GIOI_HAN_KY_TU_GOI'), ngayTao: this.dongHo.LayChuoiIso(),
     });
@@ -122,7 +128,7 @@ export class DichVuTroLy extends DichVuCoSo {
   async TaoGoiNoiBo(yeuCau) {
     const dt = await this.DocDoiTuong(yeuCau);
     const dl = dt.phien.duLieu;
-    if (dt.loai === 'RaSoat' && !dl.xacNhanPhamVi) {
+    if (dt.loai !== 'TongHop' && !dl.xacNhanPhamVi) {
       throw new LoiUngDung('E_CHUA_XAC_NHAN_PHAM_VI', 'Cần xác nhận văn bản không chứa bí mật nhà nước trước khi gửi AI.');
     }
     const tuyChon = DichVuTroLy.ChuanTuyChon(yeuCau.tuyChon);
@@ -167,6 +173,11 @@ export class DichVuTroLy extends DichVuCoSo {
       if (ketQua.so_lieu) dl.soLieu = BoCheDuLieuCaNhan.KhoiPhuc(ketQua.so_lieu, goi.bangThay || []);
       goi.trangThai = 'DaNhan';
       ra.coBangSoLieu = Boolean(ketQua.so_lieu);
+    } else if (dt.loai === 'SoanThao') {
+      if (ketQua.duThao) dl.duThao = BoSoanThao.ChuanHoaDuThao(BoCheDuLieuCaNhan.KhoiPhuc(ketQua.duThao, goi.bangThay || []));
+      goi.trangThai = 'DaNhan';
+      ra.coDuThao = Boolean(ketQua.duThao);
+      ra.soDoanDuThao = dl.duThao ? dl.duThao.doan.length : 0;
     } else {
       const maBamHienTai = await DichVuTroLy.MaBam(dt, Object.keys(goi.maBamDoan || {}).map(Number));
       const kq = BoTiepNhanKetQuaAI.TiepNhan(dt.phien, goi, ketQua, { cauHinh: await this.khoCauHinh.Doc(), maBamHienTai });
@@ -208,12 +219,13 @@ export class DichVuTroLy extends DichVuCoSo {
         tong.cacPhan.push(kq.phan);
         tong.maGoi = kq.maGoi;
         if (kq.coBangSoLieu !== undefined) tong.coBangSoLieu = kq.coBangSoLieu;
+        if (kq.coDuThao !== undefined) Object.assign(tong, { coDuThao: kq.coDuThao, soDoanDuThao: kq.soDoanDuThao });
       }
       return tong;
     });
   }
 
-  /** YeuCau {phienId, maGoi} */
+  /** YeuCau {phienId|phienTongHopId|phienSoanThaoId, maGoi} */
   HuyGoi(yeuCau) {
     return this.BocPhanHoi('DichVuTroLy.HuyGoi', yeuCau, async () => {
       const dt = await this.DocDoiTuong(yeuCau);

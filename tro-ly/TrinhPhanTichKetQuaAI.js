@@ -13,6 +13,25 @@ export class TrinhPhanTichKetQuaAI {
 
   static MUC_DO_HOP_LE = ['Trái quy định', 'Lỗi thời', 'Chưa rõ', 'Cần xác minh', 'Góp ý'];
 
+  static KIEU_DOAN_HOP_LE = ['TieuDe1', 'TieuDe2', 'Doan'];
+
+  /** Kiểm "duThao" (phần việc SoanDanY) → {duThao|null, cacLoi}. */
+  static KiemDuThao(ds) {
+    const cacLoi = [];
+    if (!ds || typeof ds !== 'object' || Array.isArray(ds) || !Array.isArray(ds.doan)) {
+      return { duThao: null, cacLoi: ['"duThao" phải là đối tượng có "tieuDe" và mảng "doan".'] };
+    }
+    const doan = [];
+    ds.doan.forEach((d, viTri) => {
+      if (!d || typeof d !== 'object' || !TrinhPhanTichKetQuaAI.KIEU_DOAN_HOP_LE.includes(d.kieu) || typeof d.noiDung !== 'string' || !d.noiDung.trim()) {
+        cacLoi.push(`duThao.doan[${viTri}]: cần {"kieu": TieuDe1|TieuDe2|Doan, "noiDung": chữ}.`);
+        return;
+      }
+      doan.push({ kieu: d.kieu, noiDung: d.noiDung });
+    });
+    return { duThao: { tieuDe: typeof ds.tieuDe === 'string' ? ds.tieuDe : '', doan }, cacLoi };
+  }
+
   /** Cắt đối tượng JSON cân ngoặc bắt đầu tại "{" (bỏ qua ngoặc trong chuỗi). */
   static CatDoiTuong(chuoi, batDau) {
     let sau = 0;
@@ -114,6 +133,12 @@ export class TrinhPhanTichKetQuaAI {
     for (const khoa of goi.cacKhoa) {
       const ds = kq[khoa];
       if (ds === undefined || ds === null) continue;
+      if (khoa === 'duThao') {
+        const { duThao, cacLoi: loiDuThao } = T.KiemDuThao(ds);
+        cacLoi.push(...loiDuThao);
+        if (duThao && duThao.doan.length) ra.duThao = duThao;
+        continue;
+      }
       if (khoa === 'so_lieu') {
         if (typeof ds !== 'object' || Array.isArray(ds) || !Array.isArray(ds.nguon) || !Array.isArray(ds.chi_tieu) || !Array.isArray(ds.gia_tri)) {
           cacLoi.push('"so_lieu" phải có các mảng "nguon", "chi_tieu", "gia_tri".');
