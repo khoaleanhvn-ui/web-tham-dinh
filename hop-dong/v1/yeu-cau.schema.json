@@ -1,0 +1,826 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "hop-dong/v1/yeu-cau.schema.json",
+ "title": "Yêu cầu các phương thức dịch vụ – API 1.0",
+ "description": "Mỗi mục trong $defs là lược đồ YeuCau của một phương thức (Dịch vụ.Phương thức). Trường tệp kiểm riêng ở dịch vụ.",
+ "$defs": {
+  "DichVuRaSoat.TaoPhien": {
+   "type": "object",
+   "properties": {
+    "tep": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    },
+    "tenTep": {
+     "type": "string",
+     "maxLength": 255
+    },
+    "cheDo": {
+     "enum": [
+      "DayDu",
+      "RaNhanh"
+     ]
+    },
+    "nguoiKy": {
+     "type": "string",
+     "maxLength": 50
+    },
+    "coTongHop": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "tep",
+    "cheDo"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.ChayBuoc": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "buoc": {
+     "enum": [
+      "TiepNhan",
+      "LamSach",
+      "SoLieu",
+      "TheThuc",
+      "NoiDung",
+      "PhapLy"
+     ]
+    }
+   },
+   "required": [
+    "phienId",
+    "buoc"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.ChayTatCa": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    }
+   },
+   "required": [
+    "phienId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.LayKetQua": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    }
+   },
+   "required": [
+    "phienId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.CapNhatMuc": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "maMuc": {
+     "type": "string",
+     "pattern": "^(M|A|TH)[0-9A-Z-]+$"
+    },
+    "hanhDong": {
+     "enum": [
+      "ChapNhan",
+      "Bo",
+      "SuaNoiDung"
+     ]
+    },
+    "noiDungMoi": {
+     "type": "string",
+     "maxLength": 5000
+    }
+   },
+   "required": [
+    "phienId",
+    "maMuc",
+    "hanhDong"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.CapNhatHangLoat": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "boLoc": {
+     "type": "object",
+     "properties": {
+      "nguonGoc": {
+       "enum": [
+        "May",
+        "AI",
+        "TongHop"
+       ]
+      },
+      "nhom": {
+       "type": "string"
+      },
+      "mucDo": {
+       "type": "string"
+      },
+      "trangThai": {
+       "enum": [
+        "ChoDuyet",
+        "DaChapNhan",
+        "Bo"
+       ]
+      },
+      "loai": {
+       "enum": [
+        "sua_doi",
+        "de_xuat"
+       ]
+      }
+     },
+     "additionalProperties": false
+    },
+    "hanhDong": {
+     "enum": [
+      "ChapNhan",
+      "Bo"
+     ]
+    }
+   },
+   "required": [
+    "phienId",
+    "boLoc",
+    "hanhDong"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.CapNhatThongTin": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "vanBan": {
+     "type": "object"
+    },
+    "phieuTrinh": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "phienId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.XuatTep": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "loai": {
+     "enum": [
+      "BanSua",
+      "PhieuTrinh",
+      "BangTongHop",
+      "GoiThamDinh"
+     ]
+    },
+    "tep": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    }
+   },
+   "required": [
+    "phienId",
+    "loai"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.MoLaiPhien": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "tep": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    }
+   },
+   "required": [
+    "phienId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.DanhSachPhien": {
+   "type": "object",
+   "properties": {
+    "trang": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "kichThuoc": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.XoaPhien": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    }
+   },
+   "required": [
+    "phienId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.XuatPhien": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    }
+   },
+   "required": [
+    "phienId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuRaSoat.NhapPhien": {
+   "type": "object",
+   "properties": {
+    "tep": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    }
+   },
+   "required": [
+    "tep"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTongHop.TrichSoLieu": {
+   "type": "object",
+   "properties": {
+    "tepNguon": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 20
+    },
+    "tepMoc": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    },
+    "tepMau": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    }
+   },
+   "required": [
+    "tepNguon"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTongHop.LuuBangNhan": {
+   "type": "object",
+   "properties": {
+    "phienTongHopId": {
+     "type": "string",
+     "pattern": "^TH-[A-Z2-7]{8}$"
+    },
+    "soLieu": {
+     "$ref": "#/$defs/SoLieu"
+    }
+   },
+   "required": [
+    "phienTongHopId",
+    "soLieu"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTongHop.TongHop": {
+   "type": "object",
+   "properties": {
+    "phienTongHopId": {
+     "type": "string",
+     "pattern": "^TH-[A-Z2-7]{8}$"
+    }
+   },
+   "required": [
+    "phienTongHopId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTongHop.ApVaoPhien": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "phienTongHopId": {
+     "type": "string",
+     "pattern": "^TH-[A-Z2-7]{8}$"
+    }
+   },
+   "required": [
+    "phienId",
+    "phienTongHopId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTroLy.ChonTroLy": {
+   "type": "object",
+   "properties": {
+    "ma": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "ma"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTroLy.XacNhanPhamVi": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "khongPhaiVanBanMat": {
+     "const": true
+    }
+   },
+   "required": [
+    "phienId",
+    "khongPhaiVanBanMat"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTroLy.Goi": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "phienTongHopId": {
+     "type": "string",
+     "pattern": "^TH-[A-Z2-7]{8}$"
+    },
+    "tuyChon": {
+     "type": "object",
+     "properties": {
+      "gomLamSach": {
+       "type": "boolean"
+      },
+      "cheDuLieuCaNhan": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "DichVuTroLy.NhapKetQua": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "phienTongHopId": {
+     "type": "string",
+     "pattern": "^TH-[A-Z2-7]{8}$"
+    },
+    "vanBanDan": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000000
+    }
+   },
+   "required": [
+    "vanBanDan"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuTroLy.HuyGoi": {
+   "type": "object",
+   "properties": {
+    "phienId": {
+     "type": "string",
+     "pattern": "^P-[A-Z2-7]{12}$"
+    },
+    "maGoi": {
+     "type": "string",
+     "pattern": "^G-[A-Z2-7]{8}$"
+    }
+   },
+   "required": [
+    "phienId",
+    "maGoi"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuThuVien.NapTuTep": {
+   "type": "object",
+   "properties": {
+    "tep": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    },
+    "thongTin": {
+     "$ref": "#/$defs/ThongTinVanBan"
+    }
+   },
+   "required": [
+    "tep",
+    "thongTin"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuThuVien.TraCuu": {
+   "type": "object",
+   "properties": {
+    "tuKhoa": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "soHieu": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "chiConHieuLuc": {
+     "type": "boolean"
+    },
+    "trang": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "kichThuoc": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 50
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "DichVuThuVien.LayDieuKhoan": {
+   "type": "object",
+   "properties": {
+    "vanBanId": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "dieu": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "khoan": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "required": [
+    "vanBanId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuThuVien.CapNhatHieuLuc": {
+   "type": "object",
+   "properties": {
+    "vanBanId": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "hieuLuc": {
+     "enum": [
+      "ConHieuLuc",
+      "HetHieuLuc",
+      "HetMotPhan",
+      "ChuaCoHieuLuc",
+      "ChuaRo"
+     ]
+    },
+    "vanBanThayThe": {
+     "type": "string",
+     "maxLength": 300
+    }
+   },
+   "required": [
+    "vanBanId",
+    "hieuLuc"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuThuVien.XoaVanBan": {
+   "type": "object",
+   "properties": {
+    "vanBanId": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "vanBanId"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuCauHinh.LuuCauHinh": {
+   "type": "object",
+   "properties": {
+    "cauHinh": {
+     "type": "object"
+    }
+   },
+   "required": [
+    "cauHinh"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuCauHinh.NhapCauHinh": {
+   "type": "object",
+   "properties": {
+    "tep": {
+     "description": "File/Blob hoặc Uint8Array, kiểm riêng ở dịch vụ"
+    }
+   },
+   "required": [
+    "tep"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuCauHinh.XoaDuLieuTrenMay": {
+   "type": "object",
+   "properties": {
+    "xacNhan": {
+     "const": true
+    }
+   },
+   "required": [
+    "xacNhan"
+   ],
+   "additionalProperties": false
+  },
+  "ThongTinVanBan": {
+   "type": "object",
+   "properties": {
+    "soHieu": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "loai": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "coQuanBanHanh": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "ngayBanHanh": {
+     "type": "string",
+     "maxLength": 20
+    },
+    "trichYeu": {
+     "type": "string",
+     "maxLength": 1000
+    },
+    "hieuLuc": {
+     "enum": [
+      "ConHieuLuc",
+      "HetHieuLuc",
+      "HetMotPhan",
+      "ChuaCoHieuLuc",
+      "ChuaRo"
+     ]
+    },
+    "nguonUrl": {
+     "type": "string",
+     "pattern": "^(https://.*)?$"
+    },
+    "vanBanThayThe": {
+     "type": "string",
+     "maxLength": 300
+    }
+   },
+   "required": [
+    "soHieu"
+   ],
+   "additionalProperties": false
+  },
+  "SoLieu": {
+   "type": "object",
+   "properties": {
+    "ky_bao_cao": {
+     "type": "string"
+    },
+    "luy_ke_tu": {
+     "type": "string"
+    },
+    "nguon": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "file": {
+        "type": "string"
+       },
+       "ky": {
+        "type": "string"
+       },
+       "la_moc": {
+        "type": "boolean"
+       },
+       "thu_tu": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "id"
+      ],
+      "additionalProperties": true
+     }
+    },
+    "chi_tieu": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ma": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "ten": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "don_vi": {
+        "type": "string"
+       },
+       "loai": {
+        "enum": [
+         "dong_chay",
+         "ton",
+         "ty_le"
+        ]
+       },
+       "tu_so": {
+        "type": "string"
+       },
+       "mau_so": {
+        "type": "string"
+       },
+       "co_so": {
+        "enum": [
+         "ky_nay",
+         "luy_ke"
+        ]
+       },
+       "moc_bang_0": {
+        "type": "boolean"
+       },
+       "dien_vao": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "doan": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "cu": {
+           "type": "string"
+          },
+          "lan": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "truong": {
+           "enum": [
+            "ky_nay",
+            "luy_ke"
+           ]
+          },
+          "tien_to": {
+           "type": "string"
+          },
+          "hau_to": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "doan",
+          "cu"
+         ],
+         "additionalProperties": true
+        }
+       }
+      },
+      "required": [
+       "ma",
+       "ten",
+       "loai"
+      ],
+      "additionalProperties": true
+     }
+    },
+    "gia_tri": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ma": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "nguon": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "ky_nay": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       },
+       "luy_ke": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       },
+       "khong_ro": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       },
+       "so": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       },
+       "vi_tri": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "ma",
+       "nguon"
+      ],
+      "additionalProperties": true
+     }
+    }
+   },
+   "required": [
+    "nguon",
+    "chi_tieu",
+    "gia_tri"
+   ],
+   "additionalProperties": true
+  }
+ }
+}
