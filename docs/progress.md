@@ -13,25 +13,28 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - Chặng 1B–3: tầng `loi/`, `cong/`, `van-ban/` (đọc/sửa .docx có theo dõi, phiếu trình NĐ30, xlsx), `nghiep-vu/` (9 quy tắc kiểm, số liệu, trích/tổng hợp số liệu, phiên 7 bước, AI, pháp lý, kho). Đối chứng ca-01, ca-02 trùng 100% bản Python.
 - Chặng 4–5: `tro-ly/` (cầu nối ChatGPT/Gemini/Claude/AI khác, Claude trực tiếp trên claude.ai), `dich-vu/` (7 dịch vụ, hợp đồng `hop-dong/v1`), gốc ghép `loi/UngDung.js`, kiểm thử luồng U1, U2 qua tầng dịch vụ.
 - Giao diện: `index.html` (CSP thẻ meta), design token, 11 thành phần, `GiaoDienChinh`, 15 màn hình. Đã chạy thử trong trình duyệt với bản đóng gói có header CSP: văn bản mẫu → rà nhanh → kết quả (tô vàng, phím J/K/A/B) → tải bản sửa, phiếu trình; thẩm định đầy đủ → chọn trợ lý → cầu nối (xem trước, che dữ liệu cá nhân, sao chép có dự phòng, dán kết quả, câu nhắc sửa); tổng hợp số liệu (5 tệp giả ca-02 → 41 số → xem lại nhãn); thư viện; cấu hình; lịch sử.
+- Chặng 6 (QĐ-33): thư viện mẫu U6 (`DichVuMau`, `ManHinhMau`), báo cáo định kỳ U7 (mẫu + báo cáo nguồn → xem lại nhãn → tổng hợp → dự thảo sạch đã điền số → rà soát; kỳ sau dùng lại chỉ tiêu), dàn ý U8 (`SoanDanY` qua cầu nối AI hoặc khung không dùng AI → .docx khung NĐ30 → rà soát), gói thẩm định U9 (.zip ở màn Tải về). Điện thoại chỉ xem kết quả. Đủ ca `[E_…]` cho 28 mã lỗi (AC-10), ca Playwright chỉ dùng bàn phím (AC-11). Đã chạy thử trong trình duyệt: thêm mẫu → báo cáo tháng từ 5 tệp giả ca-02 → dán bảng nhãn qua cầu nối → tổng hợp → dự thảo 16 đoạn → tiếp nhận; mẫu kế hoạch → gói AI (che 2 dữ liệu cá nhân) → dán dự thảo → tệp .docx → rà soát (bước Thể thức không phát hiện lỗi); khung không dùng AI; khổ 375 px.
 - Đóng gói: `npm run dong-goi` → `phat-hanh/doc-lap/`, `phat-hanh/trolyvanban-doc-lap.zip`, `phat-hanh/claude-ai/` (QĐ-32). Hướng dẫn đưa lên: `docs/huong-dan-vibe-host.md`.
 
 ## Kiểm thử hiện có
 
-- `npm test`: 44/44 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
-- `npm run kiem-thu-trinh-duyet` (Chrome): 12/12, gồm ca trang sản phẩm (AC-12: có header CSP, 0 yêu cầu ra tên miền khác, không lỗi console, tải được bản sửa và phiếu trình).
+- `npm test`: 65/65 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
+- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 28/28 (14 ca × 2 trình duyệt), chạy lặp 2 lần đạt; gồm trang sản phẩm (AC-12) và hai luồng chỉ dùng bàn phím (AC-11).
 
 | Nhóm AC | Tình trạng |
 |---|---|
 | AC-02, 03, 07 (logic), 09, 12 | Có ca tự động, đạt |
-| AC-08, 10, 14, 15, 17, 20 | Có ca ở tầng dịch vụ/trợ lý cho một phần mã lỗi và luồng; chưa có ca trình duyệt riêng cho từng AC |
-| AC-01, 04, 05, 11, 16, 19, 21 | Chức năng đã có trong giao diện; chưa có ca Playwright riêng |
+| AC-10 | Đủ 28 mã có ca `[E_…]` (`kiem-thu/tich-hop/ma-loi.test.js`), có ca tự kiểm bảng đối chiếu; xem tay các màn còn lại |
+| AC-11 | Playwright chỉ bàn phím: luồng U1 và thêm mẫu → soạn khung (`kiem-thu/trinh-duyet/ban-phim.spec.js`); các màn khác dùng phần tử gốc (nút, ô nhập, ô chọn, details) – thử tay |
+| AC-08, 14, 15, 17, 20 | Có ca ở tầng dịch vụ/trợ lý; chưa có ca trình duyệt riêng cho từng AC |
+| AC-01, 04, 05, 16, 19, 21 | Chức năng đã có trong giao diện; chưa có ca Playwright riêng |
 | AC-18 | Cần ca-04 (sinh bằng skill Python, cần python-docx) |
 | AC-06, 13 | Kiểm tay: 2 tài khoản claude.ai; dán kết quả từ 3 AI thật |
 
 ## Việc tiếp theo (Claude Code)
 
-1. Chặng 6 chưa làm: `DichVuMau`, `DichVuSoanThao`, `ManHinhMau`, `ManHinhSoanThao` (việc "Soạn từ mẫu" đang hiện "sắp có").
-2. Thêm ca Playwright cho AC-01, 04, 11, 15, 16, 19, 21, và ca `[E_…]` đủ 28 mã lỗi (AC-10).
+1. Thêm ca Playwright cho AC-01, 04, 15, 16, 19, 21.
+2. Đóng gói lại và đưa bản có chặng 6 lên Vibe Host (người dùng làm, theo `docs/huong-dan-vibe-host.md`).
 3. ca-03, ca-04: cần người dùng cho phép cài `python-docx` (hoặc luồng 1 sinh kết quả mong đợi).
 4. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
@@ -56,3 +59,5 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 09/12/2026 – chặng 4–5 – UngDung, kiểm thử luồng U1/U2 – npm test 44/44 – commit 35d6e08
 - 09/12/2026 – giao diện – index.html, CSS, 11 thành phần, 15 màn; chạy thử trình duyệt các luồng – commit 39bcf73
 - 09/12/2026 – chặng 7 – DongGoiPhatHanh, ca Playwright trang sản phẩm (AC-12); QĐ-32; hướng dẫn Vibe Host – Playwright Chrome 12/12, npm test 44/44 – commit f91b065 và commit kèm tệp này
+- 09/12/2026 – chặng 6 – DichVuMau, DichVuSoanThao, BoSoanThao, TrinhTaoDuThao, TrinhDienMau, phần việc AI SoanDanY – npm test 49/49 – commit 195a87f
+- 09/12/2026 – chặng 6 – ManHinhMau, ManHinhSoanThao, cầu nối cho phiên soạn thảo, điện thoại chỉ xem; ca [E_…] đủ 28 mã (AC-10), Playwright bàn phím (AC-11); QĐ-33 – npm test 65/65, Playwright 28/28 – các commit sau 195a87f
