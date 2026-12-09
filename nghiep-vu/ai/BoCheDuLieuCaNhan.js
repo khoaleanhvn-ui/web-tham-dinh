@@ -5,8 +5,9 @@
 export class BoCheDuLieuCaNhan {
   static CAC_MAU = [
     { loai: 'Thư điện tử', mau: /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu },
-    { loai: 'Số điện thoại', mau: /(?<![\p{N}.,/])(?:\+84|0)(?:[ .]?\p{Nd}){9,10}(?![\p{N}])/gu },
-    { loai: 'Số định danh', mau: /(?<![\p{N}.,/])(?:\p{Nd}{12}|\p{Nd}{9})(?![\p{N}.,/])/gu },
+    // Dấu chấm, phẩy chỉ loại khi nằm giữa hai chữ số (số tiền, số thập phân); làm dấu câu thì vẫn che (L-004)
+    { loai: 'Số điện thoại', mau: /(?<![\p{N}/]|\p{N}[.,])(?:\+84|0)(?:[ .]?\p{Nd}){9,10}(?![\p{N}/]|[.,]\p{N})/gu },
+    { loai: 'Số định danh', mau: /(?<![\p{N}/]|\p{N}[.,])(?:\p{Nd}{12}|\p{Nd}{9})(?![\p{N}/]|[.,]\p{N})/gu },
     { loai: 'Họ tên', mau: /(?<=(?:[Ôô]ng|[Bb]à|[Aa]nh|[Cc]hị|[Đđ]ồng chí|[Đđ]\/c)\s)(?:\p{Lu}\p{Ll}*\s){1,4}\p{Lu}\p{Ll}*/gu },
   ];
 
