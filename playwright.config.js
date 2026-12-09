@@ -16,10 +16,15 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${CONG}`,
   },
   projects: cacKenh.map((kenh) => ({ name: kenh, use: { channel: kenh } })),
-  webServer: {
+  webServer: [{
     command: `node thu-nghiem/dong-goi-thu-nghiem.js && node thu-nghiem/may-chu-tinh.js --goc phat-hanh/thu-nghiem --cong ${CONG}`,
     url: `http://127.0.0.1:${CONG}/s1-csp/`,
     reuseExistingServer: false,
     timeout: 30000,
-  },
+  }, {
+    command: 'node cong-cu/DongGoiPhatHanh.js && node thu-nghiem/may-chu-tinh.js --goc phat-hanh --cong 4182',
+    url: 'http://127.0.0.1:4182/doc-lap/',
+    reuseExistingServer: false,
+    timeout: 60000,
+  }],
 });
