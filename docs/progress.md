@@ -6,7 +6,7 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 
 | Cổng | Sau lệnh | Nội dung nghiệm thu | Trạng thái |
 |---|---|---|---|
-| G1 | Lệnh 1 (chặng 0, 1A) | Kết quả phép thử S1–S3; chốt QĐ-20 trở đi | Chưa tới |
+| G1 | Lệnh 1 (chặng 0, 1A) | Kết quả phép thử S1–S3; chốt QĐ-20 trở đi | Đang làm Lệnh 1 |
 | G2 | Lệnh 2 (chặng 1B, 2, 3) | AC-01, 02, 03, 07, 09 | Chưa tới |
 | G3 | Lệnh 3 (chặng 4) – MVP-1 | AC-04, 05, 08, 12, 13, 14, 15, 17, 18, 20 | Chưa tới |
 | G4 | Lệnh 4, sau chặng 5 – MVP | AC-05, 06, 07, 10, 11, 16, 19, 21 | Chưa tới |
@@ -18,11 +18,10 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 
 ## Đang làm
 
-- (chưa bắt đầu – chờ người dùng tạo kho và dán Lệnh 1)
+- Lệnh 1 – chặng 1A: trang phép thử S1, S2, S3; phiếu thử.
 
 ## Việc tiếp theo
 
-- Lệnh 1 – chặng 0: khởi tạo kho (`package.json`, `.gitignore`, CI, `thu-vien-ngoai/`, `du-lieu/cau-hinh-mac-dinh.json`, `cong-cu/KiemTraTenGoi.js`, `KiemTraHopDong.js`).
 - Lệnh 1 – chặng 1A: trang phép thử S1, S2, S3 trong `thu-nghiem/`; `docs/phieu-thu-nghiem-1a.md`.
 
 ## Việc chỉ người dùng làm được
@@ -40,3 +39,4 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 ## Nhật ký phiên
 
 Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – commit <mã>`
+- 09/12/2026 – Lệnh 1/chặng 0 – khởi tạo kho, thu-vien-ngoai, du-lieu, cong-cu (KiemTraTenGoi, KiemTraHopDong) – npm test đạt 21/21, 0 vi phạm – commit 1dbe991, 1076925, 5650e51, 875b59b
