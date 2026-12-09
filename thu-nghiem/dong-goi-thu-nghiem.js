@@ -27,6 +27,7 @@ const CAC_TRANG = {
   's3-claude-ai': [
     ['thu-vien-ngoai/jszip', 'thu-vien-ngoai/jszip'],
     ['thu-vien-ngoai/phong-chu', 'thu-vien-ngoai/phong-chu'],
+    ['kiem-thu/doi-chung/ca-01-to-trinh/dau-vao.docx', 'du-lieu/dau-vao.docx'],
   ],
 };
 

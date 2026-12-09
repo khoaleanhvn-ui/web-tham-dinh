@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phép thử S3 – Khả năng bản claude.ai</title>
+<link rel="stylesheet" href="./kieu.css">
+<!-- JSZip dạng UMD nạp bằng thẻ script (như cong/TrinhZip của bản chính) -->
+<script src="./thu-vien-ngoai/jszip/jszip.min.js"></script>
+<script type="module" src="./s3.js"></script>
+</head>
+<body>
+<main>
+  <h1>Phép thử S3 – Khả năng bản claude.ai</h1>
+  <p class="ghi-chu">Trang thử, không phát hành. Chỉ dùng dữ liệu giả. Trang ghi thử vài tài liệu vào vùng riêng
+     <code>data/users/&lt;id&gt;/</code> của chính người mở (chủ trang cũng không đọc được) và tự xoá tài liệu lớn sau khi đo.</p>
+
+  <div class="hang-dieu-khien">
+    <label for="chon-kieu-nguoi-mo">Bạn đang mở trang với tư cách</label>
+    <select id="chon-kieu-nguoi-mo">
+      <option value="A">A – Chủ sở hữu</option>
+      <option value="B">B – Khách được mời đích danh</option>
+      <option value="C">C – Người khác mở link công khai (đã đăng nhập)</option>
+      <option value="D">D – Chưa đăng nhập claude.ai</option>
+    </select>
+  </div>
+
+  <table id="bang-kha-nang">
+    <thead><tr><th scope="col">#</th><th scope="col">Khả năng</th><th scope="col">Kết quả</th><th scope="col">Chi tiết</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Thao tác cần bấm</h2>
+  <p class="nut-bam">
+    <button type="button" id="nut-sample" disabled>4. Hỏi Claude một câu ngắn (sample)</button>
+    <button type="button" id="nut-tai" disabled>5. Tải tệp mẫu dau-vao.docx (downloads)</button>
+    <button type="button" id="nut-clipboard">Phụ: thử ghi Clipboard</button>
+    <button type="button" id="nut-kich-thuoc" disabled>9. Đo kích thước tối đa tài liệu db</button>
+  </p>
+  <p>
+    <label for="o-chon-tep">8. Chọn tệp dau-vao.docx (dự thảo giả)</label>
+    <input type="file" id="o-chon-tep" accept=".docx">
+    <button type="button" id="nut-tep-san">8b. Đọc tệp mẫu có sẵn trong trang (không qua ô chọn tệp)</button>
+  </p>
+
+  <h2>Dòng tóm tắt (chép vào phiếu thử)</h2>
+  <pre id="dong-tom-tat"></pre>
+  <p><button type="button" id="nut-sao-chep-tom-tat">Sao chép dòng tóm tắt</button> <span id="bao-sao-chep" aria-live="polite"></span></p>
+</main>
+</body>
+</html>

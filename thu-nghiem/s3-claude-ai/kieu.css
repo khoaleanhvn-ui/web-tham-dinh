@@ -1,0 +1,18 @@
+/* Kiểu tối thiểu cho trang thử S3. */
+@import url('./thu-vien-ngoai/phong-chu/phong-chu.css');
+
+body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; margin: 0; color: #1b1f24; background: #fafaf7; }
+main { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-weight: 700; font-size: 1.5rem; }
+h2 { font-weight: 600; font-size: 1.1rem; margin-top: 1.5rem; }
+.ghi-chu { color: #555; }
+.hang-dieu-khien { margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: #eee; }
+pre { white-space: pre-wrap; background: #f0f0f0; padding: .6rem; }
+button, select { font: inherit; padding: .4rem .8rem; margin: .2rem .4rem .2rem 0; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.dat { color: #0a6b2d; font-weight: 600; }
+.khong-dat { color: #b00020; font-weight: 700; }
+.cho { color: #8a6d00; }
