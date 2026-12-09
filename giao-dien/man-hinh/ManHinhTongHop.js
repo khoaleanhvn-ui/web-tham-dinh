@@ -6,6 +6,8 @@ import { ThanhPhanThaTep } from '../thanh-phan/ThanhPhanThaTep.js';
 export class ManHinhTongHop extends ManHinhCoSo {
   get TieuDe() { return 'Tổng hợp số liệu'; }
 
+  get ChiMayTinh() { return true; }
+
   static GIOI_HAN_NGUON = 20;
 
   constructor(giaoDien, thamSo) {

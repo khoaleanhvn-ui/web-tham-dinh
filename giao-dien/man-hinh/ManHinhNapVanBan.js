@@ -6,6 +6,8 @@ import { ThanhPhanThaTep } from '../thanh-phan/ThanhPhanThaTep.js';
 export class ManHinhNapVanBan extends ManHinhCoSo {
   get TieuDe() { return 'Nạp văn bản pháp luật'; }
 
+  get ChiMayTinh() { return true; }
+
   constructor(giaoDien, thamSo) {
     super(giaoDien, thamSo);
     this.tep = null;

@@ -16,6 +16,15 @@ export class ManHinhCoSo {
   /** Tên hiện ở thẻ trình duyệt. */
   get TieuDe() { return 'Trợ lý thẩm định dự thảo'; }
 
+  /** Màn tạo, sửa dữ liệu: trên điện thoại chỉ xem kết quả nên màn này bị ẩn (thiết kế mục 2, tương thích). */
+  get ChiMayTinh() { return false; }
+
+  /** Dòng báo trên điện thoại (khổ hẹp): chỉ xem kết quả. */
+  static LoiNhanDienThoai() {
+    return DungPhanTu.Tao('p', { lop: 'hop hop-canh-bao chi-dien-thoai', role: 'note' },
+      'Trên điện thoại chỉ xem kết quả rà soát, lịch sử và tải tệp. Mở trang trên máy tính để thả dự thảo, soạn, tổng hợp hoặc duyệt từng chỗ sửa.');
+  }
+
   /** Mục điều hướng được đánh dấu. */
   get MucDieuHuong() { return null; }
 

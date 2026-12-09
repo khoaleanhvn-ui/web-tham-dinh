@@ -5,6 +5,8 @@ import { DungPhanTu } from '../thanh-phan/DungPhanTu.js';
 export class ManHinhChonTroLy extends ManHinhCoSo {
   get TieuDe() { return 'Chọn trợ lý AI'; }
 
+  get ChiMayTinh() { return true; }
+
   async Ve() {
     const ds = await this.Goi(this.DichVu('dichVuTroLy').DanhSachTroLy({}));
     if (!ds) return DungPhanTu.Tao('p', null, 'Chưa lấy được danh sách trợ lý.');

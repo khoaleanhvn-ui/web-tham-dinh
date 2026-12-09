@@ -9,6 +9,8 @@ import { ThanhPhanBang } from '../thanh-phan/ThanhPhanBang.js';
 export class ManHinhXemLaiNhan extends ManHinhCoSo {
   get TieuDe() { return 'Xem lại nhãn số liệu'; }
 
+  get ChiMayTinh() { return true; }
+
   static LOAI = [['dong_chay', 'Cộng dồn theo kỳ'], ['ton', 'Số tại thời điểm'], ['ty_le', 'Tỷ lệ (%)']];
 
   static MUC_TIN_CAY = new Map([['Chắc chắn', ['✓', 'tc-chac']], ['Khá chắc', ['◐', 'tc-kha']], ['Nghi ngờ', ['!', 'tc-nghi']]]);
@@ -94,7 +96,8 @@ export class ManHinhXemLaiNhan extends ManHinhCoSo {
     return [
       DungPhanTu.Tao('div', { lop: 'truong' },
         DungPhanTu.Tao('h1', { lop: 'tieu-de' }, 'Xem lại nhãn số liệu'),
-        DungPhanTu.Tao('p', { lop: 'dan-nhap' }, `${p.ungVienSo.length} con số từ ${sl.nguon.length} báo cáo. Gán từng số vào chỉ tiêu, hoặc nhờ AI lập bảng rồi xem lại.`)),
+        DungPhanTu.Tao('p', { lop: 'dan-nhap' }, `${p.ungVienSo.length} con số từ ${sl.nguon.length} báo cáo. Gán từng số vào chỉ tiêu, hoặc nhờ AI lập bảng rồi xem lại.`),
+        p.tenMau ? DungPhanTu.Tao('p', { lop: 'chu-phu' }, `Soạn từ mẫu “${p.tenMau}”${sl.chi_tieu.length ? ` · ${sl.chi_tieu.length} chỉ tiêu` : ''}. Sau khi tổng hợp, bấm “Tạo dự thảo từ mẫu đã điền và rà soát”.`) : null),
       DungPhanTu.Tao('div', { lop: 'hang-nut' },
         DungPhanTu.Nut('Nhờ AI lập bảng', () => this.giaoDien.DiToi('CauNoi', { phienTongHopId: p.phienTongHopId, phienId: this.thamSo.phienId }), { lop: 'nut' }),
         DungPhanTu.Nut('Lưu bảng nhãn', () => this.Luu(), { lop: 'nut' }),
@@ -154,6 +157,7 @@ export class ManHinhXemLaiNhan extends ManHinhCoSo {
       }),
       DungPhanTu.Tao('p', { lop: 'chu-phu' }, `${th.suaDoi.length} chỗ được điền; ${th.deXuat.length} chú thích ĐỀ XUẤT về số liệu.`),
       DungPhanTu.Tao('div', { lop: 'hang-nut' },
+        this.p.tenTepMau ? DungPhanTu.Nut('Tạo dự thảo từ mẫu đã điền và rà soát', () => this.TaoDuThao(), { lop: 'nut nut-nhan' }) : null,
         this.p.tenTepMau ? DungPhanTu.Nut('Tải mẫu đã điền số (.docx)', () => this.Xuat('MauDaDien'), { lop: 'nut nut-chinh' }) : null,
         DungPhanTu.Nut('Tải bảng tổng hợp (.xlsx)', () => this.Xuat('BangTongHop'), { lop: 'nut' }),
         this.thamSo.phienId ? DungPhanTu.Nut('Áp vào dự thảo đang rà soát', async () => {
@@ -165,6 +169,21 @@ export class ManHinhXemLaiNhan extends ManHinhCoSo {
         }, { lop: 'nut nut-nhan' }) : null));
     await this.VeLai();
     this.vungKetQua.scrollIntoView({ block: 'start' });
+  }
+
+  /** Điền số vào mẫu thành dự thảo sạch, mở sang rà soát (U7). */
+  async TaoDuThao(tep = undefined) {
+    const ph = await this.DichVu('dichVuSoanThao').TaoDuThaoTuTongHop({ phienTongHopId: this.p.phienTongHopId, tep });
+    if (!ph.ok && ph.loi.chiTiet && ph.loi.chiTiet.canTepGoc) {
+      const oTep = DungPhanTu.Tao('input', { type: 'file', accept: '.docx', lop: 'an-di', khiDoi: (e) => { if (e.target.files[0]) this.TaoDuThao(e.target.files[0]); } });
+      this.goc.append(oTep);
+      this.giaoDien.thongBao.Hien(ph.loi.thongDiep, { cacNut: [{ chu: 'Chọn tệp mẫu', khiBam: () => oTep.click() }], giuLai: true });
+      return;
+    }
+    const kq = this.giaoDien.XuLyPhanHoi(ph);
+    if (!kq) return;
+    if (kq.canhBao.length) this.giaoDien.thongBao.Hien(kq.canhBao.slice(0, 3).join(' '));
+    this.giaoDien.DiToi('TiepNhan', { phienId: kq.phienId });
   }
 
   async Xuat(loai) {

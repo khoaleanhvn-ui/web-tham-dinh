@@ -196,3 +196,18 @@ table.bang { border-collapse: collapse; width: 100%; font-size: var(--coChuNho);
   .tieu-de-lon { font-size: 30px; }
 }
 @media print { .dau-trang, .chan-trang, .vung-thong-bao { display: none; } }
+
+/* Chặng 6 – thư viện mẫu, soạn từ mẫu */
+.luoi-hai { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.chu-dam { font-weight: 600; }
+details.hop > summary, .hop details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+details.hop > summary:focus-visible, .hop details > summary:focus-visible { outline: 3px solid var(--mauNhan); outline-offset: 2px; }
+details.hop ol { margin: 8px 0 0; }
+@media (max-width: 860px) { .luoi-hai { grid-template-columns: 1fr; } }
+
+/* Điện thoại: chỉ xem kết quả (thiết kế – tương thích) */
+.chi-dien-thoai { display: none; }
+@media (max-width: 600px) {
+  .chi-may-tinh { display: none !important; }
+  .chi-dien-thoai { display: block; }
+}

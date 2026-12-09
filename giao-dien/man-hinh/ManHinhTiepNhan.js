@@ -6,6 +6,8 @@ import { ThanhPhanDaiBuoc } from '../thanh-phan/ThanhPhanDaiBuoc.js';
 export class ManHinhTiepNhan extends ManHinhCoSo {
   get TieuDe() { return 'Tiếp nhận dự thảo'; }
 
+  get ChiMayTinh() { return true; }
+
   async Ve() {
     const kq = await this.Goi(this.DichVu('dichVuRaSoat').LayKetQua({ phienId: this.thamSo.phienId }));
     if (!kq) return DungPhanTu.Tao('p', null, 'Không mở được phiên.');

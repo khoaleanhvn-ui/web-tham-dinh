@@ -1,4 +1,5 @@
 import { DungPhanTu } from './thanh-phan/DungPhanTu.js';
+import { ManHinhCoSo } from './man-hinh/ManHinhCoSo.js';
 import { ThanhPhanThongBao } from './thanh-phan/ThanhPhanThongBao.js';
 import { ThanhPhanHopThoai } from './thanh-phan/ThanhPhanHopThoai.js';
 import { ThanhPhanChanTrang } from './thanh-phan/ThanhPhanChanTrang.js';
@@ -17,6 +18,8 @@ import { ManHinhNapVanBan } from './man-hinh/ManHinhNapVanBan.js';
 import { ManHinhCauHinh } from './man-hinh/ManHinhCauHinh.js';
 import { ManHinhLichSu } from './man-hinh/ManHinhLichSu.js';
 import { ManHinhGioiThieu } from './man-hinh/ManHinhGioiThieu.js';
+import { ManHinhMau } from './man-hinh/ManHinhMau.js';
+import { ManHinhSoanThao } from './man-hinh/ManHinhSoanThao.js';
 
 /**
  * Khung trang: đầu trang, vùng màn hình, chân trang, thông báo; điều hướng giữa các màn (trong bộ nhớ, không đổi địa chỉ).
@@ -26,10 +29,10 @@ export class GiaoDienChinh {
     ['TrangChu', ManHinhTrangChu], ['TiepNhan', ManHinhTiepNhan], ['ChanVanBan', ManHinhChanVanBan], ['DangXuLy', ManHinhDangXuLy],
     ['ChonTroLy', ManHinhChonTroLy], ['CauNoi', ManHinhCauNoi], ['KetQua', ManHinhKetQua], ['TaiVe', ManHinhTaiVe],
     ['TongHop', ManHinhTongHop], ['XemLaiNhan', ManHinhXemLaiNhan], ['ThuVien', ManHinhThuVien], ['NapVanBan', ManHinhNapVanBan],
-    ['CauHinh', ManHinhCauHinh], ['LichSu', ManHinhLichSu], ['GioiThieu', ManHinhGioiThieu],
+    ['CauHinh', ManHinhCauHinh], ['LichSu', ManHinhLichSu], ['GioiThieu', ManHinhGioiThieu], ['Mau', ManHinhMau], ['SoanThao', ManHinhSoanThao],
   ]);
 
-  static DIEU_HUONG = [['ThuVien', 'Thư viện văn bản'], ['LichSu', 'Lịch sử'], ['CauHinh', 'Cấu hình'], ['GioiThieu', 'Giới thiệu']];
+  static DIEU_HUONG = [['ThuVien', 'Thư viện văn bản'], ['Mau', 'Thư viện mẫu'], ['LichSu', 'Lịch sử'], ['CauHinh', 'Cấu hình'], ['GioiThieu', 'Giới thiệu']];
 
   /**
    * @param {import('../loi/BoChuaDichVu.js').BoChuaDichVu} boChua
@@ -112,7 +115,8 @@ export class GiaoDienChinh {
     this.manHienTai = man;
     this.tenManHienTai = ten;
     this.CapNhatDau();
-    DungPhanTu.Thay(this.vungMan, man.goc);
+    if (man.ChiMayTinh) man.goc.classList.add('chi-may-tinh');
+    DungPhanTu.Thay(this.vungMan, man.ChiMayTinh ? ManHinhCoSo.LoiNhanDienThoai() : null, man.goc);
     globalThis.document.title = man.TieuDe;
     await man.VeLai();
     if (this.manHienTai === man) {

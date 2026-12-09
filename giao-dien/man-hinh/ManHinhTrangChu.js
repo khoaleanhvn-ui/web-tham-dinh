@@ -8,7 +8,7 @@ export class ManHinhTrangChu extends ManHinhCoSo {
   static CAC_VIEC = [
     ['RaSoat', 'Rà soát dự thảo', 'Chính tả, số liệu, thể thức, nội dung, pháp lý → bản sửa + phiếu trình'],
     ['TongHop', 'Tổng hợp số liệu', 'Thả báo cáo tuần/tháng; tách số trong kỳ và lũy kế, điền vào mẫu'],
-    ['SoanThao', 'Soạn từ mẫu', 'Báo cáo định kỳ, kế hoạch theo mẫu của đơn vị – sắp có'],
+    ['SoanThao', 'Soạn từ mẫu', 'Báo cáo định kỳ, kế hoạch, đề án theo mẫu của đơn vị'],
   ];
 
   async Ve() {
@@ -31,9 +31,17 @@ export class ManHinhTrangChu extends ManHinhCoSo {
         DungPhanTu.Tao('span', { lop: 'chu-phu' }, 'Thả báo cáo các kỳ, báo cáo kỳ trước (mốc lũy kế) và mẫu cần điền ở màn kế tiếp.'),
         DungPhanTu.Nut('Bắt đầu tổng hợp', () => this.giaoDien.DiToi('TongHop'), { lop: 'nut nut-chinh' }));
     }
+    if (tt.viec === 'SoanThao') {
+      DungPhanTu.Thay(khay.PhanTu,
+        DungPhanTu.Tao('strong', { lop: 'khay-tieu-de' }, 'Soạn văn bản từ mẫu của đơn vị'),
+        DungPhanTu.Tao('span', { lop: 'chu-phu' }, 'Báo cáo định kỳ: điền số từ báo cáo nguồn vào mẫu. Kế hoạch, đề án: AI của bạn soạn theo khung mẫu. Dự thảo luôn qua rà soát.'),
+        DungPhanTu.Tao('span', { lop: 'hang-nut' },
+          DungPhanTu.Nut('Chọn mẫu và soạn', () => this.giaoDien.DiToi('SoanThao'), { lop: 'nut nut-chinh' }),
+          DungPhanTu.Nut('Thư viện mẫu', () => this.giaoDien.DiToi('Mau'), { lop: 'nut' })));
+    }
 
     const cacViec = ManHinhTrangChu.CAC_VIEC.map(([ma, ten, mo]) => DungPhanTu.Tao('button', {
-      type: 'button', lop: 'the-viec', ariaPressed: String(tt.viec === ma), tatDi: ma === 'SoanThao',
+      type: 'button', lop: 'the-viec', ariaPressed: String(tt.viec === ma),
       khiBam: () => { tt.viec = ma; this.VeLai(); },
     }, DungPhanTu.Tao('strong', null, ten), DungPhanTu.Tao('span', null, mo)));
 
@@ -54,14 +62,15 @@ export class ManHinhTrangChu extends ManHinhCoSo {
       DungPhanTu.Tao('div', { lop: 'truong' },
         DungPhanTu.Tao('h1', { lop: 'tieu-de-lon' }, 'Thả dự thảo vào, nhận lại bản sửa và phiếu trình'),
         DungPhanTu.Tao('p', { lop: 'dan-nhap' }, 'Chọn việc cần làm, kéo tệp vào khay. Mỗi bước xử lý được đóng dấu khi xong; bạn duyệt từng chỗ sửa trước khi tải về.')),
-      DungPhanTu.Tao('div', { lop: 'hang-chinh' },
+      ManHinhCoSo.LoiNhanDienThoai(),
+      DungPhanTu.Tao('div', { lop: 'hang-chinh chi-may-tinh' },
         khay.PhanTu,
         DungPhanTu.Tao('section', { lop: 'cot-viec', ariaLabel: 'Việc cần làm' },
           DungPhanTu.Tao('h2', { lop: 'tieu-de-nho' }, 'Việc cần làm'),
           cacViec,
           tt.viec === 'RaSoat' ? [phamVi, DungPhanTu.Tao('span', { lop: 'chu-nho' }, ghiChuPham)] : null,
           tt.viec === 'RaSoat' ? DungPhanTu.Nut('Thử với văn bản mẫu', () => this.MoVanBanThu(), { lop: 'nut' }) : null)),
-      DungPhanTu.Tao('section', { lop: 'truong', ariaLabel: 'Quy trình' },
+      DungPhanTu.Tao('section', { lop: 'truong chi-may-tinh', ariaLabel: 'Quy trình' },
         DungPhanTu.Tao('h2', { lop: 'tieu-de-nho' }, 'Phiếu xử lý · 7 bước'),
         ThanhPhanDaiBuoc.Ve(null)),
       DungPhanTu.Tao('p', { lop: 'chu-cuoi' }, 'Dự thảo được xử lý ngay trong trình duyệt, không tải lên máy chủ; công cụ không có tài khoản, không hỏi key API. Các bước cần AI dùng AI của chính bạn: văn bản chỉ rời máy khi bạn tự sao chép gói lệnh.'),

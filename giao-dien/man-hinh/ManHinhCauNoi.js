@@ -11,6 +11,8 @@ import { ThanhPhanTienDo } from '../thanh-phan/ThanhPhanTienDo.js';
 export class ManHinhCauNoi extends ManHinhCoSo {
   get TieuDe() { return 'Cầu nối AI'; }
 
+  get ChiMayTinh() { return true; }
+
   constructor(giaoDien, thamSo) {
     super(giaoDien, thamSo);
     this.tuyChon = { gomLamSach: true, cheDuLieuCaNhan: true };
@@ -19,11 +21,18 @@ export class ManHinhCauNoi extends ManHinhCoSo {
 
   get LaTongHop() { return Boolean(this.thamSo.phienTongHopId); }
 
+  get LaSoanThao() { return Boolean(this.thamSo.phienSoanThaoId); }
+
   get DoiTuong() {
+    if (this.LaSoanThao) return { phienSoanThaoId: this.thamSo.phienSoanThaoId };
     return this.LaTongHop ? { phienTongHopId: this.thamSo.phienTongHopId } : { phienId: this.thamSo.phienId };
   }
 
   async NapPhien() {
+    if (this.LaSoanThao) {
+      const st = await this.Goi(this.DichVu('dichVuSoanThao').LayPhienSoanThao({ phienSoanThaoId: this.thamSo.phienSoanThaoId }));
+      return st ? { goi: st.goi, xacNhanPhamVi: st.xacNhanPhamVi, tenTep: `Soạn “${st.chuDe}” theo mẫu ${st.tenMau}`, trangThaiBuoc: null, duThao: st.duThao } : null;
+    }
     if (this.LaTongHop) {
       const p = await this.Goi(this.DichVu('dichVuTongHop').LayPhienTongHop({ phienTongHopId: this.thamSo.phienTongHopId }));
       return p ? { goi: p.goi, xacNhanPhamVi: true, tenTep: 'Tổng hợp số liệu', trangThaiBuoc: null } : null;
@@ -41,18 +50,24 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     const maGoi = dangCho.length ? dangCho[0].maGoi : null;
     const cacPhan = maGoi ? p.goi.filter((g) => g.maGoi === maGoi) : [];
     const choAI = p.trangThaiBuoc ? Object.entries(p.trangThaiBuoc).filter(([, v]) => v === 'ChoAI').map(([k]) => k) : [];
-    const xongHet = !dangCho.length && (this.LaTongHop ? p.goi.some((g) => g.trangThai === 'DaNhan') : !choAI.length);
+    let xongHet = !dangCho.length && (this.LaTongHop ? p.goi.some((g) => g.trangThai === 'DaNhan') : !choAI.length);
+    if (this.LaSoanThao) xongHet = !dangCho.length && Boolean(p.duThao && p.duThao.doan.length);
+    let tieuDe = 'Ba thao tác để AI của bạn rà soát tiếp';
+    if (this.LaTongHop) tieuDe = 'Nhờ AI lập bảng số liệu';
+    if (this.LaSoanThao) tieuDe = 'Nhờ AI soạn dự thảo theo mẫu';
 
     return [
       DungPhanTu.Tao('div', { lop: 'truong' },
-        DungPhanTu.Tao('h1', { lop: 'tieu-de' }, this.LaTongHop ? 'Nhờ AI lập bảng số liệu' : 'Ba thao tác để AI của bạn rà soát tiếp'),
+        DungPhanTu.Tao('h1', { lop: 'tieu-de' }, tieuDe),
         DungPhanTu.Tao('p', { lop: 'chu-phu' }, `${p.tenTep} · Trợ lý: ${troLy.ten}${maGoi ? ` · mã gói ${maGoi}` : ''} · `,
           DungPhanTu.Nut('đổi trợ lý', () => this.giaoDien.DiToi('ChonTroLy', this.thamSo), { lop: 'lien-ket' }))),
       this.ketQuaGanNhat,
-      xongHet ? this.VeXong() : null,
+      xongHet ? this.VeXong(p) : null,
       !xongHet && !maGoi ? this.VeTruocKhiTao(p, troLy) : null,
       !xongHet && maGoi ? this.VeCacPhan(cacPhan, troLy) : null,
-      !this.LaTongHop && choAI.length ? DungPhanTu.Tao('div', { lop: 'hang-nut' },
+      this.LaSoanThao && !xongHet ? DungPhanTu.Tao('div', { lop: 'hang-nut' },
+        DungPhanTu.Nut('Không dùng AI: tạo khung theo đề mục của mẫu', () => this.TaoDuThao(true), { lop: 'nut nut-nho' })) : null,
+      !this.LaTongHop && !this.LaSoanThao && choAI.length ? DungPhanTu.Tao('div', { lop: 'hang-nut' },
         DungPhanTu.Nut('Không dùng AI nữa: bỏ phần AI, giữ kết quả của máy', async () => {
           for (const buoc of choAI) await this.Goi(this.DichVu('dichVuTroLy').BoPhanAI({ phienId: this.thamSo.phienId, buoc }));
           this.giaoDien.DiToi('KetQua', { phienId: this.thamSo.phienId });
@@ -61,13 +76,27 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     ];
   }
 
-  VeXong() {
+  VeXong(p) {
+    if (this.LaSoanThao) {
+      return DungPhanTu.Tao('div', { lop: 'hop hop-tot', role: 'status' },
+        DungPhanTu.Tao('strong', null, `✓ Đã nhận dự thảo của AI: ${p.duThao.doan.length} đoạn.`),
+        DungPhanTu.Tao('details', null, DungPhanTu.Tao('summary', null, 'Xem nhanh dự thảo'),
+          DungPhanTu.Tao('p', null, DungPhanTu.Tao('strong', null, p.duThao.tieuDe || '')),
+          p.duThao.doan.slice(0, 80).map((d) => DungPhanTu.Tao('p', { lop: d.kieu === 'Doan' ? null : 'chu-dam' }, d.noiDung))),
+        DungPhanTu.Tao('div', { lop: 'hang-nut' },
+          DungPhanTu.Nut('Tạo tệp dự thảo và rà soát', () => this.TaoDuThao(false), { lop: 'nut nut-nhan' })));
+    }
     return DungPhanTu.Tao('div', { lop: 'hop hop-tot', role: 'status' },
       DungPhanTu.Tao('strong', null, '✓ Đã nhận đủ kết quả của AI.'),
       DungPhanTu.Tao('div', { lop: 'hang-nut' },
         this.LaTongHop
           ? DungPhanTu.Nut('Xem lại bảng số liệu', () => this.giaoDien.DiToi('XemLaiNhan', { phienTongHopId: this.thamSo.phienTongHopId, phienId: this.thamSo.phienId }), { lop: 'nut nut-nhan' })
           : DungPhanTu.Nut('Duyệt kết quả', () => this.giaoDien.DiToi('KetQua', { phienId: this.thamSo.phienId }), { lop: 'nut nut-nhan' })));
+  }
+
+  async TaoDuThao(khongDungAI) {
+    const kq = await this.Goi(this.DichVu('dichVuSoanThao').TaoDuThao({ phienSoanThaoId: this.thamSo.phienSoanThaoId, khongDungAI }));
+    if (kq) this.giaoDien.DiToi('TiepNhan', { phienId: kq.phienId });
   }
 
   VeTruocKhiTao(p, troLy) {
@@ -81,11 +110,11 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     const nutTao = DungPhanTu.Nut(troLy.cheDo === 'TrucTiep' ? 'Gửi cho Claude' : 'Tạo gói lệnh', () => this.TaoGoi(troLy, daXacNhan.gt), { lop: 'nut nut-nhan', tatDi: !daXacNhan.gt });
     return DungPhanTu.Tao('section', { lop: 'hop' },
       DungPhanTu.Tao('h2', { lop: 'tieu-de-nho' }, 'Trước khi tạo gói'),
-      !this.LaTongHop ? DungPhanTu.HopKiem('Đọc soát toàn văn bằng AI (chính tả, số liệu) – tắt để giảm số gói', this.tuyChon.gomLamSach,
+      !this.LaTongHop && !this.LaSoanThao ? DungPhanTu.HopKiem('Đọc soát toàn văn bằng AI (chính tả, số liệu) – tắt để giảm số gói', this.tuyChon.gomLamSach,
         (gt) => { this.tuyChon.gomLamSach = gt; CapNhatUocLuong(); }, 'cn-toan-van') : null,
       DungPhanTu.HopKiem('Che dữ liệu cá nhân (số điện thoại, số định danh, thư điện tử, họ tên)', this.tuyChon.cheDuLieuCaNhan,
         (gt) => { this.tuyChon.cheDuLieuCaNhan = gt; CapNhatUocLuong(); }, 'cn-che'),
-      !this.LaTongHop && !p.xacNhanPhamVi ? DungPhanTu.HopKiem('Tôi xác nhận văn bản này không chứa bí mật nhà nước và được phép gửi cho AI.', false,
+      !this.LaTongHop && !p.xacNhanPhamVi ? DungPhanTu.HopKiem(this.LaSoanThao ? 'Tôi xác nhận mẫu, văn bản ví dụ và yêu cầu soạn không chứa bí mật nhà nước, được phép gửi cho AI.' : 'Tôi xác nhận văn bản này không chứa bí mật nhà nước và được phép gửi cho AI.', false,
         (gt) => { daXacNhan.gt = gt; nutTao.disabled = !gt; }, 'cn-xac-nhan') : null,
       uocLuong,
       DungPhanTu.Tao('div', { lop: 'hang-nut' },
@@ -101,7 +130,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
 
   async TaoGoi(troLy, daXacNhan) {
     if (!this.LaTongHop && daXacNhan) {
-      const xn = await this.Goi(this.DichVu('dichVuTroLy').XacNhanPhamVi({ phienId: this.thamSo.phienId, khongPhaiVanBanMat: true }));
+      const xn = await this.Goi(this.DichVu('dichVuTroLy').XacNhanPhamVi({ ...this.DoiTuong, khongPhaiVanBanMat: true }));
       if (!xn) return;
     }
     if (troLy.cheDo === 'TrucTiep') {
@@ -172,9 +201,9 @@ export class ManHinhCauNoi extends ManHinhCoSo {
         DungPhanTu.Nut('Tạo lại gói (huỷ gói đang chờ)', async () => {
           const dongY = await ThanhPhanHopThoai.XacNhan('Tạo lại gói?', 'Câu trả lời của gói cũ sẽ không nhận được nữa.', 'Tạo lại');
           if (!dongY) return;
-          await this.Goi(this.DichVu('dichVuTroLy').HuyGoi({ phienId: this.thamSo.phienId || 'P-AAAAAAAAAAAA', maGoi: phanCho.maGoi }), { imLang: ['E_DAU_VAO'] });
+          await this.Goi(this.DichVu('dichVuTroLy').HuyGoi({ ...this.DoiTuong, maGoi: phanCho.maGoi }));
           this.VeLai();
-        }, { lop: 'nut nut-nho', tatDi: this.LaTongHop })),
+        }, { lop: 'nut nut-nho' })),
     ];
   }
 
@@ -182,9 +211,10 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     const cau = [];
     if (r.soSuaDoi) cau.push(`${r.soSuaDoi} chỗ sửa`);
     if (r.soDeXuat) cau.push(`${r.soDeXuat} đề xuất`);
-    const chinh = r.coBangSoLieu !== undefined
+    let chinh = r.coBangSoLieu !== undefined
       ? (r.coBangSoLieu ? 'Đã nhận bảng số liệu của AI.' : 'Câu trả lời chưa có bảng số liệu.')
       : `Nhận được ${cau.length ? cau.join(', ') : 'không có mục mới'}${r.soMucChuyenDeXuat ? `; ${r.soMucChuyenDeXuat} chỗ sửa không khớp văn bản đã chuyển thành đề xuất` : ''}.`;
+    if (r.coDuThao !== undefined) chinh = r.coDuThao ? `Đã nhận dự thảo của AI (${r.soDoanDuThao} đoạn).` : 'Câu trả lời chưa có dự thảo.';
     return DungPhanTu.Tao('div', { lop: ['hop', r.canhBao.length ? 'hop-canh-bao' : 'hop-tot'], role: 'status' },
       DungPhanTu.Tao('strong', null, `✓ ${chinh}`),
       r.canhBao.length ? DungPhanTu.Tao('ul', { lop: 'ds-gach' }, r.canhBao.slice(0, 12).map((c) => DungPhanTu.Tao('li', null, c))) : null,
