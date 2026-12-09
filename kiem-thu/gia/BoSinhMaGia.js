@@ -1,10 +1,14 @@
-/** Sinh mã tuần tự cho kiểm thử. */
+/** Sinh mã tuần tự cho kiểm thử (chữ base32 A–Z, 2–7). */
 export class BoSinhMaGia {
   constructor() { this.dem = 0; }
 
   TiepTheo(soKyTu) {
     this.dem += 1;
-    return String(this.dem).padStart(soKyTu, 'A').replace(/[01]/gu, 'Q');
+    const BANG = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    let so = this.dem;
+    let ra = '';
+    while (so > 0) { ra = BANG[so % 32] + ra; so = Math.floor(so / 32); }
+    return ra.padStart(soKyTu, 'A');
   }
 
   SinhMaPhien() { return `P-${this.TiepTheo(12)}`; }

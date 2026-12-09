@@ -306,7 +306,7 @@
    "properties": {
     "phienTongHopId": {
      "type": "string",
-     "pattern": "^TH-[A-Z2-7]{8}$"
+     "pattern": "^TH-[A-Z2-7]{8,12}$"
     },
     "soLieu": {
      "$ref": "#/$defs/SoLieu"
@@ -323,7 +323,7 @@
    "properties": {
     "phienTongHopId": {
      "type": "string",
-     "pattern": "^TH-[A-Z2-7]{8}$"
+     "pattern": "^TH-[A-Z2-7]{8,12}$"
     }
    },
    "required": [
@@ -340,7 +340,7 @@
     },
     "phienTongHopId": {
      "type": "string",
-     "pattern": "^TH-[A-Z2-7]{8}$"
+     "pattern": "^TH-[A-Z2-7]{8,12}$"
     }
    },
    "required": [
@@ -389,7 +389,7 @@
     },
     "phienTongHopId": {
      "type": "string",
-     "pattern": "^TH-[A-Z2-7]{8}$"
+     "pattern": "^TH-[A-Z2-7]{8,12}$"
     },
     "tuyChon": {
      "type": "object",
@@ -416,7 +416,7 @@
     },
     "phienTongHopId": {
      "type": "string",
-     "pattern": "^TH-[A-Z2-7]{8}$"
+     "pattern": "^TH-[A-Z2-7]{8,12}$"
     },
     "vanBanDan": {
      "type": "string",
