@@ -23,6 +23,7 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 ## Việc tiếp theo
 
 - Sau khi luồng 1 ghi G1 "Đạt" và QĐ của G1: dán Lệnh 2 (chặng 1B, 2, 3).
+- **Cho luồng 1 (G1):** người dùng báo 09/12/2026 **không dùng Netlify, có hosting Mắt Bão**. QĐ-08 (Netlify mặc định, Mắt Bão phương án hai) và các chỗ nhắc Netlify (thiết kế mục 1, 8.3 `netlify.toml`, 10.4, 11.2–11.3; Lệnh 4 `netlify.toml`; AC G1) cần luồng 1 sửa. Claude Code không tự đổi QĐ-08 (CLAUDE.md §7a). Phiếu thử S1 đã chuyển sang chỉ Mắt Bão (Linux `.htaccess` hoặc Windows `web.config`).
 - Lưu ý cho Lệnh 2–3 (nêu ở báo cáo Lệnh 1): `tro-ly/` không được nhập `nghiep-vu/mo-hinh/` theo quy tắc tầng (QĐ-22) – `TroLyCauNoi.TaoGoiLenh` trả `GoiLenhAI[]` cần luồng 1 quyết định: trả dữ liệu thuần rồi `DichVuTroLy` dựng model, hay cho `tro-ly/` nhập `mo-hinh/`.
 
 ## Việc chỉ người dùng làm được
@@ -35,7 +36,7 @@ Cập nhật cuối mỗi phiên (Claude Code) và sau mỗi cổng (luồng 1).
 - [ ] Sinh kết quả mong đợi cho ca-03, ca-04 bằng skill Python (hoặc nhờ luồng 1) – khi Claude Code báo ở Lệnh 2.
 - [ ] Sau Lệnh 3: thử cầu nối với 3 AI thật (AC-13).
 - [ ] Sau chặng 5: thử AC-06 bằng 2 tài khoản claude.ai; cung cấp văn bản pháp luật công khai đầu tiên cho thư viện.
-- [ ] Nối kho với Netlify cho bản chính thức; chia sẻ bản claude.ai; chọn 2–3 cán bộ thí điểm.
+- [ ] Đặt bản chính thức lên hosting Mắt Bão (cách làm chốt sau G1); chia sẻ bản claude.ai; chọn 2–3 cán bộ thí điểm.
 
 ## Nhật ký phiên
 
@@ -45,3 +46,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 09/12/2026 – Lệnh 1/chặng 1A – S2 (gói mẫu v0 ca-01 9.973 ký tự/4 phần việc, lời nhắc nháp, bộ kiểm tối thiểu) – Playwright 12/12 – commit 53b9196
 - 09/12/2026 – Lệnh 1/chặng 1A – S3 (trang thử claude.ai 5 mô-đun, KHA-NANG.md; Playwright ngoài claude.ai + giả lập claude.use 4/4) – commit 242d73f
 - 09/12/2026 – Lệnh 1/chặng 1A – phiếu thử `docs/phieu-thu-nghiem-1a.md`; QĐ-25…27; Playwright tổng 22/22 (Chrome, Edge); npm test 21/21 – Lệnh 1 xong, chờ G1
+- 09/12/2026 – Lệnh 1/chặng 1A – người dùng không dùng Netlify: S1 thêm `web.config` (IIS), bổ sung `.htaccess` (kiểu tệp); phiếu thử S1 chỉ còn Mắt Bão; chờ luồng 1 sửa QĐ-08

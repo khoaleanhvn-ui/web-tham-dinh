@@ -1,10 +1,10 @@
 # Phiếu thử nghiệm chặng 1A (S1, S2, S3) – người dùng làm tay
 
-Căn cứ: thiết kế mục 11.2; `docs/lenh-claude-code.md` Lệnh 1. Kết quả phiếu này để luồng 1 chốt QĐ ở cổng G1: CSP cuối cùng và nơi đặt trang, `GIOI_HAN_KY_TU_GOI` và định dạng gói v0, mức khả năng bản claude.ai cho từng kiểu người mở, kích thước tối đa một tài liệu `db`.
+Căn cứ: thiết kế mục 11.2; `docs/lenh-claude-code.md` Lệnh 1. Kết quả phiếu này để luồng 1 chốt QĐ ở cổng G1: CSP cuối cùng và cách đặt CSP trên Mắt Bão (QĐ-08 chọn Netlify làm mặc định – người dùng không dùng Netlify), `GIOI_HAN_KY_TU_GOI` và định dạng gói v0, mức khả năng bản claude.ai cho từng kiểu người mở, kích thước tối đa một tài liệu `db`.
 
 Mọi trang thử chỉ chứa **dữ liệu giả** (dự thảo ca-01 của bộ đối chứng). Không đưa văn bản thật vào các trang này.
 
-Phần Claude Code đã tự chạy (Playwright, máy chủ cục bộ, Chrome và Edge): S1 đạt 6/6 ca, S2 12/12 ca, S3 4/4 ca (S3 chỉ kiểm logic bằng `claude.use` giả lập). Phiếu này là phần **chỉ người dùng làm được**: đặt trang lên Netlify, Mắt Bão; dán gói vào ChatGPT, Gemini, Claude thật; mở artifact bằng 4 kiểu tài khoản.
+Phần Claude Code đã tự chạy (Playwright, máy chủ cục bộ, Chrome và Edge): S1 đạt 6/6 ca, S2 12/12 ca, S3 4/4 ca (S3 chỉ kiểm logic bằng `claude.use` giả lập). Phiếu này là phần **chỉ người dùng làm được**: đặt trang lên hosting Mắt Bão; dán gói vào ChatGPT, Gemini, Claude thật; mở artifact bằng 4 kiểu tài khoản.
 
 ---
 
@@ -18,36 +18,45 @@ Phần Claude Code đã tự chạy (Playwright, máy chủ cục bộ, Chrome v
 
 ---
 
-## S1 – CSP chặn gửi ra ngoài trên nơi đặt trang thật
+## S1 – CSP chặn gửi ra ngoài trên hosting Mắt Bão
 
-Trang: thư mục `phat-hanh/thu-nghiem/s1-csp/` (có `_headers` cho Netlify, `.htaccess` cho máy chủ Apache, và thẻ meta CSP dự phòng).
+Nơi đặt trang: **hosting Mắt Bão** (người dùng không dùng Netlify). Trang: thư mục `phat-hanh/thu-nghiem/s1-csp/`. Thư mục có sẵn ba cách đặt CSP, máy chủ nào cũng dùng được:
 
-### S1-a. Netlify
+| Tệp | Dùng cho | Ghi chú |
+|---|---|---|
+| `.htaccess` | Hosting **Linux** (cPanel hoặc DirectAdmin; máy chủ Apache hoặc LiteSpeed) | Đặt header CSP; tệp ẩn, phải bật "hiện tệp ẩn" khi tải lên |
+| `web.config` | Hosting **Windows** (Plesk; máy chủ IIS) | Đặt header CSP và khai báo kiểu tệp `.woff2` |
+| Thẻ meta trong `index.html` | Mọi máy chủ | Dự phòng: vẫn chặn đủ 11 đường, chỉ thiếu `frame-ancestors` (chống nhúng trang vào khung) |
+
+Tệp `_headers` chỉ dùng cho máy chủ cục bộ của Claude Code; để lại hay xoá trên Mắt Bão đều không ảnh hưởng.
+
+### S1-a. Đưa trang lên Mắt Bão
 
 | Bước | Làm ở đâu | Làm gì | Kết quả đúng | Khác thì làm gì |
 |---|---|---|---|---|
-| 1 | Chrome, trang `https://app.netlify.com/drop` | Kéo **cả thư mục** `phat-hanh/thu-nghiem/s1-csp` thả vào khung (hoặc tạo site thử trong tài khoản Netlify rồi kéo thả ở mục Deploys) | Netlify báo xong và cho một địa chỉ dạng `https://<tên>.netlify.app` | Netlify đòi đăng nhập: đăng nhập tài khoản của anh/chị rồi làm lại |
-| 2 | Chrome | Mở địa chỉ đó; bấm **F12** → thẻ **Network** → bấm **Ctrl+R** để tải lại | Trang "Phép thử S1" hiện; chữ dùng phông Be Vietnam Pro | Trang trắng: chụp màn hình thẻ **Console** gửi luồng 1 |
-| 3 | DevTools → Network | Bấm dòng đầu tiên (tài liệu trang) → mục **Response Headers** | Có dòng `content-security-policy` bắt đầu bằng `default-src 'self'` và có `frame-ancestors 'none'` | Không có dòng đó: ghi "Header: không" (meta vẫn bảo vệ, nhưng phải báo) |
+| 1 | Trang quản trị hosting Mắt Bão | Xem gói hosting là Linux hay Windows (trang quản trị là cPanel/DirectAdmin → Linux; Plesk → Windows); ghi vào bảng kết quả | – | Không rõ: hỏi tổng đài Mắt Bão hoặc ghi "không rõ" và vẫn làm tiếp |
+| 2 | Quản lý tệp (File Manager) hoặc FTP | Trong thư mục web gốc (`public_html` với Linux; `httpdocs` hoặc `wwwroot` với Windows) tạo thư mục `thu-s1`; tải lên **toàn bộ** nội dung `phat-hanh/thu-nghiem/s1-csp/`, gồm cả thư mục con `thu-vien-ngoai` và tệp ẩn `.htaccess` (bật "Show Hidden Files"/"Hiện tệp ẩn") | Trong `thu-s1` có `index.html`, `.htaccess`, `web.config`, 4 tệp `.js`/`.css`, thư mục `thu-vien-ngoai` | Quản lý tệp không cho tải thư mục: nén `s1-csp` thành `.zip`, tải lên rồi dùng chức năng "Giải nén" (Extract) |
+| 3 | Chrome | Mở `https://<tên miền của anh/chị>/thu-s1/` (phải là **https**) | Trang "Phép thử S1" hiện; chữ dùng phông Be Vietnam Pro | Lỗi 500: xoá `.htaccess` (Linux) hoặc `web.config` (Windows), tải lại, ghi "máy chủ không nhận tệp cấu hình" rồi làm tiếp (chỉ còn thẻ meta). Chỉ mở được `http://`: ghi lại – Clipboard cần https |
+
+### S1-b. Kiểm trên Chrome rồi Edge
+
+| Bước | Làm ở đâu | Làm gì | Kết quả đúng | Khác thì làm gì |
+|---|---|---|---|---|
+| 1 | Chrome, trang S1 | Bấm **F12** → thẻ **Network** → bấm **Ctrl+R** để tải lại | Danh sách yêu cầu hiện trong thẻ Network | – |
+| 2 | DevTools → Network | Bấm dòng đầu tiên (`thu-s1/` hoặc `index.html`) → mục **Response Headers** | Có dòng `content-security-policy` bắt đầu bằng `default-src 'self'` và có `frame-ancestors 'none'` | Không có dòng đó: ghi "Header: không" (thẻ meta vẫn bảo vệ, nhưng phải báo) |
+| 3 | DevTools → Network | Bấm dòng của một tệp `.woff2` → Response Headers → dòng `content-type` | `font/woff2` (hoặc `application/font-woff2`) | Khác hoặc tệp phông báo lỗi 404/415: ghi lại |
 | 4 | Trang S1 | Bấm **Thử ghi Clipboard**, rồi **Thử tải một tệp** | Bảng 1: cả 5 dòng "Chạy được"; trình duyệt tải về `phep-thu-s1.txt` | Dòng nào "KHÔNG chạy": ghi lại chữ ở cột Chi tiết |
-| 5 | Trang S1, bảng 2 | Đợi 5 giây | Dòng "Xong: 11/11 đường bị chặn"; cả 11 dòng "Bị chặn" | Dòng nào "KHÔNG thấy báo chặn": ghi tên đường gửi – đây là lỗi nghiêm trọng, gửi ngay luồng 1 |
-| 6 | DevTools → Network | Bấm vào ô lọc, gõ `may-chu-ngoai` | Các dòng (nếu có) đều có trạng thái **(blocked:csp)**, không có dòng nào trạng thái số (200, 404…) | Có dòng trạng thái số hoặc "(failed)" không ghi csp: chụp màn hình gửi luồng 1 |
-| 7 | Microsoft Edge | Làm lại bước 2–6 trên Edge | Như trên | Như trên |
-
-### S1-b. Mắt Bão
-
-| Bước | Làm ở đâu | Làm gì | Kết quả đúng | Khác thì làm gì |
-|---|---|---|---|---|
-| 1 | Trang quản trị hosting Mắt Bão (cPanel → File Manager, hoặc FTP) | Tạo thư mục `thu-s1` trong `public_html`; tải lên **toàn bộ** nội dung `phat-hanh/thu-nghiem/s1-csp/`, kể cả tệp ẩn `.htaccess` (bật "Show Hidden Files") và các thư mục con | Mở `https://<tên miền>/thu-s1/` thấy trang S1 | Báo 403/500 sau khi có `.htaccess`: xoá `.htaccess`, tải lại trang, ghi "máy chủ không nhận .htaccess" |
-| 2 | Chrome rồi Edge | Làm như S1-a bước 2–6 | Như S1-a. Header CSP có khi máy chủ là Apache cho phép `.htaccess` | Không có header: ghi "Header: không" – chỉ còn thẻ meta (vẫn chặn được 11 đường nhưng không có `frame-ancestors`) |
-| 3 | Trang quản trị | Ghi loại máy chủ nếu thấy (Apache, LiteSpeed, Nginx…) và có mục đặt header riêng không | – | – |
+| 5 | Trang S1, bảng 2 | Đợi 5 giây | Dòng "Xong: 11/11 đường bị chặn"; cả 11 dòng "Bị chặn" | Dòng nào "KHÔNG thấy báo chặn": ghi tên đường gửi – lỗi nghiêm trọng, gửi ngay luồng 1 |
+| 6 | DevTools → Network | Bấm vào ô lọc (Filter), gõ `may-chu-ngoai` | Các dòng (nếu có) đều có trạng thái **(blocked:csp)**; không dòng nào có trạng thái số (200, 404…) | Có dòng trạng thái số hoặc "(failed)" không ghi csp: chụp màn hình gửi luồng 1 |
+| 7 | Microsoft Edge | Làm lại bước 1–6 trên Edge | Như trên | Như trên |
+| 8 | Trang quản trị Mắt Bão (không bắt buộc) | Sau khi ghi xong kết quả, có thể xoá thư mục `thu-s1` | – | – |
 
 ### Bảng ghi kết quả S1
 
-| Nơi đặt | Trình duyệt | Header CSP có? (có/không) | Đường gửi bị chặn (x/11) | Yêu cầu ra tên miền khác không bị chặn (số dòng) | ES module | Phông | IndexedDB | Clipboard | Tải Blob | Ghi chú |
+Loại hosting Mắt Bão (Linux/Windows; trang quản trị cPanel/DirectAdmin/Plesk): ……… · Địa chỉ đã thử chạy https: có / không · Phải xoá tệp cấu hình: không / `.htaccess` / `web.config`
+
+| Nơi đặt | Trình duyệt | Header CSP có? (có/không) | Đường gửi bị chặn (x/11) | Yêu cầu ra tên miền khác không bị chặn (số dòng) | ES module | Phông (`content-type`) | IndexedDB | Clipboard | Tải Blob | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Netlify | Chrome | | | | | | | | | |
-| Netlify | Edge | | | | | | | | | |
 | Mắt Bão | Chrome | | | | | | | | | |
 | Mắt Bão | Edge | | | | | | | | | |
 | Cục bộ (Claude Code, tự động) | Chrome | có | 11/11 | 0 | chạy | chạy | chạy | chạy | chạy | Playwright 09/12/2026; chỉ meta: 11/11 |

@@ -1,4 +1,9 @@
-# Apache (dự phòng cho Mắt Bão nếu gói lưu trữ dùng Apache và cho phép .htaccess): cùng CSP với _headers
+# Hosting Linux của Mắt Bão (Apache hoặc LiteSpeed, đọc .htaccess): đặt CSP bằng header, cùng nội dung với _headers.
+# Máy chủ không nhận một chỉ thị nào ở đây thì báo lỗi 500: xoá tệp này và ghi lại vào phiếu thử.
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+</IfModule>
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType text/javascript .js
 </IfModule>
