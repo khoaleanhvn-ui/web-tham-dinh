@@ -58,7 +58,10 @@ export class ManHinhXemLaiNhan extends ManHinhCoSo {
       ]),
     });
 
-    const truongGan = { ma: cacMa.length ? cacMa[0][0] : '', truong: 'ky_nay' };
+    // Giữ lựa chọn gán qua các lần vẽ lại (L-001): mỗi lần bấm Gán màn được vẽ lại
+    if (!this.truongGan) this.truongGan = { ma: '', truong: 'ky_nay' };
+    const truongGan = this.truongGan;
+    if (!cacMa.some(([ma]) => ma === truongGan.ma)) truongGan.ma = cacMa.length ? cacMa[0][0] : '';
     const bangUngVien = ThanhPhanBang.Ve({
       nhan: 'Con số máy trích được', cot: [{ ten: 'Tệp · vị trí' }, { ten: 'Số', so: true }, { ten: 'Câu gốc' }, { ten: 'Gợi ý' }, { ten: 'Gán' }],
       hang: p.ungVienSo.map((u) => [`${u.file} · ${u.vi_tri}`, `${u.so} ${u.don_vi || ''}`, u.cau,
@@ -121,7 +124,7 @@ export class ManHinhXemLaiNhan extends ManHinhCoSo {
         DungPhanTu.Tao('div', { lop: 'hang-nut' },
           this.ChonMa(cacMa, truongGan.ma, (gt) => { truongGan.ma = gt; }, 'Gán vào chỉ tiêu'),
           DungPhanTu.Tao('select', { lop: 'o-chon', ariaLabel: 'Gán vào ô', khiDoi: (e) => { truongGan.truong = e.target.value; } },
-            [['ky_nay', 'Trong kỳ'], ['luy_ke', 'Lũy kế'], ['khong_ro', 'Không rõ'], ['goiY', 'Theo gợi ý của máy']].map(([gt, chu]) => DungPhanTu.Tao('option', { value: gt }, chu)))),
+            [['ky_nay', 'Trong kỳ'], ['luy_ke', 'Lũy kế'], ['khong_ro', 'Không rõ'], ['goiY', 'Theo gợi ý của máy']].map(([gt, chu]) => DungPhanTu.Tao('option', { value: gt, selected: gt === truongGan.truong }, chu)))),
         bangUngVien),
       DungPhanTu.Tao('section', { lop: 'hop' }, DungPhanTu.Tao('h2', { lop: 'tieu-de-nho' }, 'Giá trị đã gán'), bangGiaTri),
       DungPhanTu.Tao('section', { lop: 'hop' }, DungPhanTu.Tao('h2', { lop: 'tieu-de-nho' }, 'Chỗ điền trong mẫu'), bangChoTrong),
