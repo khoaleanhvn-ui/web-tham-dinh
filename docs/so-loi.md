@@ -10,7 +10,7 @@ Nơi lưu: `docs/so-loi.md` trong kho mã; mọi cập nhật trạng thái đi 
 
 | Mã | Ngày nhận | Mức độ | Phiên bản · môi trường | Tóm tắt | Mã lỗi hiển thị | Module (tầng / tệp) | Luồng xử lý | Trạng thái | Ca hồi quy | Commit sửa | Ngày đóng |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| _(chưa có lỗi – chưa có mã nguồn)_ | | | | | | | | | | | |
+| L-001 | 09/12/2026 | Nặng | bản phát hành chưa đánh số · độc lập/Chrome, Edge | Xem lại nhãn: sau mỗi lần bấm “Gán”, ô “Gán vào chỉ tiêu” quay về chỉ tiêu đầu và “Gán vào ô” về “Trong kỳ” → số gán sau rơi nhầm chỉ tiêu (đi vòng: chọn lại trước mỗi lần gán). Phát hiện khi viết ca AC-19 | – | `giao-dien/man-hinh/ManHinhXemLaiNhan.js` | Claude Code | Chờ kiểm (chạy lại trên bản Vibe Host) | `[L-001] Xem lại nhãn: chỉ tiêu và ô đang chọn để gán giữ nguyên sau mỗi lần bấm Gán` (`kiem-thu/trinh-duyet/tong-hop-tay.spec.js`) | 8b1af32 | |
 
 Ghi chú điền:
 - **Mã**: `L-001`, `L-002`… tăng dần, không dùng lại kể cả khi lỗi bị huỷ.
