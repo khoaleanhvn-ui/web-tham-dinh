@@ -29,10 +29,13 @@ async function GanSo(trang, tep, so) {
     const bang = [...document.querySelectorAll('table')].find((b) => b.caption && b.caption.textContent === 'Con số máy trích được');
     const hang = [...bang.tBodies[0].rows].find((r) => r.cells[0].textContent.startsWith(`${tep} ·`) && r.cells[1].textContent.trim().split(' ')[0] === so);
     if (!hang) return false;
+    window.bangTruocKhiGan = bang;
     hang.cells[4].querySelector('button').click();
     return true;
   }, [tep, so]);
   expect(daBam, `không thấy số ${so} trong ${tep}`).toBe(true);
+  // Bấm Gán thì màn vẽ lại (bất đồng bộ): chờ bảng cũ bị thay trước khi thao tác tiếp
+  await trang.waitForFunction(() => !window.bangTruocKhiGan.isConnected);
 }
 
 test('[L-001] Xem lại nhãn: chỉ tiêu và ô đang chọn để gán giữ nguyên sau mỗi lần bấm Gán', async ({ page: trang }) => {

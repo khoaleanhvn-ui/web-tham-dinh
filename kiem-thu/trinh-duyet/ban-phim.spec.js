@@ -34,6 +34,9 @@ async function MoHopChonTep(trang) {
 
 test('bàn phím: rà nhanh văn bản mẫu, duyệt mục bằng phím tắt, sang tải về', async ({ page: trang }) => {
   await trang.goto(GOC);
+  // Edge chạy sau nhiều ca đôi khi để tiêu điểm ở gốc tài liệu, Tab không đi tiếp: bắt đầu từ phần tử đầu tiên
+  // của thứ tự Tab (liên kết “Bỏ qua tới nội dung”) – chỗ lần nhấn Tab đầu tiên vẫn tới
+  await trang.locator('a[href="#noi-dung"]').focus();
   await expect(trang.locator('h1')).toBeVisible();
   await TabToi(trang, 'Thử với văn bản mẫu');
   await trang.keyboard.press('Enter');
@@ -55,6 +58,9 @@ test('bàn phím: rà nhanh văn bản mẫu, duyệt mục bằng phím tắt, 
 
 test('bàn phím: thêm mẫu (chọn loại bằng phím mũi tên), soạn khung không dùng AI, sang tiếp nhận', async ({ page: trang }) => {
   await trang.goto(GOC);
+  // Edge chạy sau nhiều ca đôi khi để tiêu điểm ở gốc tài liệu, Tab không đi tiếp: bắt đầu từ phần tử đầu tiên
+  // của thứ tự Tab (liên kết “Bỏ qua tới nội dung”) – chỗ lần nhấn Tab đầu tiên vẫn tới
+  await trang.locator('a[href="#noi-dung"]').focus();
   await expect(trang.locator('h1')).toBeVisible();
   await TabToi(trang, 'Thư viện mẫu');
   await trang.keyboard.press('Enter');

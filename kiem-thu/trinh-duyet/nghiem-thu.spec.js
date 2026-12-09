@@ -13,6 +13,9 @@ const CAU_HINH = new URL('../../tham-chieu/skill-giai-doan-1/cau-hinh.json', imp
 const KIEU_DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const LaNgoai = (url) => /^(https?|wss?):/u.test(url) && new URL(url).hostname !== '127.0.0.1';
 
+// Mỗi ca đi qua nhiều màn (tách đoạn, chạy bước máy); máy bận khi chạy cả bộ thì 30 giây mặc định không đủ
+test.describe.configure({ timeout: 90000 });
+
 async function TepGia(cacDoan, { tenLoaiInHoa = 'KẾ HOẠCH', kyHieuLoai = 'KH', trichYeu = 'Thử nghiệm' } = {}) {
   const ch = JSON.parse(await readFile(CAU_HINH, 'utf8'));
   return Buffer.from(await TrinhTaoDuThao.Tao({ tenLoaiInHoa, kyHieuLoai, trichYeu, cacDoan }, ch, { homNay: new Date('2026-12-09T08:00:00Z') }));
