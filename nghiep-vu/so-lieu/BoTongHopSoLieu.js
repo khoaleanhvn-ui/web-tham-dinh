@@ -6,9 +6,9 @@ import { MayTinhSo } from './MayTinhSo.js';
  * kiểm chéo Lũy kế(n) = Lũy kế(n-1) + Trong kỳ(n), phán đoán số không nhãn, xếp mức tin cậy, sinh mục điền.
  */
 export class BoTongHopSoLieu {
-  static MUC = Object.freeze({ chac_chan: 'Chắc chắn', kha_chac: 'Khá chắc', nghi_ngo: 'Nghi ngờ' });
+  static MUC = new Map([['chac_chan', 'Chắc chắn'], ['kha_chac', 'Khá chắc'], ['nghi_ngo', 'Nghi ngờ']]);
 
-  static THU_BAC = Object.freeze({ chac_chan: 2, kha_chac: 1, nghi_ngo: 0 });
+  static THU_BAC = new Map([['chac_chan', 2], ['kha_chac', 1], ['nghi_ngo', 0]]);
 
   /** @param {{soLe?:number}} [tuyChon] */
   constructor({ soLe = 2 } = {}) {
@@ -27,7 +27,7 @@ export class BoTongHopSoLieu {
 
   /** Một dòng số liệu của một chỉ tiêu trong một nguồn. */
   static TaoDong(nguon, gt) {
-    const So = BoTongHopSoLieu.So;
+    const So = (v) => BoTongHopSoLieu.So(v);
     const d = {
       nguon,
       ky: gt ? So(gt.ky_nay) : null,
@@ -49,7 +49,7 @@ export class BoTongHopSoLieu {
 
   TongHopDongChay(ct, moc, dongs) {
     const Vs = (x) => this.Vs(x);
-    const Ten = BoTongHopSoLieu.Ten;
+    const Ten = (d) => BoTongHopSoLieu.Ten(d);
     const canhBao = [];
     const phanDoan = [];
     let moHo = [];
@@ -142,13 +142,13 @@ export class BoTongHopSoLieu {
     const cach = [];
     if (c1 !== null) cach.push(`Cách 1: ${dongs.map((d) => Vs(d.ky)).join(' + ')} = ${Vs(c1)}`);
     if (c2 !== null) cach.push(`Cách 2: ${Vs(lkCuoi)} − ${Vs(mocLk)} (lũy kế mốc) = ${Vs(c2)}`);
-    return { ky_nay: kyNay, luy_ke: luyKe, cach_tinh: cach.join('; '), muc, canh_bao: canhBao, phan_doan: phanDoan };
+    return { ky_nay: kyNay, luy_ke: luyKe, cach_tinh: cach.join('; '), muc, canh_bao: canhBao, phanDoan };
   }
 
   TongHopTon(ct, moc, dongs) {
     const canhBao = [];
     const co = dongs.filter((d) => d.coMat && [d.ky, d.lk, d.kr].some((x) => x !== null));
-    if (!co.length) return { ky_nay: null, luy_ke: null, cach_tinh: '', muc: 'nghi_ngo', canh_bao: ['Không có số liệu trong các nguồn kỳ này'], phan_doan: [] };
+    if (!co.length) return { ky_nay: null, luy_ke: null, cach_tinh: '', muc: 'nghi_ngo', canh_bao: ['Không có số liệu trong các nguồn kỳ này'], phanDoan: [] };
     const d = co[co.length - 1];
     const v = [d.lk, d.ky, d.kr].find((x) => x !== null);
     let muc = 'chac_chan';
@@ -161,7 +161,7 @@ export class BoTongHopSoLieu {
     }
     return {
       ky_nay: v, luy_ke: v, cach_tinh: `Lấy số tại thời điểm mới nhất: ${BoTongHopSoLieu.Ten(d)} = ${this.Vs(v)} (chỉ tiêu trạng thái, không cộng dồn)`,
-      muc, canh_bao: canhBao, phan_doan: [],
+      muc, canh_bao: canhBao, phanDoan: [],
     };
   }
 
@@ -196,24 +196,24 @@ export class BoTongHopSoLieu {
       const tu = kq[ct.tu_so];
       const mau = kq[ct.mau_so];
       if (!tu || !mau || tu[coSo] === null || mau[coSo] === null || mau[coSo].LaKhong()) {
-        kq[ct.ma] = { ky_nay: null, luy_ke: null, cach_tinh: '', muc: 'nghi_ngo', canh_bao: ['Thiếu tử số hoặc mẫu số'], phan_doan: [] };
+        kq[ct.ma] = { ky_nay: null, luy_ke: null, cach_tinh: '', muc: 'nghi_ngo', canh_bao: ['Thiếu tử số hoặc mẫu số'], phanDoan: [] };
         continue;
       }
       const v = MayTinhSo.LamTron(tu[coSo].Chia(mau[coSo]).Nhan(SoThapPhan.Tu(100)), this.soLe);
-      const muc = B.THU_BAC[mau.muc] < B.THU_BAC[tu.muc] ? mau.muc : tu.muc;
+      const muc = B.THU_BAC.get(mau.muc) < B.THU_BAC.get(tu.muc) ? mau.muc : tu.muc;
       kq[ct.ma] = {
         ky_nay: v, luy_ke: v, cach_tinh: `${Vs(tu[coSo])} / ${Vs(mau[coSo])} × 100 = ${Vs(v)}%`,
-        muc, canh_bao: muc !== 'chac_chan' ? ['Tử số hoặc mẫu số chưa chắc chắn'] : [], phan_doan: [],
+        muc, canh_bao: muc !== 'chac_chan' ? ['Tử số hoặc mẫu số chưa chắc chắn'] : [], phanDoan: [],
       };
     }
 
     const dongIn = [`KỲ BÁO CÁO: ${dl.ky_bao_cao || ''}   (lũy kế tính từ: ${dl.luy_ke_tu ?? '?'})`];
     for (const ct of dl.chi_tieu) {
       const r = kq[ct.ma];
-      dongIn.push('', `[${ct.ma}] ${ct.ten} (${ct.don_vi || ''}) – ${B.MUC[r.muc].toUpperCase()}`);
+      dongIn.push('', `[${ct.ma}] ${ct.ten} (${ct.don_vi || ''}) – ${B.MUC.get(r.muc).toUpperCase()}`);
       dongIn.push(`   Trong kỳ: ${Vs(r.ky_nay)}   Lũy kế: ${Vs(r.luy_ke)}`);
       if (r.cach_tinh) dongIn.push(`   ${r.cach_tinh}`);
-      for (const x of r.phan_doan) dongIn.push(`   Phán đoán: ${x}`);
+      for (const x of r.phanDoan) dongIn.push(`   Phán đoán: ${x}`);
       for (const x of r.canh_bao) dongIn.push(`   ⚠ ${x}`);
     }
 
@@ -234,7 +234,7 @@ export class BoTongHopSoLieu {
         if (r.muc !== 'nghi_ngo' && chu !== null) {
           sua.push({
             id: `TH${n}`, doan: dv.doan, cu: dv.cu, lan: dv.lan ?? 1, moi: chu, nhom: 'Tổng hợp số liệu',
-            ly_do: `${ct.ten} (${tenTruong}) – ${B.MUC[r.muc]}; cách tính tại mục Số liệu tổng hợp của phiếu trình`,
+            ly_do: `${ct.ten} (${tenTruong}) – ${B.MUC.get(r.muc)}; cách tính tại mục Số liệu tổng hợp của phiếu trình`,
           });
           daDien.push(`${tenTruong} ${chu}`);
         }
@@ -245,7 +245,7 @@ export class BoTongHopSoLieu {
           id: `TH-D${ct.ma}`, doan: dv.doan, neo: dv.cu, lan: dv.lan ?? 1, nhom: 'Số liệu',
           muc_do: r.muc === 'kha_chac' ? 'Cần xác minh' : 'Chưa rõ',
           van_de: (daDien.length ? `${ct.ten}: đã điền ${daDien.join(', ')} nhưng cần kiểm tra – ` : `${ct.ten}: CHƯA ĐIỀN – `)
-            + r.canh_bao.concat(r.phan_doan).join('; '),
+            + r.canh_bao.concat(r.phanDoan).join('; '),
           de_xuat: `Xác minh với bộ phận cung cấp số liệu rồi ${daDien.length ? 'xác nhận.' : 'điền.'} Cách tính đối chiếu: mục Số liệu tổng hợp, Bảng tổng hợp số liệu (Excel).`,
           noi_dung_goc: dv.cu || '(ô trống)',
         });
@@ -254,8 +254,8 @@ export class BoTongHopSoLieu {
     const tom = dl.chi_tieu.map((ct) => ({
       ma: ct.ma, ten: ct.ten, don_vi: ct.don_vi || '', ky_nay: Vs(kq[ct.ma].ky_nay),
       luy_ke: ct.loai === 'dong_chay' ? Vs(kq[ct.ma].luy_ke) : '',
-      cach_tinh: kq[ct.ma].cach_tinh, muc: B.MUC[kq[ct.ma].muc],
-      canh_bao: kq[ct.ma].canh_bao.concat(kq[ct.ma].phan_doan).join('; '),
+      cach_tinh: kq[ct.ma].cach_tinh, muc: B.MUC.get(kq[ct.ma].muc),
+      canh_bao: kq[ct.ma].canh_bao.concat(kq[ct.ma].phanDoan).join('; '),
     }));
     dongIn.push('', `==> ${sua.length} chỗ được điền; ${dx.length} chú thích ĐỀ XUẤT về số liệu.`);
     return {
