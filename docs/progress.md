@@ -15,12 +15,13 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - Giao diện: `index.html` (CSP thẻ meta), design token, 11 thành phần, `GiaoDienChinh`, 15 màn hình. Đã chạy thử trong trình duyệt với bản đóng gói có header CSP: văn bản mẫu → rà nhanh → kết quả (tô vàng, phím J/K/A/B) → tải bản sửa, phiếu trình; thẩm định đầy đủ → chọn trợ lý → cầu nối (xem trước, che dữ liệu cá nhân, sao chép có dự phòng, dán kết quả, câu nhắc sửa); tổng hợp số liệu (5 tệp giả ca-02 → 41 số → xem lại nhãn); thư viện; cấu hình; lịch sử.
 - Chặng 6 (QĐ-33): thư viện mẫu U6 (`DichVuMau`, `ManHinhMau`), báo cáo định kỳ U7 (mẫu + báo cáo nguồn → xem lại nhãn → tổng hợp → dự thảo sạch đã điền số → rà soát; kỳ sau dùng lại chỉ tiêu), dàn ý U8 (`SoanDanY` qua cầu nối AI hoặc khung không dùng AI → .docx khung NĐ30 → rà soát), gói thẩm định U9 (.zip ở màn Tải về). Điện thoại chỉ xem kết quả. Đủ ca `[E_…]` cho 28 mã lỗi (AC-10), ca Playwright chỉ dùng bàn phím (AC-11). Đã chạy thử trong trình duyệt: thêm mẫu → báo cáo tháng từ 5 tệp giả ca-02 → dán bảng nhãn qua cầu nối → tổng hợp → dự thảo 16 đoạn → tiếp nhận; mẫu kế hoạch → gói AI (che 2 dữ liệu cá nhân) → dán dự thảo → tệp .docx → rà soát (bước Thể thức không phát hiện lỗi); khung không dùng AI; khổ 375 px.
 - Kho tĩnh `kho-tinh/` (QĐ-34): thư viện văn bản và mẫu dùng chung cho mọi máy, nhãn “Thư viện chung”, chỉ đọc; công cụ `npm run kho-tinh`. Ca nghiệm thu Playwright AC-01, 04, 15, 16, 19, 21; sửa L-001 (Xem lại nhãn mất lựa chọn gán).
+- Ca nghiệm thu phần AI (AC-05, 08, 14, 17, 20) trên trang sản phẩm; sửa L-002 (sửa đổi AI sai neo bị bỏ mất → chuyển thành đề xuất), L-003 (nhãn nguồn pháp lý có ngày, “nguồn thứ cấp”, khớp thư viện), **L-004 (mức Chặn: số định danh cuối câu lọt khi bật che dữ liệu cá nhân)**, L-005 (thông báo có chữ “JSON”).
 - Đóng gói: `npm run dong-goi` → `phat-hanh/doc-lap/`, `phat-hanh/trolyvanban-doc-lap.zip`, `phat-hanh/claude-ai/` (QĐ-32). Hướng dẫn đưa lên: `docs/huong-dan-vibe-host.md`.
 
 ## Kiểm thử hiện có
 
-- `npm test`: 67/67 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
-- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 42/42 (21 ca × 2 trình duyệt), chạy lặp 2 lần đạt (84/84); gồm trang sản phẩm (AC-12), bàn phím (AC-11), nghiệm thu `nghiem-thu.spec.js` (AC-01, 04, 15, 16, 21), `tong-hop-tay.spec.js` (AC-19, [L-001]).
+- `npm test`: 73/73 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
+- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 52/52 (26 ca × 2 trình duyệt), chạy lặp 3 lần đạt (156/156); gồm trang sản phẩm (AC-12), bàn phím (AC-11), nghiệm thu `nghiem-thu.spec.js` (AC-01, 04, 15, 16, 21), `tong-hop-tay.spec.js` (AC-19, [L-001]), `nghiem-thu-ai.spec.js` (AC-05, 08, 14, 17, 20).
 
 | Nhóm AC | Tình trạng |
 |---|---|
@@ -30,24 +31,27 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 | AC-15 | Playwright: tạo gói → tải lại trang → tiếp tục phiên, cùng mã gói → dán kết quả được nhận, số mục cũ còn nguyên |
 | AC-16 | Playwright: “Xoá dữ liệu trên máy này” → mọi kho IndexedDB rỗng, không còn phiên dở dang |
 | AC-19 | Playwright: gán nhãn tay theo `so-lieu.json` ca-02 → `tong_hop_so_lieu`, `sua_doi`, `de_xuat` trùng bản Python |
+| AC-05 | Playwright: link vbpl.vn → “AI dẫn ngày …, chưa mở kiểm”, giữ mức; thuvienphapluat.vn → thêm “nguồn thứ cấp”; không link, link ngoài danh sách → “Cần xác minh”; nhãn hiện trên màn kết quả. Khớp thư viện: ca tích hợp |
+| AC-08 | Playwright: dán chữ thường, dán gói khác → thông báo rõ, không thuật ngữ kỹ thuật; số mục không đổi; tải được bản sửa. Mất `db`, AI hết hạn mức, AI từ chối: ca tầng dịch vụ (`ma-loi.test.js`, `luong-dich-vu.test.js`) |
+| AC-14 | Playwright: sai neo, sai lần, đoạn không có → đề xuất “chưa áp vào văn bản”; chấp nhận hết mục AI rồi tải bản sửa: chỉ chỗ sửa đúng neo được chèn. Đoạn đã đổi chữ: ca tích hợp |
+| AC-17 | Playwright: phép tính ca-01 dán qua cầu nối → máy tính lại trùng `mong-doi_so-lieu-kiem.json`; sửa 15 → 13,26; phép tính bịa số chỉ thành đề xuất |
+| AC-20 | Playwright: gói không còn họ tên, số điện thoại, thư điện tử, số định danh; sửa đổi, đề xuất trả về mang mã [DLn] được khôi phục chữ gốc rồi mới kiểm neo |
 | AC-21 | Playwright: nạp văn bản → xuất JSON → `kho-tinh/` → `CapNhatKhoTinh` kiểm lược đồ → máy khác tra cứu theo số hiệu và từ khoá |
 | AC-10 | Đủ 28 mã có ca `[E_…]` (`kiem-thu/tich-hop/ma-loi.test.js`), có ca tự kiểm bảng đối chiếu; xem tay các màn còn lại |
 | AC-11 | Playwright chỉ bàn phím: luồng U1 và thêm mẫu → soạn khung (`kiem-thu/trinh-duyet/ban-phim.spec.js`); các màn khác dùng phần tử gốc (nút, ô nhập, ô chọn, details) – thử tay |
-| AC-08, 14, 17, 20 | Có ca ở tầng dịch vụ/trợ lý; chưa có ca trình duyệt riêng cho từng AC |
-| AC-05 | Chức năng đã có trong giao diện; chưa có ca Playwright riêng |
 | AC-18 | Cần ca-04 (sinh bằng skill Python, cần python-docx) |
 | AC-06, 13 | Kiểm tay: 2 tài khoản claude.ai; dán kết quả từ 3 AI thật |
 
 ## Việc tiếp theo (Claude Code)
 
-1. Ca Playwright cho AC-05 và ca trình duyệt riêng cho AC-08, 14, 17, 20.
-2. Đóng gói lại và đưa bản có chặng 6 lên Vibe Host (người dùng làm, theo `docs/huong-dan-vibe-host.md`).
-3. ca-03, ca-04: cần người dùng cho phép cài `python-docx` (hoặc luồng 1 sinh kết quả mong đợi).
-4. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
+1. `phat-hanh/` đã đóng gói lại với bản sửa L-001…L-005; người dùng đưa lên Vibe Host theo `docs/huong-dan-vibe-host.md`.
+2. AC-18: cần ca-04 – người dùng cho phép cài `python-docx` (hoặc luồng 1 sinh kết quả mong đợi); ca-03 cũng vậy.
+3. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
 ## Việc chỉ người dùng làm được
 
 - [ ] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host, đặt header CSP, gắn `trolyvanban.id.vn`, kiểm theo mục 5 của `docs/huong-dan-vibe-host.md`.
+- [ ] **Đưa bản mới lên Vibe Host sớm**: bản cũ có L-004 (số định danh cuối câu không bị che khi gửi AI).
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
 - [ ] Thêm văn bản pháp luật, mẫu dùng chung vào `kho-tinh/` theo QĐ-34 (mục 4) nếu muốn mọi máy cùng thấy.
 - [ ] Thử cầu nối với ChatGPT, Gemini, Claude thật (AC-13).
@@ -71,3 +75,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 09/12/2026 – chặng 6 – DichVuMau, DichVuSoanThao, BoSoanThao, TrinhTaoDuThao, TrinhDienMau, phần việc AI SoanDanY – npm test 49/49 – commit 195a87f
 - 09/12/2026 – chặng 6 – ManHinhMau, ManHinhSoanThao, cầu nối cho phiên soạn thảo, điện thoại chỉ xem; ca [E_…] đủ 28 mã (AC-10), Playwright bàn phím (AC-11); QĐ-33 – npm test 65/65, Playwright 28/28 – các commit sau 195a87f
 - 09/12/2026 – kho tĩnh (QĐ-34), ca nghiệm thu AC-01, 04, 15, 16, 19, 21, sửa L-001 – npm test 67/67, Playwright 42/42 (lặp 2 lần 84/84) – commit 2861632, 8b1af32, 8f5f05a
+- 09/12/2026 – ca nghiệm thu AC-05, 08, 14, 17, 20; sửa L-002, L-003, L-004 (Chặn), L-005; ổn định ca bàn phím trên Edge – npm test 73/73, Playwright 52/52 (lặp 3 lần 156/156) – commit ce437da, c5aae17, f6c903e, 23531e7
