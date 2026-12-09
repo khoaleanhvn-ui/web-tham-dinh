@@ -1,0 +1,20 @@
+{
+  "name": "web-tham-dinh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web Trợ lý thẩm định dự thảo – giai đoạn 2",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"kiem-thu/**/*.test.js\" && node cong-cu/KiemTraTenGoi.js && node cong-cu/KiemTraHopDong.js",
+    "kiem-thu-trinh-duyet": "playwright test",
+    "dong-goi": "node cong-cu/DongGoiPhatHanh.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@xmldom/xmldom": "0.9.12"
+  }
+}

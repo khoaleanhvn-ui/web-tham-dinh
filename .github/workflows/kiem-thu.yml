@@ -1,0 +1,25 @@
+# Chạy kiểm thử mỗi lần đẩy mã (CLAUDE.md mục 4, thiết kế mục 10)
+name: kiem-thu
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-thu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Cài gói phụ thuộc
+        run: npm ci
+      - name: Kiểm tra lỗ hổng mức cao
+        run: npm audit --audit-level=high
+      - name: Kiểm thử (đơn vị, hợp đồng, đối chứng, tên gọi, hợp đồng lược đồ)
+        run: npm test
