@@ -1,0 +1,20 @@
+/* Kiểu tối thiểu cho trang thử S2. */
+@import url('./thu-vien-ngoai/phong-chu/phong-chu.css');
+
+body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; margin: 0; color: #1b1f24; background: #fafaf7; }
+main { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-weight: 700; font-size: 1.6rem; }
+h2 { font-weight: 600; font-size: 1.15rem; margin-top: 2rem; }
+h3 { font-weight: 600; font-size: 1rem; }
+.ghi-chu { color: #555; }
+.hang-dieu-khien { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+fieldset { border: 1px solid #ccc; padding: .3rem .6rem; }
+textarea { width: 100%; box-sizing: border-box; font-family: 'Tinos', serif; font-size: .95rem; }
+pre { white-space: pre-wrap; background: #f0f0f0; padding: .6rem; }
+button, select { font: inherit; padding: .4rem .8rem; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.an-nhan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+li.dat::marker { content: '✔ '; color: #0a6b2d; }
+li.khong-dat::marker { content: '✘ '; color: #b00020; }
+li.luu-y::marker { content: '• '; color: #8a6d00; }
+li.khong-dat { color: #b00020; }

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phép thử S2 – Cầu nối sao chép – dán (gói mẫu v0)</title>
+<link rel="stylesheet" href="./kieu.css">
+<script type="module" src="./s2.js"></script>
+</head>
+<body>
+<main>
+  <h1>Phép thử S2 – Cầu nối sao chép – dán</h1>
+  <p class="ghi-chu">Chỉ dùng để thử, không phát hành. Dữ liệu là dự thảo giả (ca-01 của bộ đối chứng).
+     Nên dùng cuộc trò chuyện tạm thời hoặc tắt chế độ dùng dữ liệu để huấn luyện của AI.</p>
+
+  <section aria-labelledby="tieu-de-goi">
+    <h2 id="tieu-de-goi">Bước 1 – Lấy gói</h2>
+    <div class="hang-dieu-khien">
+      <label for="chon-kich-thuoc">Kích thước gói</label>
+      <select id="chon-kich-thuoc">
+        <option value="0">Chuẩn – dự thảo ca-01 nguyên văn</option>
+        <option value="12000">Khoảng 12.000 ký tự (độn thêm đoạn giả)</option>
+        <option value="25000">Khoảng 25.000 ký tự</option>
+        <option value="50000">Khoảng 50.000 ký tự</option>
+        <option value="100000">Khoảng 100.000 ký tự</option>
+      </select>
+      <fieldset id="cac-phan-viec">
+        <legend>Phần việc trong gói</legend>
+      </fieldset>
+      <button type="button" id="nut-tao-goi">Tạo gói mới</button>
+    </div>
+    <p id="thong-tin-goi" aria-live="polite"></p>
+    <p><button type="button" id="nut-sao-chep-goi">Sao chép gói</button> <span id="bao-sao-chep" aria-live="polite"></span></p>
+    <label for="o-goi" class="an-nhan">Nội dung gói</label>
+    <textarea id="o-goi" readonly rows="14"></textarea>
+    <details>
+      <summary>Mã băm từng đoạn (máy giữ để kiểm, không gửi đi)</summary>
+      <pre id="bang-ma-bam"></pre>
+    </details>
+  </section>
+
+  <section aria-labelledby="tieu-de-dan">
+    <h2 id="tieu-de-dan">Bước 2 – Dán câu trả lời của AI</h2>
+    <div class="hang-dieu-khien">
+      <label for="chon-ai">AI đã dùng</label>
+      <select id="chon-ai">
+        <option>ChatGPT</option>
+        <option>Gemini</option>
+        <option>Claude</option>
+        <option>AI khác</option>
+      </select>
+    </div>
+    <label for="o-tra-loi" class="an-nhan">Câu trả lời của AI</label>
+    <textarea id="o-tra-loi" rows="10" placeholder="Dán toàn bộ câu trả lời của AI vào đây"></textarea>
+    <p><button type="button" id="nut-kiem">Kiểm câu trả lời</button></p>
+  </section>
+
+  <section aria-labelledby="tieu-de-ket-qua">
+    <h2 id="tieu-de-ket-qua">Bước 3 – Kết quả kiểm</h2>
+    <ul id="ds-ket-qua" aria-live="polite"></ul>
+    <h3>Nguồn pháp lý AI dẫn</h3>
+    <ul id="ds-nguon"></ul>
+    <h3>Dòng tóm tắt (chép vào phiếu thử)</h3>
+    <pre id="dong-tom-tat"></pre>
+    <p><button type="button" id="nut-sao-chep-tom-tat">Sao chép dòng tóm tắt</button></p>
+    <div id="khoi-cau-nhac" hidden>
+      <h3>Câu nhắc sửa (dán lại cho AI nếu muốn thử AI tự sửa)</h3>
+      <label for="o-cau-nhac" class="an-nhan">Câu nhắc sửa</label>
+      <textarea id="o-cau-nhac" readonly rows="6"></textarea>
+      <p><button type="button" id="nut-sao-chep-cau-nhac">Sao chép câu nhắc sửa</button></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

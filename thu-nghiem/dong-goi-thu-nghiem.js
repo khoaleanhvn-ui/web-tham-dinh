@@ -20,7 +20,9 @@ const CAC_TRANG = {
   's2-cau-noi': [
     ['thu-vien-ngoai/phong-chu', 'thu-vien-ngoai/phong-chu'],
     ['kiem-thu/doi-chung/ca-01-to-trinh/mong-doi_trich-van-ban.json', 'du-lieu/mong-doi_trich-van-ban.json'],
+    ['kiem-thu/doi-chung/ca-01-to-trinh/mong-doi_kiem-tra-tu-dong.json', 'du-lieu/mong-doi_kiem-tra-tu-dong.json'],
     ['du-lieu/cau-hinh-mac-dinh.json', 'du-lieu/cau-hinh-mac-dinh.json'],
+    ['tham-chieu/skill-giai-doan-1/references/loai-van-ban.md', 'du-lieu/loai-van-ban.md'],
   ],
   's3-claude-ai': [
     ['thu-vien-ngoai/jszip', 'thu-vien-ngoai/jszip'],
