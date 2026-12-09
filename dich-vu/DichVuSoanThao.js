@@ -20,7 +20,7 @@ export class DichVuSoanThao extends DichVuCoSo {
   constructor(boChua) {
     super(boChua);
     const kho = boChua.Lay('khoDuLieu');
-    this.khoMau = new KhoMauVanBan(kho);
+    this.khoMau = new KhoMauVanBan(kho, boChua.Lay('khoTinh'));
     this.khoPhien = new KhoPhienRaSoat(kho);
     this.khoCauHinh = new KhoCauHinh(kho);
   }

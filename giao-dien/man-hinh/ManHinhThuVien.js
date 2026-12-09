@@ -43,7 +43,7 @@ export class ManHinhThuVien extends ManHinhCoSo {
         : DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Chỉ người quản trị thêm, sửa thư viện dùng chung.'),
       ds && ds.muc.length ? ThanhPhanBang.Ve({
         nhan: 'Văn bản trong thư viện', cot: [{ ten: 'Số hiệu' }, { ten: 'Trích yếu' }, { ten: 'Ngày' }, { ten: 'Hiệu lực' }, { ten: '' }],
-        hang: ds.muc.map((v) => [v.soHieu, `${v.loai ? `${v.loai} ` : ''}${v.trichYeu || ''}`, v.ngayBanHanh || '',
+        hang: ds.muc.map((v) => [v.laKhoTinh ? DungPhanTu.Tao('span', null, v.soHieu, DungPhanTu.Tao('span', { lop: 'nhan' }, ' Thư viện chung')) : v.soHieu, `${v.loai ? `${v.loai} ` : ''}${v.trichYeu || ''}`, v.ngayBanHanh || '',
           laQuanTri ? DungPhanTu.Tao('select', { lop: 'o-chon', ariaLabel: `Hiệu lực của ${v.soHieu}`, khiDoi: async (e) => {
             const kq = await this.Goi(this.DichVu('dichVuThuVien').CapNhatHieuLuc({ vanBanId: v.id, hieuLuc: e.target.value }));
             if (kq) this.giaoDien.thongBao.Hien(`Đã đổi hiệu lực ${v.soHieu}.`);
@@ -52,7 +52,7 @@ export class ManHinhThuVien extends ManHinhCoSo {
           DungPhanTu.Tao('span', { lop: 'hang-nut' },
             DungPhanTu.Nut('Xem', () => this.Xem(v), { lop: 'nut nut-nho', ariaLabel: `Xem ${v.soHieu}` }),
             DungPhanTu.Nut('Xuất', () => this.Goi(this.DichVu('dichVuThuVien').XuatTepThuVien({ vanBanId: v.id })), { lop: 'nut nut-nho', ariaLabel: `Xuất ${v.soHieu}` }),
-            laQuanTri ? DungPhanTu.Nut('Xoá', async () => {
+            laQuanTri && !v.laKhoTinh ? DungPhanTu.Nut('Xoá', async () => {
               if (!(await ThanhPhanHopThoai.XacNhan('Xoá văn bản khỏi thư viện?', `${v.soHieu} sẽ bị xoá khỏi thư viện trên máy này.`, 'Xoá'))) return;
               if (await this.Goi(this.DichVu('dichVuThuVien').XoaVanBan({ vanBanId: v.id }))) this.VeLai();
             }, { lop: 'nut nut-nho', ariaLabel: `Xoá ${v.soHieu}` }) : null)]),

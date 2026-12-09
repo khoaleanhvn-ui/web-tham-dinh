@@ -47,13 +47,15 @@ export class ManHinhMau extends ManHinhCoSo {
         nhan: 'Mẫu trong thư viện',
         cot: [{ ten: 'Tên mẫu' }, { ten: 'Loại' }, { ten: 'Chỗ trống', so: true }, { ten: 'Ví dụ', so: true }, { ten: 'Cập nhật' }, { ten: '' }],
         hang: ds.muc.map((m) => [
-          DungPhanTu.Tao('span', null, DungPhanTu.Tao('strong', null, m.ten), m.moTa ? DungPhanTu.Tao('span', { lop: 'muc-phu' }, ` – ${m.moTa}`) : null),
+          DungPhanTu.Tao('span', null, DungPhanTu.Tao('strong', null, m.ten), m.laKhoTinh ? DungPhanTu.Tao('span', { lop: 'nhan' }, ' Thư viện chung') : null,
+            m.moTa ? DungPhanTu.Tao('span', { lop: 'muc-phu' }, ` – ${m.moTa}`) : null),
           m.tenLoai, String(m.soChoTrong), String(m.soViDu), ManHinhMau.Ngay(m.ngayCapNhat),
           DungPhanTu.Tao('span', { lop: 'hang-nut' },
             DungPhanTu.Nut('Soạn', () => this.giaoDien.DiToi('SoanThao', { mauId: m.mauId }), { lop: 'nut nut-nho nut-nhan', ariaLabel: `Soạn từ mẫu ${m.ten}` }),
             DungPhanTu.Nut('Tải mẫu', () => this.Goi(this.DichVu('dichVuMau').XuatTepMau({ mauId: m.mauId })), { lop: 'nut nut-nho', ariaLabel: `Tải tệp mẫu ${m.ten}` }),
             this.LaQuanTri ? DungPhanTu.Nut('Sửa', () => { this.dangSua = m.mauId; this.bieuMau = null; this.VeLai(); }, { lop: 'nut nut-nho', ariaLabel: `Sửa mẫu ${m.ten}` }) : null,
-            this.LaQuanTri ? DungPhanTu.Nut('Xoá', () => this.Xoa(m), { lop: 'nut nut-nho', ariaLabel: `Xoá mẫu ${m.ten}` }) : null),
+            this.LaQuanTri ? DungPhanTu.Nut('Xuất cho kho chung', () => this.Goi(this.DichVu('dichVuMau').XuatTepMau({ mauId: m.mauId, kieu: 'KhoTinh' })), { lop: 'nut nut-nho', ariaLabel: `Xuất mẫu ${m.ten} cho kho chung (.json)` }) : null,
+            this.LaQuanTri && !m.laKhoTinh ? DungPhanTu.Nut('Xoá', () => this.Xoa(m), { lop: 'nut nut-nho', ariaLabel: `Xoá mẫu ${m.ten}` }) : null),
         ]),
       }) : DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Thư viện chưa có mẫu nào. Thêm mẫu báo cáo, kế hoạch của đơn vị (tệp .docx) để soạn văn bản mới theo mẫu.'),
     ];

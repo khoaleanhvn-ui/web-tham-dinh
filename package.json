@@ -11,7 +11,8 @@
   "scripts": {
     "test": "node --test \"kiem-thu/**/*.test.js\" && node cong-cu/KiemTraTenGoi.js && node cong-cu/KiemTraHopDong.js",
     "kiem-thu-trinh-duyet": "playwright test",
-    "dong-goi": "node cong-cu/DongGoiPhatHanh.js"
+    "dong-goi": "node cong-cu/DongGoiPhatHanh.js",
+    "kho-tinh": "node cong-cu/CapNhatKhoTinh.js"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

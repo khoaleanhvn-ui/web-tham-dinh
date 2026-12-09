@@ -20,7 +20,7 @@ export class DichVuTroLy extends DichVuCoSo {
     const kho = boChua.Lay('khoDuLieu');
     this.khoPhien = new KhoPhienRaSoat(kho);
     this.khoCauHinh = new KhoCauHinh(kho);
-    this.khoMau = new KhoMauVanBan(kho);
+    this.khoMau = new KhoMauVanBan(kho, boChua.Lay('khoTinh'));
   }
 
   get boChon() { return this.boChua.Lay('boChonTroLy'); }

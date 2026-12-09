@@ -26,7 +26,7 @@ export class DichVuRaSoat extends DichVuCoSo {
     this.khoPhien = new KhoPhienRaSoat(kho);
     this.khoBanGoc = new KhoBanGoc(kho);
     this.khoCauHinh = new KhoCauHinh(kho);
-    this.khoThuVien = new KhoThuVienVanBan(kho);
+    this.khoThuVien = new KhoThuVienVanBan(kho, boChua.Lay('khoTinh'));
     /** Bản gốc trong bộ nhớ trong lúc trang mở (bản claude.ai không lưu bản gốc). */
     this.nhiPhanTam = new Map();
     this.cacBuoc = new Map([new BuocTiepNhan(), new BuocLamSach(), new BuocSoLieu(), new BuocTheThuc(), new BuocNoiDung(), new BuocPhapLy()].map((b) => [b.Ten, b]));

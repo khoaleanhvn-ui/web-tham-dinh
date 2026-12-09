@@ -21,7 +21,7 @@ export class DichVuMau extends DichVuCoSo {
   constructor(boChua) {
     super(boChua);
     const kho = boChua.Lay('khoDuLieu');
-    this.khoMau = new KhoMauVanBan(kho);
+    this.khoMau = new KhoMauVanBan(kho, boChua.Lay('khoTinh'));
     this.khoCauHinh = new KhoCauHinh(kho);
   }
 
@@ -84,7 +84,7 @@ export class DichVuMau extends DichVuCoSo {
       mauId: m.id, ten: m.ten, loai: m.loai, tenLoai: BoSoanThao.LOAI_MAU[m.loai] || m.loai, moTa: m.moTa || '',
       tenTepMau: m.tepMau.tenTep, soViDu: (m.viDu || []).length, soChoTrong: m.soChoTrong || 0,
       laBaoCaoDinhKy: BoSoanThao.LaBaoCaoDinhKy(m.loai), coChiTieuLanTruoc: Array.isArray(m.chiTieuLanTruoc) && m.chiTieuLanTruoc.length > 0,
-      ngayCapNhat: m.ngayCapNhat,
+      ngayCapNhat: m.ngayCapNhat, laKhoTinh: Boolean(m.laKhoTinh),
     };
   }
 
@@ -173,9 +173,16 @@ export class DichVuMau extends DichVuCoSo {
   }
 
   /** Tải lại tệp mẫu gốc về máy. YeuCau {mauId} → TepXuat */
+  /**
+   * Tải tệp mẫu .docx; `kieu: 'KhoTinh'` tải bản ghi JSON đầy đủ (kèm tệp mẫu base64) để đưa vào `kho-tinh/mau/`.
+   * YeuCau {mauId, kieu?: 'TepMau'|'KhoTinh'}
+   */
   XuatTepMau(yeuCau) {
-    return this.BocPhanHoi('DichVuMau.LayMau', yeuCau, async () => {
-      const mau = await this.khoMau.Doc(yeuCau.mauId);
+    return this.BocPhanHoi('DichVuMau.XuatTepMau', yeuCau, async () => {
+      const { laKhoTinh, ...mau } = await this.khoMau.Doc(yeuCau.mauId);
+      if (yeuCau.kieu === 'KhoTinh') {
+        return this.boChua.Lay('taiXuong').LuuTep(`${mau.id}.json`, JSON.stringify({ ...mau, chiTieuLanTruoc: null }, null, 1), 'application/json');
+      }
       return this.boChua.Lay('taiXuong').LuuTep(mau.tepMau.tenTep, DichVuMau.NhiPhanMau(mau), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     });
   }

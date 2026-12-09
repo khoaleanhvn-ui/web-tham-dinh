@@ -9,7 +9,7 @@ import { KhoThuVienVanBan } from '../nghiep-vu/kho/KhoThuVienVanBan.js';
 export class DichVuThuVien extends DichVuCoSo {
   constructor(boChua) {
     super(boChua);
-    this.khoThuVien = new KhoThuVienVanBan(boChua.Lay('khoDuLieu'));
+    this.khoThuVien = new KhoThuVienVanBan(boChua.Lay('khoDuLieu'), boChua.Lay('khoTinh'));
   }
 
   async KiemQuyen() {
@@ -79,8 +79,8 @@ export class DichVuThuVien extends DichVuCoSo {
   /** Xuất văn bản (JSON) để chia sẻ hoặc đưa vào kho tĩnh. YeuCau {vanBanId} */
   XuatTepThuVien(yeuCau) {
     return this.BocPhanHoi('DichVuThuVien.XuatTepThuVien', yeuCau, async () => {
-      const vb = await this.khoThuVien.Doc(yeuCau.vanBanId);
-      const ten = `${vb.soHieu.replace(/[\\/:*?"<>|]+/gu, '-')}.json`;
+      const { laKhoTinh, ...vb } = await this.khoThuVien.Doc(yeuCau.vanBanId);
+      const ten = `${vb.soHieu.replace(/[\\/:*?"<>|\s]+/gu, '-')}.json`;
       return this.boChua.Lay('taiXuong').LuuTep(ten, JSON.stringify(vb, null, 1), 'application/json');
     });
   }

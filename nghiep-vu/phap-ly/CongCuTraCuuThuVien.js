@@ -25,7 +25,7 @@ export class CongCuTraCuuThuVien {
   static TomTat(v) {
     return {
       id: v.id, soHieu: v.soHieu, loai: v.loai, coQuanBanHanh: v.coQuanBanHanh, ngayBanHanh: v.ngayBanHanh,
-      trichYeu: v.trichYeu, hieuLuc: v.hieuLuc, vanBanThayThe: v.vanBanThayThe, nguonUrl: v.nguonUrl, soDieu: (v.cacDieu || []).length,
+      trichYeu: v.trichYeu, hieuLuc: v.hieuLuc, vanBanThayThe: v.vanBanThayThe, nguonUrl: v.nguonUrl, soDieu: (v.cacDieu || []).length, laKhoTinh: Boolean(v.laKhoTinh),
     };
   }
 

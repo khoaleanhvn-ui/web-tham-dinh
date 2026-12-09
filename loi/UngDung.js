@@ -9,6 +9,7 @@ import { KhoDuLieuClaudeAi } from '../cong/KhoDuLieuClaudeAi.js';
 import { NguoiDungHienTai } from '../cong/NguoiDungHienTai.js';
 import { TaiXuong } from '../cong/TaiXuong.js';
 import { BoNhoTam } from '../cong/BoNhoTam.js';
+import { KhoTinh } from '../cong/KhoTinh.js';
 import { BoChonTroLy } from '../tro-ly/BoChonTroLy.js';
 import { KhoCauHinh } from '../nghiep-vu/kho/KhoCauHinh.js';
 import { DichVuRaSoat } from '../dich-vu/DichVuRaSoat.js';
@@ -27,7 +28,7 @@ import { DichVuSoanThao } from '../dich-vu/DichVuSoanThao.js';
 export class UngDung {
   /**
    * @param {{moiTruong:'DocLap'|'ClaudeAi', khoDuLieu:object, loaiKho?:string, dongHo?:object, boSinhMa?:object,
-   *   nguoiDung?:object, taiXuong?:object, boNhoTam?:object, sample?:Function|null, maTroLyDaChon?:string|null}} vao
+   *   nguoiDung?:object, taiXuong?:object, boNhoTam?:object, khoTinh?:object, sample?:Function|null, maTroLyDaChon?:string|null}} vao
    * @returns {BoChuaDichVu}
    */
   static TaoBoChua(vao) {
@@ -44,6 +45,7 @@ export class UngDung {
       .DangKyGiaTri('nguoiDung', vao.nguoiDung || new NguoiDungHienTai(null))
       .DangKyGiaTri('taiXuong', vao.taiXuong || new TaiXuong(null))
       .DangKyGiaTri('boNhoTam', vao.boNhoTam || new BoNhoTam())
+      .DangKyGiaTri('khoTinh', vao.khoTinh || new KhoTinh())
       .DangKyGiaTri('boChonTroLy', new BoChonTroLy({ moiTruong: vao.moiTruong, sample: vao.sample || null, maDaChon: vao.maTroLyDaChon || null }))
       .DangKy('dichVuRaSoat', (b) => new DichVuRaSoat(b))
       .DangKy('dichVuTroLy', (b) => new DichVuTroLy(b))

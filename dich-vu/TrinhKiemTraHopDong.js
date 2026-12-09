@@ -1,4 +1,5 @@
 import luocDoYeuCau from '../hop-dong/v1/yeu-cau.schema.json' with { type: 'json' };
+import luocDoDuLieu from '../hop-dong/v1/du-lieu.schema.json' with { type: 'json' };
 import { LoiUngDung } from '../loi/LoiUngDung.js';
 
 /**
@@ -74,5 +75,17 @@ export class TrinhKiemTraHopDong {
     const loi = [];
     TrinhKiemTraHopDong.Kiem(luocDo, duLieu ?? {}, 'yeuCau', luocDoYeuCau, loi);
     if (loi.length) throw new LoiUngDung('E_DAU_VAO', 'Yêu cầu không hợp lệ.', { cacLoi: loi.slice(0, 20) });
+  }
+
+  /**
+   * Kiểm dữ liệu kho tĩnh theo `hop-dong/v1/du-lieu.schema.json`.
+   * @param {'VanBanPhapLuat'|'MauVanBan'|'ChiMucVanBan'|'ChiMucMau'} tenLuocDo
+   * @param {*} duLieu
+   * @returns {string[]} danh sách lỗi (rỗng = đúng lược đồ)
+   */
+  static KiemDuLieu(tenLuocDo, duLieu) {
+    const loi = [];
+    TrinhKiemTraHopDong.Kiem(luocDoDuLieu.$defs[tenLuocDo], duLieu, tenLuocDo, luocDoDuLieu, loi);
+    return loi;
   }
 }

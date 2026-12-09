@@ -1,0 +1,272 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "hop-dong/v1/du-lieu.schema.json",
+ "description": "Dữ liệu của kho tĩnh kho-tinh/ (thiết kế QĐ-12, mục 7): văn bản pháp luật, mẫu văn bản và chỉ mục. Kiểm bằng cong-cu/CapNhatKhoTinh.js.",
+ "$defs": {
+  "VanBanPhapLuat": {
+   "type": "object",
+   "required": [
+    "id",
+    "soHieu",
+    "loai",
+    "coQuanBanHanh",
+    "ngayBanHanh",
+    "trichYeu",
+    "hieuLuc",
+    "cacDieu"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^VB-[A-Z2-7]{8,12}$"
+    },
+    "soHieu": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120
+    },
+    "loai": {
+     "type": "string"
+    },
+    "coQuanBanHanh": {
+     "type": "string"
+    },
+    "ngayBanHanh": {
+     "type": "string"
+    },
+    "trichYeu": {
+     "type": "string"
+    },
+    "hieuLuc": {
+     "type": "string",
+     "enum": [
+      "ConHieuLuc",
+      "HetHieuLuc",
+      "HetMotPhan",
+      "ChuaCoHieuLuc",
+      "ChuaRo"
+     ]
+    },
+    "vanBanThayThe": {
+     "type": "string"
+    },
+    "nguonUrl": {
+     "type": "string",
+     "pattern": "^(https://.*)?$"
+    },
+    "cacDieu": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "dieu",
+       "tieuDe",
+       "noiDung"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "dieu": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "tieuDe": {
+        "type": "string"
+       },
+       "noiDung": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "MauVanBan": {
+   "type": "object",
+   "required": [
+    "id",
+    "ten",
+    "loai",
+    "tepMau",
+    "khung",
+    "viDu"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^MAU-[A-Z2-7]{8,12}$"
+    },
+    "ten": {
+     "type": "string",
+     "minLength": 1
+    },
+    "loai": {
+     "type": "string",
+     "enum": [
+      "BaoCaoTuan",
+      "BaoCaoThang",
+      "BaoCaoQuy",
+      "BaoCaoNam",
+      "KeHoach",
+      "DeAn",
+      "Khac"
+     ]
+    },
+    "moTa": {
+     "type": "string"
+    },
+    "quyUoc": {
+     "type": "string"
+    },
+    "tepMau": {
+     "type": "object",
+     "required": [
+      "tenTep",
+      "duLieu"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "tenTep": {
+       "type": "string",
+       "pattern": ".docx$"
+      },
+      "kichThuoc": {
+       "type": "integer"
+      },
+      "maBam": {
+       "type": "string"
+      },
+      "duLieu": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "khung": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "soChoTrong": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "viDu": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "required": [
+       "tenTep",
+       "trich"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "tenTep": {
+        "type": "string"
+       },
+       "trich": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "chiTieuLanTruoc": {
+     "type": [
+      "array",
+      "null"
+     ]
+    },
+    "ngayTao": {
+     "type": "string"
+    },
+    "ngayCapNhat": {
+     "type": "string"
+    }
+   }
+  },
+  "ChiMucVanBan": {
+   "type": "object",
+   "required": [
+    "vanBan"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "ngayCapNhat": {
+     "type": "string"
+    },
+    "vanBan": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "soHieu",
+       "tep"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "soHieu": {
+        "type": "string"
+       },
+       "trichYeu": {
+        "type": "string"
+       },
+       "hieuLuc": {
+        "type": "string"
+       },
+       "tep": {
+        "type": "string",
+        "pattern": ".json$"
+       }
+      }
+     }
+    }
+   }
+  },
+  "ChiMucMau": {
+   "type": "object",
+   "required": [
+    "mau"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "ngayCapNhat": {
+     "type": "string"
+    },
+    "mau": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "ten",
+       "tep"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "ten": {
+        "type": "string"
+       },
+       "loai": {
+        "type": "string"
+       },
+       "tep": {
+        "type": "string",
+        "pattern": ".json$"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

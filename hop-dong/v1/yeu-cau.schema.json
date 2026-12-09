@@ -1132,6 +1132,26 @@
     "phienSoanThaoId"
    ],
    "additionalProperties": false
+  },
+  "DichVuMau.XuatTepMau": {
+   "type": "object",
+   "required": [
+    "mauId"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "mauId": {
+     "type": "string",
+     "pattern": "^MAU-[A-Z2-7]{8,12}$"
+    },
+    "kieu": {
+     "type": "string",
+     "enum": [
+      "TepMau",
+      "KhoTinh"
+     ]
+    }
+   }
   }
  }
 }
