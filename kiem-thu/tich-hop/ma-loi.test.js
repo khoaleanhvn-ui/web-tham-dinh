@@ -17,6 +17,7 @@ import { TaiLieuDocx } from '../../van-ban/TaiLieuDocx.js';
 import { TrinhSuaDoiTheoDoi } from '../../van-ban/TrinhSuaDoiTheoDoi.js';
 import { TrinhTaoDuThao } from '../../van-ban/TrinhTaoDuThao.js';
 import { BoTongHopSoLieu } from '../../nghiep-vu/so-lieu/BoTongHopSoLieu.js';
+import { TrinhPhanTichKetQuaAI } from '../../tro-ly/TrinhPhanTichKetQuaAI.js';
 
 const TEP_CA_01 = new URL('../doi-chung/ca-01-to-trinh/dau-vao.docx', import.meta.url);
 const SO_LIEU_CA_02 = new URL('../doi-chung/ca-02-tong-hop/so-lieu.json', import.meta.url);
@@ -27,6 +28,8 @@ function KiemThongDiep(loi) {
   assert.ok(loi && typeof loi.thongDiep === 'string' && loi.thongDiep.length > 5, `thiếu thông điệp cho ${loi && loi.ma}`);
   assert.doesNotMatch(loi.thongDiep, /undefined|NaN|\[object|\bError\b|TypeError|\.js:\d|\bat [A-Za-z]+ \(/u, `${loi.ma}: ${loi.thongDiep}`);
   assert.match(loi.thongDiep, /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/u, `${loi.ma}: thông điệp phải là câu tiếng Việt`);
+  // Thiết kế mục 1.4: câu hiện cho cán bộ không dùng thuật ngữ kỹ thuật (L-005)
+  assert.doesNotMatch(loi.thongDiep, /JSON|lược đồ|mã băm|"maGoi"|"ketQua"/iu, `${loi.ma}: thuật ngữ kỹ thuật trong “${loi.thongDiep}”`);
 }
 
 function TaoUngDung({ moiTruong = 'DocLap', khoDuLieu = new KhoDuLieuGia({ luuBanGoc: true }), quanTri = true, idNguoiDung = 'nguoi-a' } = {}) {
@@ -214,4 +217,13 @@ test('AC-10 bảng đối chiếu: mọi mã trong 28 mã có ca [mã] trong kie
     assert.ok(chu.includes(ma), `giao diện chưa có trạng thái riêng cho ${ma}`);
   }
   assert.match(chu, /VeChuaDangNhap/u, 'màn chào khi chưa đăng nhập (E_CHUA_DANG_NHAP)');
+});
+
+test('[L-005] dán câu trả lời sai: thông điệp không dùng thuật ngữ kỹ thuật (JSON, lược đồ, mã băm)', () => {
+  for (const chu of ['AI trả lời bằng chữ thường, không có khối kết quả.', '```json\n{"maGoi":"G-AAAAAAAA","phan":"1/1"}\n```']) {
+    assert.throws(() => {
+      const { duLieu } = TrinhPhanTichKetQuaAI.TachKhoiJson(chu);
+      TrinhPhanTichKetQuaAI.KiemTraLuocDo(duLieu, { cacKhoa: ['de_xuat'] });
+    }, (e) => { KiemThongDiep(e); return e.ma === 'E_KET_QUA_SAI_DINH_DANG'; });
+  }
 });

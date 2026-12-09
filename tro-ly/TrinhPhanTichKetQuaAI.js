@@ -90,7 +90,7 @@ export class TrinhPhanTichKetQuaAI {
         if (doc && T.CoMaGoi(doc.duLieu)) return { duLieu: doc.duLieu, daSuaNgoacCong: daSua || doc.daSuaNgoacCong };
       }
     }
-    throw new LoiUngDung('E_KET_QUA_SAI_DINH_DANG', 'Không tìm thấy khối dữ liệu JSON có "maGoi" trong câu trả lời. Hãy dán toàn bộ câu trả lời của AI.');
+    throw new LoiUngDung('E_KET_QUA_SAI_DINH_DANG', 'Câu trả lời của AI chưa có phần kết quả theo mẫu. Hãy dán toàn bộ câu trả lời; nếu AI quên, nhắc AI trả lời đúng theo “MẪU CÂU TRẢ LỜI” trong gói lệnh.');
   }
 
   /**
@@ -125,7 +125,7 @@ export class TrinhPhanTichKetQuaAI {
     const T = TrinhPhanTichKetQuaAI;
     const kq = duLieu.ketQua;
     if (!kq || typeof kq !== 'object' || Array.isArray(kq)) {
-      throw new LoiUngDung('E_KET_QUA_SAI_DINH_DANG', 'Câu trả lời thiếu khoá "ketQua".', { cacLoi: ['Thiếu khoá "ketQua" (phải là một đối tượng).'] });
+      throw new LoiUngDung('E_KET_QUA_SAI_DINH_DANG', 'Câu trả lời của AI thiếu phần kết quả. Hãy gửi câu nhắc sửa cho AI rồi dán lại câu trả lời mới.', { cacLoi: ['Thiếu khoá "ketQua" (phải là một đối tượng).'] });
     }
     const cacLoi = [];
     const ra = {};
