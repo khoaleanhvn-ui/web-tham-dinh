@@ -172,10 +172,14 @@ export class TrinhDungLoiNhac {
   }
 
   /** Câu nhắc sửa khi câu trả lời không dùng được. */
-  static async TaoCauNhacSua(goi, cacLoi, mauSan = null) {
+  static async TaoCauNhacSua(goi, cacLoi, mauSan = null, { chiMucLoi = false } = {}) {
     const mau = await TrinhDungLoiNhac.NapMau(mauSan);
     return TrinhDungLoiNhac.DienMau(mau['sua-ket-qua.md'], {
       MA_GOI: goi.maGoi, PHAN: `${goi.phan.so}/${goi.phan.tong}`, CAC_LOI: cacLoi.slice(0, 30).map((l) => `- ${l}`).join('\n'),
+      // Đã nhận các mục đúng (L-007): chỉ xin lại các mục lỗi, tránh nhân đôi
+      CACH_TRA_LOI: chiMucLoi
+        ? 'Các mục khác đã nhận. CHỈ trả lời các mục bị nêu ở trên (đã sửa đủ trường), không lặp lại các mục đã đúng.'
+        : 'Các mục đúng thì giữ nguyên, chỉ sửa các mục bị nêu ở trên.',
     });
   }
 }

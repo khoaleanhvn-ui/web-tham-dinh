@@ -169,7 +169,10 @@ export class DichVuTroLy extends DichVuCoSo {
         cacLoi, cauNhacSua: await TrinhDungLoiNhac.TaoCauNhacSua(goi, cacLoi),
       });
     }
-    const ra = { maGoi: goi.maGoi, phan: `${goi.phan.so}/${goi.phan.tong}`, soSuaDoi: 0, soDeXuat: 0, soMucChuyenDeXuat: 0, canhBao: [], conCho: [] };
+    const laBoSung = goi.trangThai === 'DaNhan';
+    goi.choBoSung = false;
+    delete goi.cauNhacSua;
+    const ra = { maGoi: goi.maGoi, phan: `${goi.phan.so}/${goi.phan.tong}`, soSuaDoi: 0, soDeXuat: 0, soMucChuyenDeXuat: 0, canhBao: [], conCho: [], laBoSung };
     if (daSuaNgoacCong) ra.canhBao.push('Câu trả lời có ngoặc kép cong “ ”, trang đã tự đổi thành ngoặc thẳng.');
     if (dt.loai === 'TongHop') {
       if (ketQua.so_lieu) dl.soLieu = BoCheDuLieuCaNhan.KhoiPhuc(ketQua.so_lieu, goi.bangThay || []);
@@ -190,8 +193,13 @@ export class DichVuTroLy extends DichVuCoSo {
       ra.conCho = BoTiepNhanKetQuaAI.DanhDauDaNhan(dt.phien, goi.maGoi);
     }
     if (cacLoi.length) {
-      ra.canhBao.push(...cacLoi.map((l) => `Bỏ qua ${l}`));
-      ra.cauNhacSua = await TrinhDungLoiNhac.TaoCauNhacSua(goi, cacLoi);
+      // Cảnh báo cho người dùng không dùng tên trường; chi tiết kỹ thuật chỉ nằm trong câu nhắc gửi AI (L-007)
+      const cacDoan = [...new Set(cacLoi.map((l) => (/\(đoạn (\p{Nd}+)\)/u.exec(l) || [])[1]).filter(Boolean))];
+      ra.canhBao.push(`${cacLoi.length} mục AI trả lời thiếu nội dung nên chưa nhận${cacDoan.length ? ` (đoạn ${cacDoan.slice(0, 8).join(', ')})` : ''}. Có thể nhờ AI gửi bổ sung các mục này.`);
+      ra.cauNhacSua = await TrinhDungLoiNhac.TaoCauNhacSua(goi, cacLoi, null, { chiMucLoi: true });
+      ra.soMucThieu = cacLoi.length;
+      goi.choBoSung = true;
+      goi.cauNhacSua = ra.cauNhacSua;
     }
     await this.LuuDoiTuong(dt);
     this.nhatKy.GhiThongTin(`Nhận gói ${ra.maGoi} phần ${ra.phan}: ${ra.soSuaDoi} sửa, ${ra.soDeXuat} đề xuất`);

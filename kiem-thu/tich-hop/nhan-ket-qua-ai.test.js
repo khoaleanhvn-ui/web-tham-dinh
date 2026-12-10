@@ -32,7 +32,7 @@ async function ChuanBi({ thuVien = [] } = {}) {
     return ph.duLieu;
   };
   const CacMucAI = async () => (await raSoat.LayKetQua({ phienId })).duLieu.muc.filter((m) => m.nguonGoc === 'AI');
-  return { khoDuLieu, phienId, goi, Dan, CacMucAI };
+  return { khoDuLieu, phienId, goi, Dan, CacMucAI, troLy };
 }
 
 test('[L-002] [AC-14] sửa đổi AI sai neo, sai lần, đoạn đã đổi chữ: chuyển thành đề xuất kèm ghi chú, không áp vào tệp', async () => {
@@ -88,4 +88,41 @@ test('[L-003] [AC-05] nhãn nguồn pháp lý: AI dẫn ngày …, chưa mở ki
   const p5 = await Tim('P5');
   assert.equal(p5.muc_do, 'Góp ý', 'khớp thư viện: giữ mức');
   assert.equal(p5.nguon, 'Thư viện văn bản của đơn vị: Nghị định 12/2026/NĐ-CP');
+});
+
+test('[L-006] mọi phần việc trả "de_xuat" đều nêu đủ trường bắt buộc của một đề xuất trong gói lệnh', async () => {
+  const { goi } = await ChuanBi();
+  const viec = goi.noiDung.split(/^## Việc /mu).slice(1);
+  const coDeXuat = viec.filter((v) => /"de_xuat"/u.test(v.split('\n')[0]));
+  assert.ok(coDeXuat.length >= 1, 'gói có phần việc trả de_xuat');
+  for (const v of coDeXuat) {
+    for (const truong of ['"doan"', '"neo"', '"nhom"', '"muc_do"', '"van_de"', '"de_xuat"']) {
+      assert.ok(v.includes(truong), `Việc ${v.split('\n')[0]} thiếu mô tả trường ${truong}`);
+    }
+  }
+});
+
+test('[L-007] câu trả lời thiếu trường ở vài mục: cảnh báo dễ hiểu, nhận được câu trả lời bổ sung chỉ gồm các mục đã sửa', async () => {
+  const { phienId, goi, Dan, CacMucAI, troLy } = await ChuanBi();
+  const troLyCua = () => troLy;
+  const r = await Dan({ de_xuat: [
+    { doan: 4, neo: 'Luật Tổ chức chính quyền địa phương', nhom: 'Pháp lý', muc_do: 'Lỗi thời', van_de: 'Đủ trường', de_xuat: 'Thay luật mới' },
+    { doan: 16, nhom: 'Chính tả', muc_do: 'Chưa rõ' },
+    { doan: 34, nhom: 'Chính tả', muc_do: 'Chưa rõ' },
+  ] });
+  assert.equal(r.soDeXuat, 1);
+  assert.ok(r.canhBao.every((c) => !/de_xuat\[|van_de|"/u.test(c)), `cảnh báo còn thuật ngữ kỹ thuật: ${r.canhBao.join(' | ')}`);
+  assert.ok(r.canhBao.some((c) => /2 mục .*đoạn 16, 34/u.test(c)), r.canhBao.join(' | '));
+  assert.match(r.cauNhacSua, /CHỈ trả lời các mục bị nêu/u);
+  const truoc = (await CacMucAI()).length;
+  const bs = await Dan({ de_xuat: [
+    { doan: 16, neo: 'x', nhom: 'Chính tả', muc_do: 'Chưa rõ', van_de: 'Bổ sung 1', de_xuat: 'Sửa 1' },
+    { doan: null, nhom: 'Chính tả', muc_do: 'Chưa rõ', van_de: 'Bổ sung 2', de_xuat: 'Sửa 2' },
+  ] });
+  assert.equal(bs.soDeXuat, 2);
+  assert.equal((await CacMucAI()).length, truoc + 2, 'chỉ thêm các mục bổ sung, không nhân đôi mục cũ');
+  assert.equal(goi.maGoi, bs.maGoi);
+  // Đã bổ sung đủ: dán lần nữa bị từ chối như gói đã nhận
+  const lai = await troLyCua(phienId).NhapKetQua({ phienId, vanBanDan: `\`\`\`json\n${JSON.stringify({ maGoi: goi.maGoi, phan: `${goi.phan.so}/${goi.phan.tong}`, ketQua: { de_xuat: [] } })}\n\`\`\`` });
+  assert.equal(lai.loi && lai.loi.ma, 'E_SAI_MA_GOI');
 });
