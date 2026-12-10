@@ -13,10 +13,10 @@ async function MoManNhoAI(browser, { lienKet = null } = {}) {
   await nguCanh.route('**/*', async (tuyen) => {
     const yc = tuyen.request();
     if (LaNgoai(yc.url())) { yeuCauNgoai.push(yc.url()); return tuyen.abort(); }
-    // Giả lập chủ dự án đã điền liên kết bản claude.ai vào index.html
-    if (lienKet && yc.url() === GOC) {
+    // Đặt liên kết bản claude.ai trong index.html theo ca kiểm (null = chủ dự án chưa điền)
+    if (yc.url() === GOC) {
       const tl = await tuyen.fetch();
-      const chu = (await tl.text()).replace('<meta name="lien-ket-claude-ai" content="">', `<meta name="lien-ket-claude-ai" content="${lienKet}">`);
+      const chu = (await tl.text()).replace(/<meta name="lien-ket-claude-ai" content="[^"]*">/u, `<meta name="lien-ket-claude-ai" content="${lienKet || ''}">`);
       return tuyen.fulfill({ response: tl, body: chu });
     }
     return tuyen.continue();

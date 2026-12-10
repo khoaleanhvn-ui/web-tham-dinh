@@ -61,7 +61,9 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
 - [ ] Thêm văn bản pháp luật, mẫu dùng chung vào `kho-tinh/` theo QĐ-34 (mục 4) nếu muốn mọi máy cùng thấy.
 - [ ] Thử cầu nối với ChatGPT, Gemini, Claude thật (AC-13).
-- [ ] **Đăng bản claude.ai** (`phat-hanh/claude-ai/`) thành artifact, thử bằng tài khoản mình, chia sẻ link; gửi link để điền vào `index.html` (`lien-ket-claude-ai`) – xem `docs/ban-giao-du-an-claude.md` mục 5.
+- [x] Đăng bản claude.ai thành artifact bản thử, chỉ chủ sở hữu (10/12/2026, QĐ-41): `https://claude.ai/artifact/KcRfoi4y3tjy3TV5MXo7B3`; link đã điền vào `index.html`.
+- [ ] Mở link bản claude.ai bằng tài khoản mình, thử theo `docs/ban-giao-du-an-claude.md` mục 5 bước 3; đạt thì **chia sẻ** artifact (menu Share trên claude.ai) để người khác bấm được “Đăng nhập bằng Claude ↗”.
+- [ ] Bấm **Triển khai lại** trên Vibe Host để bản độc lập có link mới.
 - [ ] (Tuỳ chọn) Nộp đơn “Sign in with ChatGPT” với OpenAI – xem `docs/ban-giao-du-an-claude.md` mục 6.
 - [ ] Thử bản claude.ai bằng 2 tài khoản (AC-06); chia sẻ bản claude.ai.
 - [ ] Duyệt bản cuối, đồng ý gộp `giai-doan-2` vào `main`.
@@ -90,3 +92,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – QĐ-38 – áp dụng đề xuất thành chỗ sửa, bản đã sửa sạch (`BanSach`), ca tích hợp + Playwright; hàm mở hộp chọn tệp trong ca bàn phím thử tối đa 3 lần – npm test 85/85, Playwright 66/66 – commit kèm tệp này
 - 10/12/2026 – QĐ-39 – thẻ Tự động (khoá API riêng, 3 nhà cung cấp), thẻ Thủ công, hoạt cảnh tiến độ; L-006, L-007 – npm test 90/90, Playwright 70/70 – commit kèm tệp này
 - 10/12/2026 – QĐ-40 – chủ dự án chỉ ra QĐ-39 sai yêu cầu (khoá API); gỡ hẳn, CSP về `'self'`, thẻ Tự động: Đăng nhập bằng Claude → bản claude.ai; L-008; tài liệu bàn giao `docs/ban-giao-du-an-claude.md` – npm test 91/91, Playwright 70/70 – commit kèm tệp này
+- 10/12/2026 – QĐ-41 – đăng bản thử claude.ai (151 tệp, khai báo db/user/sample/downloads), điền link vào `index.html`, ca Playwright tự đặt meta – npm test 91/91, Playwright 70/70 – commit kèm tệp này

@@ -50,7 +50,7 @@ Bài học cho luồng 1:
 
 | # | Việc | Trạng thái | Còn thiếu |
 |---|---|---|---|
-| 1 | Claude: nút **“Đăng nhập bằng Claude ↗”** ở thẻ Tự động (bản độc lập) mở bản claude.ai; trên claude.ai thẻ Tự động tự gửi – nhận bằng tài khoản người mở, có thanh tiến độ, nút Dừng | Mã xong, kiểm thử đạt | Chủ dự án đăng bản claude.ai và gửi link (mục 5). Khi chưa có link, nút hiện “Bản trên claude.ai chưa được chủ trang đăng” |
+| 1 | Claude: nút **“Đăng nhập bằng Claude ↗”** ở thẻ Tự động (bản độc lập) mở bản claude.ai; trên claude.ai thẻ Tự động tự gửi – nhận bằng tài khoản người mở, có thanh tiến độ, nút Dừng | Mã xong, kiểm thử đạt. Bản thử claude.ai đã đăng 10/12/2026 (QĐ-41): `https://claude.ai/artifact/KcRfoi4y3tjy3TV5MXo7B3`, link đã điền vào `index.html` | Chủ dự án thử bản claude.ai rồi chia sẻ artifact; tới lúc đó người khác bấm nút sẽ thấy “không có quyền xem” |
 | 2 | ChatGPT: chưa làm (thiết kế 3.3: “thêm sau nếu OpenAI cấp quyền”). Thẻ Tự động ghi rõ “OpenAI chưa cấp quyền”, chỉ sang Thủ công | Đúng thiết kế | Chủ dự án nộp đơn (mục 6) |
 | 3 | Gemini: chỉ qua cầu nối; thẻ Tự động ghi rõ | Đúng thiết kế | – |
 | 4 | Gỡ hẳn khoá API: xoá `TroLyQuaApi`, `DatKhoaApi`; CSP về `'self'` | Xong. `npm test` 91/91, Playwright 70/70 | – |
@@ -59,7 +59,7 @@ Bài học cho luồng 1:
 
 Thiết kế mục 10 giao việc này cho luồng 1.
 1. Trên máy: `npm run dong-goi`. Thư mục `phat-hanh/claude-ai/` là bản cần đăng: `index.html` cùng các thư mục mã, phông chữ, JSZip.
-2. Trong dự án Claude, nhờ Claude đăng `phat-hanh/claude-ai/` thành **artifact bản thử**, chỉ chủ sở hữu xem được (thiết kế mục 10).
+2. Nhờ Claude đăng `phat-hanh/claude-ai/` thành **artifact bản thử**, chỉ chủ sở hữu xem được (thiết kế mục 10). **Đã làm 10/12/2026 (QĐ-41)**: slug `96b6bb0d-9bd6-41d5-9c0c-03b94e04a9ae`; không đăng phông `woff2` và tệp văn bản mẫu `.docx`. Lần đăng sau: cập nhật đúng artifact này (giữ slug, link không đổi).
 3. Mở artifact bằng tài khoản của mình và thử:
    - thả `kiem-thu/doi-chung/ca-01-to-trinh/dau-vao.docx`;
    - “Tiếp tục với AI” → thẻ Tự động → “Gửi cho Claude và nhận kết quả”;
