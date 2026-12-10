@@ -1,0 +1,65 @@
+import { DichVuCoSo } from './DichVuCoSo.js';
+import { DichVuRaSoat } from './DichVuRaSoat.js';
+import { LoiUngDung } from '../loi/LoiUngDung.js';
+import { KhoCauHinh } from '../nghiep-vu/kho/KhoCauHinh.js';
+
+/** Cấu hình đơn vị (thông tin cơ quan, người ký, quy ước), dung lượng, xoá dữ liệu trên máy. */
+export class DichVuCauHinh extends DichVuCoSo {
+  static CAC_TRUONG = ['tinh', 'ten_co_quan', 'ten_co_quan_in_hoa', 'co_quan_chu_quan_viet_tat', 'ky_hieu_co_quan', 'dia_danh',
+    'don_vi_truc_thuoc', 'nguoi_ky', 'nguoi_ky_mac_dinh', 'ky_hieu_phieu_trinh', 'quy_uoc_dau_thanh', 'lam_tron_so_le',
+    'co_chu_noi_dung', 'thu_muc_noi_bo', 'tac_gia_sua_doi', 'gop_nhom_nho', 'viet_tat_thong_dung', 'nguon_tra_cuu'];
+
+  constructor(boChua) {
+    super(boChua);
+    this.khoCauHinh = new KhoCauHinh(boChua.Lay('khoDuLieu'));
+  }
+
+  /** Giữ đúng các trường cấu hình đã biết. */
+  static Loc(cauHinh) {
+    const ra = {};
+    for (const k of DichVuCauHinh.CAC_TRUONG) if (cauHinh[k] !== undefined) ra[k] = cauHinh[k];
+    return ra;
+  }
+
+  LayCauHinh(yeuCau = {}) {
+    return this.BocPhanHoi('DichVuCauHinh.LayCauHinh', yeuCau, async () => {
+      const ch = await this.khoCauHinh.Doc();
+      return { ...ch, daDienThongTin: Boolean(ch.ten_co_quan && ch.dia_danh) };
+    });
+  }
+
+  /** YeuCau {cauHinh} */
+  LuuCauHinh(yeuCau) {
+    return this.BocPhanHoi('DichVuCauHinh.LuuCauHinh', yeuCau, async () => this.khoCauHinh.Luu(DichVuCauHinh.Loc(yeuCau.cauHinh)));
+  }
+
+  XuatCauHinh(yeuCau = {}) {
+    return this.BocPhanHoi('DichVuCauHinh.XuatCauHinh', yeuCau, async () => {
+      const ch = await this.khoCauHinh.Doc();
+      return this.boChua.Lay('taiXuong').LuuTep('cau-hinh-don-vi.json', JSON.stringify(ch, null, 1), 'application/json');
+    });
+  }
+
+  /** YeuCau {tep} */
+  NhapCauHinh(yeuCau) {
+    return this.BocPhanHoi('DichVuCauHinh.NhapCauHinh', yeuCau, async () => {
+      let ch;
+      try { ch = JSON.parse(new TextDecoder('utf-8').decode(await DichVuRaSoat.DocTep(yeuCau.tep))); } catch { ch = null; }
+      if (!ch || typeof ch !== 'object' || Array.isArray(ch)) throw new LoiUngDung('E_DAU_VAO', 'Tệp cấu hình không hợp lệ.');
+      return this.khoCauHinh.Luu(DichVuCauHinh.Loc(ch));
+    });
+  }
+
+  LayDungLuong(yeuCau = {}) {
+    return this.BocPhanHoi('DichVuCauHinh.LayDungLuong', yeuCau, async () => this.boChua.Lay('khoDuLieu').LayDungLuong());
+  }
+
+  /** YeuCau {xacNhan:true} */
+  XoaDuLieuTrenMay(yeuCau) {
+    return this.BocPhanHoi('DichVuCauHinh.XoaDuLieuTrenMay', yeuCau, async () => {
+      await this.boChua.Lay('khoDuLieu').XoaTatCa();
+      this.nhatKy.GhiThongTin('Đã xoá dữ liệu trên máy');
+      return { daXoa: true };
+    });
+  }
+}

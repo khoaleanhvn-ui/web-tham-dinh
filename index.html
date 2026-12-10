@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- CSP bằng thẻ meta (thiết kế mục 9). frame-ancestors không đặt được bằng meta: máy chủ gửi header nếu được,
+     bản độc lập còn tự từ chối chạy khi bị nhúng khung (QĐ-36) -->
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="ban-phat-hanh" content="doc-lap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trợ lý thẩm định dự thảo văn bản hành chính: làm sạch, số liệu, thể thức, pháp lý; bản sửa có theo dõi thay đổi và phiếu trình. Xử lý ngay trong trình duyệt.">
+<title>Trợ lý thẩm định dự thảo</title>
+<link rel="stylesheet" href="./thu-vien-ngoai/phong-chu/phong-chu.css">
+<link rel="stylesheet" href="./giao-dien/design-token.css">
+<link rel="stylesheet" href="./giao-dien/kieu.css">
+<script src="./thu-vien-ngoai/jszip/jszip.min.js"></script>
+<script type="module" src="./loi/UngDung.js"></script>
+</head>
+<body>
+<div id="ung-dung">
+  <main class="than-trang">
+    <h1 class="tieu-de">Trợ lý thẩm định dự thảo</h1>
+    <p class="dan-nhap">Đang mở…</p>
+    <noscript><p>Trang cần JavaScript để chạy. Hãy bật JavaScript hoặc dùng Chrome, Edge bản mới.</p></noscript>
+  </main>
+</div>
+</body>
+</html>
