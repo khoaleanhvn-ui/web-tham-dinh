@@ -1,0 +1,226 @@
+{
+  "canh_bao": [],
+  "the_thuc": {
+    "kho_giay": "210.0x297.0",
+    "le": {
+      "tren": 20.0,
+      "duoi": 20.0,
+      "trai": 30.0,
+      "phai": 15.0
+    },
+    "phong_chu": {
+      "Times New Roman": 1
+    },
+    "co_chu": {
+      "14.0": 1
+    },
+    "van_de": []
+  },
+  "dong_dia_danh": 5,
+  "phat_hien": [
+    {
+      "doan": 0,
+      "vi_tri": 0,
+      "cu": "ỦY",
+      "moi": "UỶ",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": true,
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)",
+      "id": "A1"
+    },
+    {
+      "doan": 3,
+      "vi_tri": 6,
+      "cu": "ÒA",
+      "moi": "OÀ",
+      "nhom": "Quy ước dấu thanh",
+      "chac_chan": true,
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)",
+      "id": "A2"
+    },
+    {
+      "doan": 8,
+      "vi_tri": 16,
+      "cu": "của của",
+      "moi": "của",
+      "nhom": "Lặp từ",
+      "chac_chan": true,
+      "ly_do": "Lặp từ \"của\"",
+      "id": "A3"
+    },
+    {
+      "doan": 8,
+      "vi_tri": 75,
+      "cu": " ,",
+      "moi": ",",
+      "nhom": "Dấu câu",
+      "chac_chan": true,
+      "ly_do": "Sai vị trí dấu cách quanh dấu câu",
+      "id": "A4"
+    },
+    {
+      "doan": 10,
+      "vi_tri": 22,
+      "cu": "  ",
+      "moi": " ",
+      "nhom": "Khoảng trắng",
+      "chac_chan": true,
+      "ly_do": "Thừa dấu cách",
+      "id": "A5"
+    },
+    {
+      "doan": 12,
+      "vi_tri": 22,
+      "cu": "  ",
+      "moi": " ",
+      "nhom": "Khoảng trắng",
+      "chac_chan": true,
+      "ly_do": "Thừa dấu cách",
+      "id": "A6"
+    },
+    {
+      "doan": 18,
+      "vi_tri": 29,
+      "cu": "( ",
+      "moi": "(",
+      "nhom": "Dấu câu",
+      "chac_chan": true,
+      "ly_do": "Thừa dấu cách sau dấu mở ngoặc",
+      "id": "A7"
+    },
+    {
+      "doan": 19,
+      "vi_tri": 29,
+      "cu": "( ",
+      "moi": "(",
+      "nhom": "Dấu câu",
+      "chac_chan": true,
+      "ly_do": "Thừa dấu cách sau dấu mở ngoặc",
+      "id": "A8"
+    },
+    {
+      "doan": 20,
+      "vi_tri": 39,
+      "cu": "thực hiện thực hiện",
+      "moi": "thực hiện",
+      "nhom": "Lặp từ",
+      "chac_chan": true,
+      "ly_do": "Lặp cụm \"thực hiện\"",
+      "id": "A9"
+    }
+  ],
+  "sua_doi_de_nghi": [
+    {
+      "id": "A1",
+      "doan": 0,
+      "vi_tri": 0,
+      "cu": "ỦY",
+      "moi": "UỶ",
+      "nhom": "Quy ước dấu thanh",
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+    },
+    {
+      "id": "A2",
+      "doan": 3,
+      "vi_tri": 6,
+      "cu": "ÒA",
+      "moi": "OÀ",
+      "nhom": "Quy ước dấu thanh",
+      "ly_do": "Thống nhất cách bỏ dấu theo quy ước của đơn vị (hoà, thuỷ)"
+    },
+    {
+      "id": "A3",
+      "doan": 8,
+      "vi_tri": 16,
+      "cu": "của của",
+      "moi": "của",
+      "nhom": "Lặp từ",
+      "ly_do": "Lặp từ \"của\""
+    },
+    {
+      "id": "A4",
+      "doan": 8,
+      "vi_tri": 75,
+      "cu": " ,",
+      "moi": ",",
+      "nhom": "Dấu câu",
+      "ly_do": "Sai vị trí dấu cách quanh dấu câu"
+    },
+    {
+      "id": "A5",
+      "doan": 10,
+      "vi_tri": 22,
+      "cu": "  ",
+      "moi": " ",
+      "nhom": "Khoảng trắng",
+      "ly_do": "Thừa dấu cách"
+    },
+    {
+      "id": "A6",
+      "doan": 12,
+      "vi_tri": 22,
+      "cu": "  ",
+      "moi": " ",
+      "nhom": "Khoảng trắng",
+      "ly_do": "Thừa dấu cách"
+    },
+    {
+      "id": "A7",
+      "doan": 18,
+      "vi_tri": 29,
+      "cu": "( ",
+      "moi": "(",
+      "nhom": "Dấu câu",
+      "ly_do": "Thừa dấu cách sau dấu mở ngoặc"
+    },
+    {
+      "id": "A8",
+      "doan": 19,
+      "vi_tri": 29,
+      "cu": "( ",
+      "moi": "(",
+      "nhom": "Dấu câu",
+      "ly_do": "Thừa dấu cách sau dấu mở ngoặc"
+    },
+    {
+      "id": "A9",
+      "doan": 20,
+      "vi_tri": 39,
+      "cu": "thực hiện thực hiện",
+      "moi": "thực hiện",
+      "nhom": "Lặp từ",
+      "ly_do": "Lặp cụm \"thực hiện\""
+    }
+  ],
+  "van_ban_vien_dan": [
+    {
+      "doan": 13,
+      "so_hieu": "30/2020/NĐ-CP",
+      "kieu": "QPPL/có năm",
+      "loai": "Nghị định",
+      "ngay": "05/3/2020",
+      "la_dong_can_cu": true,
+      "ngu_canh": "Căn cứ Nghị định số 30/2020/NĐ-CP ngày 05/3/2020 của Chính phủ về công tác văn thư; Kế hoạch số 45/KH-UBND ngày 10/01/2026 của UBND phường Thử Nghiệm."
+    },
+    {
+      "doan": 13,
+      "so_hieu": "45/KH-UBND",
+      "kieu": "hành chính/cá biệt",
+      "loai": "Kế hoạch",
+      "ngay": "10/01/2026",
+      "la_dong_can_cu": true,
+      "ngu_canh": "nh phủ về công tác văn thư; Kế hoạch số 45/KH-UBND ngày 10/01/2026 của UBND phường Thử Nghiệm."
+    }
+  ],
+  "viet_tat": [
+    {
+      "viet_tat": "UBND",
+      "so_lan": 3,
+      "doan_dau_tien": 13,
+      "thong_dung": true
+    }
+  ],
+  "tu_loi_thoi": [],
+  "bang_chu": [],
+  "cho_trong": []
+}
