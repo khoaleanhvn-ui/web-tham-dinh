@@ -110,6 +110,8 @@ export class TrinhPhanTichKetQuaAI {
       throw new LoiUngDung('E_SAI_MA_GOI', `Phần "${duLieu.phan}" không có trong gói ${duLieu.maGoi} (gói có ${cungMa[0].phan.tong} phần).`, { maGoi: duLieu.maGoi });
     }
     if (goi.trangThai === 'Huy') throw new LoiUngDung('E_SAI_MA_GOI', `Gói ${goi.maGoi} đã bị huỷ (đã tạo gói mới). Hãy dùng gói mới.`, { maGoi: goi.maGoi });
+    // Gói đã nhận một phần, còn mục thiếu (L-007): nhận thêm một câu trả lời bổ sung
+    if (goi.trangThai === 'DaNhan' && goi.choBoSung) return goi;
     if (goi.trangThai === 'DaNhan') throw new LoiUngDung('E_SAI_MA_GOI', `Phần ${duLieu.phan} của gói ${goi.maGoi} đã nhận rồi.`, { maGoi: goi.maGoi });
     return goi;
   }

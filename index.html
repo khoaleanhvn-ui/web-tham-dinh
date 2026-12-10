@@ -5,7 +5,7 @@
 <!-- CSP bằng thẻ meta (thiết kế mục 9). frame-ancestors không đặt được bằng meta: máy chủ gửi header nếu được,
      bản độc lập còn tự từ chối chạy khi bị nhúng khung (QĐ-36) -->
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="ban-phat-hanh" content="doc-lap">
 <meta name="viewport" content="width=device-width, initial-scale=1">
