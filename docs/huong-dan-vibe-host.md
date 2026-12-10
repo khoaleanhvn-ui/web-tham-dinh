@@ -28,6 +28,8 @@ Kết quả: `phat-hanh\trolyvanban-doc-lap.zip` (≈450 KB). Tệp này là tra
   | Mã truy cập (chỉ khi Git URL) | GitHub → Settings → Developer settings → Fine-grained tokens → chỉ kho `web-tham-dinh`, quyền **Contents: Read-only**, có hạn dùng. Tự dán, không gửi mã này cho ai |
 
   → **Lưu nguồn mới** → **Triển khai lại**.
+
+  Ngày 10/12/2026 kho `web-tham-dinh` đang **công khai** (xem được khi chưa đăng nhập), nên chọn **Git URL** không cần mã truy cập. Nếu chuyển kho sang riêng tư (CLAUDE.md mục 5 quy định kho riêng tư) thì dùng loại nguồn **GitHub** hoặc Git URL kèm mã truy cập.
 - **Lần sau (bản mới):** trong thư mục kho chạy `npm run dong-goi` rồi `npm run day-phat-hanh`, sau đó bấm **Triển khai lại** trên Vibe Host. Triển khai lại cũng vá luôn lỗ hổng hệ điều hành mà Vibe Host báo.
 
 ## 3. Header bảo mật – không cần làm gì (QĐ-36)
