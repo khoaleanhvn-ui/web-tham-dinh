@@ -30,7 +30,7 @@ const THONG_BAO_BI_NHUNG_KHUNG = 'Trang này chỉ chạy khi mở trực tiếp
 export class UngDung {
   /**
    * @param {{moiTruong:'DocLap'|'ClaudeAi', khoDuLieu:object, loaiKho?:string, dongHo?:object, boSinhMa?:object,
-   *   nguoiDung?:object, taiXuong?:object, boNhoTam?:object, khoTinh?:object, sample?:Function|null, maTroLyDaChon?:string|null}} vao
+   *   nguoiDung?:object, taiXuong?:object, boNhoTam?:object, khoTinh?:object, sample?:Function|null, maTroLyDaChon?:string|null, lienKetClaudeAi?:string|null}} vao
    * @returns {BoChuaDichVu}
    */
   static TaoBoChua(vao) {
@@ -38,6 +38,7 @@ export class UngDung {
     const dongHo = vao.dongHo || new DongHo();
     boChua
       .DangKyGiaTri('moiTruong', vao.moiTruong)
+      .DangKyGiaTri('lienKetClaudeAi', vao.lienKetClaudeAi || null)
       .DangKyGiaTri('loaiKho', vao.loaiKho || (vao.moiTruong === 'ClaudeAi' ? 'ClaudeAi' : 'TrinhDuyet'))
       .DangKyGiaTri('khoDuLieu', vao.khoDuLieu)
       .DangKyGiaTri('dongHo', dongHo)
@@ -48,7 +49,7 @@ export class UngDung {
       .DangKyGiaTri('taiXuong', vao.taiXuong || new TaiXuong(null))
       .DangKyGiaTri('boNhoTam', vao.boNhoTam || new BoNhoTam())
       .DangKyGiaTri('khoTinh', vao.khoTinh || new KhoTinh())
-      .DangKyGiaTri('boChonTroLy', new BoChonTroLy({ moiTruong: vao.moiTruong, sample: vao.sample || null, maDaChon: vao.maTroLyDaChon || null, goiMang: vao.goiMang || null }))
+      .DangKyGiaTri('boChonTroLy', new BoChonTroLy({ moiTruong: vao.moiTruong, sample: vao.sample || null, maDaChon: vao.maTroLyDaChon || null }))
       .DangKy('dichVuRaSoat', (b) => new DichVuRaSoat(b))
       .DangKy('dichVuTroLy', (b) => new DichVuTroLy(b))
       .DangKy('dichVuTongHop', (b) => new DichVuTongHop(b))
@@ -90,7 +91,8 @@ export class UngDung {
       const daChon = await new KhoCauHinh(khoDuLieu).DocTuyChon('troLyDangChon');
       maTroLyDaChon = daChon ? daChon.ma : null;
     } catch { /* kho chưa sẵn sàng: dùng mặc định */ }
-    const boChua = UngDung.TaoBoChua({ moiTruong, khoDuLieu, loaiKho, nguoiDung, taiXuong, sample, maTroLyDaChon });
+    const lienKetClaudeAi = cong.LayLienKetBanClaudeAi();
+    const boChua = UngDung.TaoBoChua({ moiTruong, khoDuLieu, loaiKho, nguoiDung, taiXuong, sample, maTroLyDaChon, lienKetClaudeAi });
     boChua.Lay('dichVuRaSoat').DonDep();
     return boChua;
   }

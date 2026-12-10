@@ -1,28 +1,22 @@
 import { TroLyCauNoi } from './TroLyCauNoi.js';
 import { TroLyClaudeTrenClaudeAi } from './TroLyClaudeTrenClaudeAi.js';
-import { TroLyQuaApi } from './TroLyQuaApi.js';
 import { LoiUngDung } from '../loi/LoiUngDung.js';
 
 /** Danh sách trợ lý theo môi trường; nhớ lựa chọn. */
 export class BoChonTroLy {
   /**
-   * @param {{moiTruong:'DocLap'|'ClaudeAi', sample?:Function|null, maDaChon?:string|null, goiMang?:Function|null}} vao
+   * @param {{moiTruong:'DocLap'|'ClaudeAi', sample?:Function|null, maDaChon?:string|null}} vao
    */
-  constructor({ moiTruong, sample = null, maDaChon = null, goiMang = null }) {
+  constructor({ moiTruong, sample = null, maDaChon = null }) {
     this.cacTroLy = [];
     if (moiTruong === 'ClaudeAi') this.cacTroLy.push(new TroLyClaudeTrenClaudeAi(sample));
-    // Bản độc lập: gọi tự động bằng khoá API riêng (QĐ-39). Bản claude.ai đã có Claude gọi trực tiếp.
-    if (moiTruong !== 'ClaudeAi') {
-      for (const ncc of ['anthropic', 'openai', 'google']) this.cacTroLy.push(new TroLyQuaApi({ nhaCungCap: ncc, goiMang }));
-    }
     this.cacTroLy.push(
       new TroLyCauNoi({ ma: 'chatgpt', ten: 'ChatGPT', diaChi: 'https://chatgpt.com/' }),
       new TroLyCauNoi({ ma: 'gemini', ten: 'Gemini', diaChi: 'https://gemini.google.com/app' }),
       new TroLyCauNoi({ ma: 'claude', ten: 'Claude', diaChi: 'https://claude.ai/new' }),
       new TroLyCauNoi({ ma: 'khac', ten: 'AI khác (sao chép – dán)', diaChi: null }),
     );
-    const cauNoiDau = this.cacTroLy.find((t) => t.CheDo !== 'QuaApi');
-    this.maHienTai = this.cacTroLy.some((t) => t.Ma === maDaChon && t.CheDo !== 'QuaApi') ? maDaChon : cauNoiDau.Ma;
+    this.maHienTai = this.cacTroLy.some((t) => t.Ma === maDaChon) ? maDaChon : this.cacTroLy[0].Ma;
   }
 
   /** @returns {Promise<object[]>} TroLyTomTat[] */
@@ -48,16 +42,6 @@ export class BoChonTroLy {
   LayTroLyDungGoi() {
     const t = this.LayTroLyHienTai();
     return t.CheDo === 'CauNoi' ? t : this.cacTroLy.find((x) => x.CheDo === 'CauNoi');
-  }
-
-  /** @returns {object|null} */
-  LayTheoMa(ma) {
-    return this.cacTroLy.find((x) => x.Ma === ma) || null;
-  }
-
-  /** Trợ lý gửi – nhận tự động: Claude trên claude.ai hoặc qua khoá API. */
-  LayCacTroLyTuDong() {
-    return this.cacTroLy.filter((x) => x.CheDo === 'TrucTiep' || x.CheDo === 'QuaApi');
   }
 
   LayTroLyTrucTiep() {

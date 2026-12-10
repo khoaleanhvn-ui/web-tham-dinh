@@ -5,9 +5,12 @@
 <!-- CSP bằng thẻ meta (thiết kế mục 9). frame-ancestors không đặt được bằng meta: máy chủ gửi header nếu được,
      bản độc lập còn tự từ chối chạy khi bị nhúng khung (QĐ-36) -->
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="ban-phat-hanh" content="doc-lap">
+<!-- Đường dẫn bản claude.ai (artifact chính thức, QĐ-06, QĐ-40). Chủ dự án đăng artifact xong thì dán link vào content;
+     để trống: thẻ “Tự động” ở bản độc lập báo bản claude.ai chưa đăng. Chỉ nhận https://claude.ai/… -->
+<meta name="lien-ket-claude-ai" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Trợ lý thẩm định dự thảo văn bản hành chính: làm sạch, số liệu, thể thức, pháp lý; bản sửa có theo dõi thay đổi và phiếu trình. Xử lý ngay trong trình duyệt.">
 <title>Trợ lý thẩm định dự thảo</title>
