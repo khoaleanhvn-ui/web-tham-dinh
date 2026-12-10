@@ -365,32 +365,6 @@
    ],
    "additionalProperties": false
   },
-  "DichVuTroLy.DatKhoaApi": {
-   "type": "object",
-   "properties": {
-    "ma": {
-     "type": "string",
-     "minLength": 1,
-     "maxLength": 200
-    },
-    "khoa": {
-     "type": "string",
-     "maxLength": 400
-    },
-    "moHinh": {
-     "type": "string",
-     "maxLength": 120
-    },
-    "nho": {
-     "type": "boolean"
-    }
-   },
-   "required": [
-    "ma",
-    "khoa"
-   ],
-   "additionalProperties": false
-  },
   "DichVuTroLy.XacNhanPhamVi": {
    "type": "object",
    "properties": {

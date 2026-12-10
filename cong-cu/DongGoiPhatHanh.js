@@ -16,7 +16,7 @@ const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const THU_MUC_CHAY = ['giao-dien', 'dich-vu', 'nghiep-vu', 'van-ban', 'loi', 'cong', 'tro-ly', 'thu-vien-ngoai', 'du-lieu', 'loi-nhac', 'hop-dong', 'kho-tinh'];
 const DUOI_CHO_PHEP = new Set(['.js', '.css', '.json', '.md', '.html', '.woff2', '.docx', '.txt', '.markdown', '']);
 const TEP_BO_QUA = new Set(['package.json']);
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'";
 const CAC_HEADER = [
   ['Content-Security-Policy', CSP],
   ['X-Content-Type-Options', 'nosniff'],

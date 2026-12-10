@@ -35,6 +35,19 @@ export class CongNenTang {
   }
 
   /**
+   * Đường dẫn bản claude.ai do chủ dự án ghi ở thẻ meta `lien-ket-claude-ai` của `index.html` (QĐ-40).
+   * Chỉ nhận địa chỉ `https://claude.ai/…`; không có hoặc sai → null.
+   * @returns {string|null}
+   */
+  LayLienKetBanClaudeAi() {
+    const taiLieu = globalThis.document;
+    if (!taiLieu || typeof taiLieu.querySelector !== 'function') return null;
+    const the = taiLieu.querySelector('meta[name="lien-ket-claude-ai"]');
+    const gt = the ? String(the.getAttribute('content') || '').trim() : '';
+    return /^https:\/\/claude\.ai\/[\p{L}\p{N}_\-./?=&%#~]*$/u.test(gt) ? gt : null;
+  }
+
+  /**
    * Lấy khả năng (`user`, `db`, `sample`, `downloads`); quá 10 giây hoặc không có → null.
    * @param {string} ten
    * @returns {Promise<*|null>}
