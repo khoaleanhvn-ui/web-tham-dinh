@@ -18,13 +18,13 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - Ca nghiệm thu phần AI (AC-05, 08, 14, 17, 20) trên trang sản phẩm; sửa L-002 (sửa đổi AI sai neo bị bỏ mất → chuyển thành đề xuất), L-003 (nhãn nguồn pháp lý có ngày, “nguồn thứ cấp”, khớp thư viện), **L-004 (mức Chặn: số định danh cuối câu lọt khi bật che dữ liệu cá nhân)**, L-005 (thông báo có chữ “JSON”).
 - Bộ đối chứng ca-03 (hộp văn bản, `mc:AlternateContent`) và ca-04 (MẬT ở đầu trang) sinh bằng skill Python (QĐ-35); bản JS trùng 100%; đối chứng ca-01…ca-04 chạy lại trong trình duyệt bằng mã trang sản phẩm; AC-18 đạt.
 - Áp dụng đề xuất vào văn bản (nút “Áp dụng vào văn bản” → chỗ sửa có theo dõi) và tải “Bản đã sửa” sạch cạnh “Bản sửa” (QĐ-38).
-- Màn Nhờ AI làm lại (QĐ-39): thẻ **Tự động** mặc định – chọn Claude/ChatGPT/Gemini, dán khoá API của mình, trang tự gửi từng phần, tự nhận, tự nhờ bổ sung mục thiếu, thanh tiến độ + Dừng; thẻ **Thủ công** 3 bước đánh số; thanh dưới gom thao tác phụ. Màn Đang xử lý có thanh tiến độ, vòng quay ở bước đang chạy, sổ ghi hiện dần. Sửa L-006 (câu lệnh làm sạch thiếu trường đề xuất), L-007 (cảnh báo kỹ thuật; câu nhắc bổ sung không nhận được).
+- Màn Nhờ AI làm lại (QĐ-39 mục 5–6, QĐ-40): thẻ **Tự động** mặc định – bản claude.ai tự gửi, tự nhận bằng tài khoản Claude của người mở (thanh tiến độ, Dừng); bản độc lập có nút **“Đăng nhập bằng Claude ↗”** mở bản claude.ai, ghi rõ ChatGPT/Gemini dùng Thủ công. Thẻ **Thủ công** 3 bước đánh số; thanh dưới gom thao tác phụ. Màn Đang xử lý có thanh tiến độ, vòng quay ở bước đang chạy, sổ ghi hiện dần. Sửa L-006, L-007; **L-008: gỡ chế độ khoá API của QĐ-39 (trái thiết kế)**.
 - Đóng gói: `npm run dong-goi` → `phat-hanh/doc-lap/`, `phat-hanh/trolyvanban-doc-lap.zip`, `phat-hanh/claude-ai/` (QĐ-32). Hướng dẫn đưa lên: `docs/huong-dan-vibe-host.md`.
 
 ## Kiểm thử hiện có
 
-- `npm test`: 90/90 ca (thêm `tu-dong-ai.test.js` – máy chủ AI giả, [L-006], [L-007]), KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
-- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 70/70 (35 ca × 2 trình duyệt); gồm `tu-dong-ai.spec.js` (thẻ Tự động với máy chủ Claude giả, khoá sai 401), trang sản phẩm (AC-12), bàn phím (AC-11), nghiệm thu `nghiem-thu.spec.js` (AC-01, 04, 15, 16, 21), `tong-hop-tay.spec.js` (AC-19, [L-001]), `nghiem-thu-ai.spec.js` (AC-05, 08, 14, 17, 20), `doi-chung.spec.js` (AC-02 trong trình duyệt, AC-18).
+- `npm test`: 91/91 ca (`tu-dong-ai.test.js`: gửi tự động bản claude.ai với `sample` giả, [L-006], [L-007], [L-008]), KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
+- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 70/70 (35 ca × 2 trình duyệt); gồm `tu-dong-ai.spec.js` (thẻ Tự động bản độc lập: nút Đăng nhập bằng Claude, không ô khoá, 0 yêu cầu ra ngoài), trang sản phẩm (AC-12), bàn phím (AC-11), nghiệm thu `nghiem-thu.spec.js` (AC-01, 04, 15, 16, 21), `tong-hop-tay.spec.js` (AC-19, [L-001]), `nghiem-thu-ai.spec.js` (AC-05, 08, 14, 17, 20), `doi-chung.spec.js` (AC-02 trong trình duyệt, AC-18).
 
 | Nhóm AC | Tình trạng |
 |---|---|
@@ -44,7 +44,7 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 | AC-11 | Playwright chỉ bàn phím: luồng U1 và thêm mẫu → soạn khung (`kiem-thu/trinh-duyet/ban-phim.spec.js`); các màn khác dùng phần tử gốc (nút, ô nhập, ô chọn, details) – thử tay |
 | AC-18 | ca-04 (MẬT chỉ ở đầu trang): tầng dịch vụ trả E_VAN_BAN_MAT nêu “đầu trang”; Playwright: thả tệp → màn chặn, không có nút đi tiếp, không lưu phiên |
 | AC-06, 13 | Kiểm tay: 2 tài khoản claude.ai; dán kết quả từ 3 AI thật |
-| AC-12 | Sau QĐ-39: “0 yêu cầu ra ngoài” đúng ở thẻ Thủ công (ca AC-04, AC-15 đạt); thẻ Tự động chỉ gọi máy chủ AI đã chọn (ca `tu-dong-ai.spec.js` kiểm không có nguồn ngoài nào khác) |
+| AC-12 | Sau QĐ-40 bản độc lập lại 0 yêu cầu ra ngoài ở mọi thẻ (`connect-src 'self'`; ca [L-008]) |
 
 ## Việc tiếp theo (Claude Code)
 
@@ -61,7 +61,8 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
 - [ ] Thêm văn bản pháp luật, mẫu dùng chung vào `kho-tinh/` theo QĐ-34 (mục 4) nếu muốn mọi máy cùng thấy.
 - [ ] Thử cầu nối với ChatGPT, Gemini, Claude thật (AC-13).
-- [ ] Thử thẻ **Tự động** bằng khoá API thật của mình (Claude: console.anthropic.com; ChatGPT: platform.openai.com; Gemini: aistudio.google.com). Gọi thật ChatGPT, Gemini chưa được thử – báo lỗi nếu có.
+- [ ] **Đăng bản claude.ai** (`phat-hanh/claude-ai/`) thành artifact, thử bằng tài khoản mình, chia sẻ link; gửi link để điền vào `index.html` (`lien-ket-claude-ai`) – xem `docs/ban-giao-du-an-claude.md` mục 5.
+- [ ] (Tuỳ chọn) Nộp đơn “Sign in with ChatGPT” với OpenAI – xem `docs/ban-giao-du-an-claude.md` mục 6.
 - [ ] Thử bản claude.ai bằng 2 tài khoản (AC-06); chia sẻ bản claude.ai.
 - [ ] Duyệt bản cuối, đồng ý gộp `giai-doan-2` vào `main`.
 
@@ -88,3 +89,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – chặng 7 – nhánh `phat-hanh` cho Vibe Host triển khai từ GitHub, `npm run day-phat-hanh` (QĐ-37); mở PR giai-doan-2 → main – npm test 83/83 – commit kèm tệp này
 - 10/12/2026 – QĐ-38 – áp dụng đề xuất thành chỗ sửa, bản đã sửa sạch (`BanSach`), ca tích hợp + Playwright; hàm mở hộp chọn tệp trong ca bàn phím thử tối đa 3 lần – npm test 85/85, Playwright 66/66 – commit kèm tệp này
 - 10/12/2026 – QĐ-39 – thẻ Tự động (khoá API riêng, 3 nhà cung cấp), thẻ Thủ công, hoạt cảnh tiến độ; L-006, L-007 – npm test 90/90, Playwright 70/70 – commit kèm tệp này
+- 10/12/2026 – QĐ-40 – chủ dự án chỉ ra QĐ-39 sai yêu cầu (khoá API); gỡ hẳn, CSP về `'self'`, thẻ Tự động: Đăng nhập bằng Claude → bản claude.ai; L-008; tài liệu bàn giao `docs/ban-giao-du-an-claude.md` – npm test 91/91, Playwright 70/70 – commit kèm tệp này
