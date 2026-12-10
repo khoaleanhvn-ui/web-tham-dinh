@@ -75,7 +75,7 @@ test('[AC-04] văn bản mật, văn bản Đảng bị chặn; chưa xác nhậ
   await trang.getByRole('button', { name: 'Thử với văn bản mẫu' }).click();
   await trang.getByRole('button', { name: 'Bắt đầu rà soát' }).click();
   await trang.getByRole('button', { name: 'Tiếp tục với AI' }).click({ timeout: 30000 });
-  await trang.getByRole('button', { name: 'Tiếp tục với trợ lý đang chọn' }).click();
+  await trang.getByRole('tab', { name: /Thủ công/u }).click();
   const nutTao = trang.getByRole('button', { name: 'Tạo gói lệnh' });
   await expect(nutTao).toBeDisabled();
   await expect(trang.getByRole('button', { name: /^Sao chép gói/u })).toHaveCount(0);
@@ -95,7 +95,7 @@ test('[AC-15] tải lại trang khi đang chờ AI: dán kết quả vẫn đư�
   const soMucMay = await DemMuc();
   expect(soMucMay).toBeGreaterThan(0);
   await trang.getByRole('button', { name: 'Tiếp tục với AI' }).click();
-  await trang.getByRole('button', { name: 'Tiếp tục với trợ lý đang chọn' }).click();
+  await trang.getByRole('tab', { name: /Thủ công/u }).click();
   await trang.getByLabel(/không chứa bí mật nhà nước/u).check();
   await trang.getByRole('button', { name: 'Tạo gói lệnh' }).click();
   await trang.getByRole('button', { name: /^Sao chép gói/u }).click();
@@ -107,7 +107,7 @@ test('[AC-15] tải lại trang khi đang chờ AI: dán kết quả vẫn đư�
   await expect(trang.locator('h1')).toHaveText('Kết quả rà soát');
   expect(await DemMuc()).toBe(soMucMay);
   await trang.getByRole('button', { name: 'Tiếp tục với AI' }).click();
-  await trang.getByRole('button', { name: 'Tiếp tục với trợ lý đang chọn' }).click();
+  await trang.getByRole('tab', { name: /Thủ công/u }).click();
   await trang.getByRole('button', { name: /^Sao chép gói/u }).click();
   const goiSau = await trang.evaluate(() => navigator.clipboard.readText());
   expect(goiSau).toContain(maGoi);

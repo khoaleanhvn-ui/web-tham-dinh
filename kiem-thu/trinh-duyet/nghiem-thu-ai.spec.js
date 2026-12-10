@@ -44,7 +44,7 @@ async function TaoGoi(trang, tep, { che = true } = {}) {
   await trang.locator('input[type=file]').first().setInputFiles(tep);
   await trang.getByRole('button', { name: 'Bắt đầu rà soát' }).click();
   await trang.getByRole('button', { name: 'Tiếp tục với AI' }).click({ timeout: 30000 });
-  await trang.getByRole('button', { name: 'Tiếp tục với trợ lý đang chọn' }).click();
+  await trang.getByRole('tab', { name: /Thủ công/u }).click();
   await trang.locator('#cn-che').setChecked(che);
   await trang.getByLabel(/không chứa bí mật nhà nước/u).check();
   await trang.getByRole('button', { name: 'Tạo gói lệnh' }).click();

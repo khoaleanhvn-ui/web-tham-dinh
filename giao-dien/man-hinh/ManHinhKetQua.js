@@ -38,7 +38,7 @@ export class ManHinhKetQua extends ManHinhCoSo {
           DungPhanTu.Tao('h1', { lop: 'tieu-de' }, 'Kết quả rà soát'),
           DungPhanTu.Tao('p', { lop: 'chu-phu' }, `${tt.tenTep} · ${tt.cheDo === 'DayDu' ? 'Thẩm định đầy đủ' : 'Rà nhanh'} · ${kq.muc.length} mục, ${choDuyet} chờ duyệt`)),
         DungPhanTu.Tao('div', { lop: 'hang-nut' },
-          choAI ? DungPhanTu.Nut('Tiếp tục với AI', () => this.giaoDien.DiToi('ChonTroLy', { phienId: tt.phienId }), { lop: 'nut chi-may-tinh' }) : null,
+          choAI ? DungPhanTu.Nut('Tiếp tục với AI', () => this.giaoDien.DiToi('CauNoi', { phienId: tt.phienId }), { lop: 'nut chi-may-tinh' }) : null,
           DungPhanTu.Nut('Tổng hợp số liệu vào dự thảo', () => this.giaoDien.DiToi('TongHop', { phienId: tt.phienId }), { lop: 'nut chi-may-tinh' }),
           DungPhanTu.Nut('Tải về', () => this.giaoDien.DiToi('TaiVe', { phienId: tt.phienId }), { lop: 'nut nut-nhan' }))),
       ThanhPhanDaiBuoc.Ve(kq.trangThaiBuoc),
