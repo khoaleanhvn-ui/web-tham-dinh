@@ -48,7 +48,7 @@ export class UngDung {
       .DangKyGiaTri('taiXuong', vao.taiXuong || new TaiXuong(null))
       .DangKyGiaTri('boNhoTam', vao.boNhoTam || new BoNhoTam())
       .DangKyGiaTri('khoTinh', vao.khoTinh || new KhoTinh())
-      .DangKyGiaTri('boChonTroLy', new BoChonTroLy({ moiTruong: vao.moiTruong, sample: vao.sample || null, maDaChon: vao.maTroLyDaChon || null }))
+      .DangKyGiaTri('boChonTroLy', new BoChonTroLy({ moiTruong: vao.moiTruong, sample: vao.sample || null, maDaChon: vao.maTroLyDaChon || null, goiMang: vao.goiMang || null }))
       .DangKy('dichVuRaSoat', (b) => new DichVuRaSoat(b))
       .DangKy('dichVuTroLy', (b) => new DichVuTroLy(b))
       .DangKy('dichVuTongHop', (b) => new DichVuTongHop(b))

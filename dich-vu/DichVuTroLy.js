@@ -69,10 +69,59 @@ export class DichVuTroLy extends DichVuCoSo {
     return ra;
   }
 
+  /** Nạp khoá API đã nhớ trên máy vào các trợ lý tự động (một lần). */
+  async NapKhoaDaLuu() {
+    if (this.daNapKhoa) return;
+    this.daNapKhoa = true;
+    const daLuu = (await this.khoCauHinh.DocTuyChon('khoaApi')) || {};
+    for (const [ma, gt] of Object.entries(daLuu)) {
+      const t = this.boChon.LayTheoMa(ma);
+      if (t && t.CheDo === 'QuaApi' && !t.khoa && gt && gt.khoa) t.DatKhoa(gt);
+    }
+  }
+
   DanhSachTroLy(yeuCau = {}) {
     return this.BocPhanHoi('DichVuTroLy.DanhSachTroLy', yeuCau, async () => {
+      await this.NapKhoaDaLuu();
+      const daChonTuDong = await this.khoCauHinh.DocTuyChon('troLyTuDong');
       const ds = await this.boChon.LayDanhSachKhaDung();
-      return ds.map((t) => ({ ...t, dangChon: t.ma === this.boChon.maHienTai }));
+      const tuDong = this.boChon.LayCacTroLyTuDong();
+      const maTuDong = daChonTuDong && tuDong.some((t) => t.Ma === daChonTuDong.ma) ? daChonTuDong.ma : (tuDong[0] ? tuDong[0].Ma : null);
+      return ds.map((t) => ({ ...t, dangChon: t.ma === this.boChon.maHienTai, dangChonTuDong: t.ma === maTuDong }));
+    });
+  }
+
+  /**
+   * Đặt hoặc xoá khoá API của một trợ lý tự động (QĐ-39). YeuCau {ma, khoa, moHinh?, nho?}
+   * Khoá rỗng = xoá. `nho` = cất trên máy này (IndexedDB), không thì chỉ giữ tới khi đóng trang.
+   * → TroLyTomTat (chỉ có khoá rút gọn)
+   */
+  DatKhoaApi(yeuCau) {
+    return this.BocPhanHoi('DichVuTroLy.DatKhoaApi', yeuCau, async () => {
+      await this.NapKhoaDaLuu();
+      const t = this.boChon.LayTheoMa(yeuCau.ma);
+      if (!t || t.CheDo !== 'QuaApi') throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', 'Trợ lý này không dùng khoá API.', { ma: yeuCau.ma });
+      const khoa = String(yeuCau.khoa || '').trim();
+      if (khoa && (/\s/u.test(khoa) || khoa.length < 20)) throw new LoiUngDung('E_DAU_VAO', `Khoá API ${t.Ten} có vẻ chưa đúng (thiếu ký tự hoặc có khoảng trắng). Dán lại toàn bộ khoá.`);
+      t.DatKhoa({ khoa, moHinh: yeuCau.moHinh });
+      const daLuu = (await this.khoCauHinh.DocTuyChon('khoaApi')) || {};
+      if (khoa && yeuCau.nho !== false) daLuu[t.Ma] = { khoa, moHinh: yeuCau.moHinh || '' };
+      else delete daLuu[t.Ma];
+      await this.khoCauHinh.LuuTuyChon('khoaApi', daLuu);
+      if (khoa) await this.khoCauHinh.LuuTuyChon('troLyTuDong', { ma: t.Ma });
+      this.nhatKy.GhiThongTin(`${khoa ? 'Đặt' : 'Xoá'} khoá API ${t.Ten}`);
+      return t.LayTomTat();
+    });
+  }
+
+  /** Chọn trợ lý tự động mặc định. YeuCau {ma} */
+  ChonTroLyTuDong(yeuCau) {
+    return this.BocPhanHoi('DichVuTroLy.ChonTroLy', yeuCau, async () => {
+      await this.NapKhoaDaLuu();
+      const t = this.boChon.LayTheoMa(yeuCau.ma);
+      if (!t || !this.boChon.LayCacTroLyTuDong().includes(t)) throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', 'Trợ lý này không gửi tự động được.', { ma: yeuCau.ma });
+      await this.khoCauHinh.LuuTuyChon('troLyTuDong', { ma: t.Ma });
+      return t.LayTomTat();
     });
   }
 
@@ -213,16 +262,55 @@ export class DichVuTroLy extends DichVuCoSo {
 
   /** Claude trực tiếp (claude.ai): gửi lần lượt từng phần gói đang chờ. → KetQuaNhap (gộp) */
   HoiTrucTiep(yeuCau) {
-    return this.BocPhanHoi('DichVuTroLy.Goi', yeuCau, async () => {
-      const truc = this.boChon.LayTroLyTrucTiep();
-      if (!truc) throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', 'Claude gọi trực tiếp chỉ có khi mở trang trên claude.ai.');
+    const truc = this.boChon.LayTroLyTrucTiep();
+    return this.GuiTuDong({ ...yeuCau, maTroLy: truc ? truc.Ma : 'claude-truc-tiep' });
+  }
+
+  /** Dừng lần gửi tự động đang chạy. YeuCau {maTroLy} */
+  HuyGuiTuDong(yeuCau) {
+    return this.BocPhanHoi('DichVuTroLy.ChonTroLy', { ma: yeuCau.maTroLy }, async () => {
+      this.daHuyTuDong = true;
+      const t = this.boChon.LayTheoMa(yeuCau.maTroLy);
+      if (t && t.HuyYeuCau) t.HuyYeuCau();
+      return { daHuy: true };
+    });
+  }
+
+  /**
+   * Gửi tự động (QĐ-39): dựng gói, gửi lần lượt từng phần cho trợ lý tự động, nhận vào phiên.
+   * Mục AI trả thiếu trường: tự nhờ AI gửi bổ sung một lần (trợ lý qua khoá API).
+   * Phát sự kiện `tien-do-ai` {giaiDoan:'Gui'|'Nhan'|'BoSung'|'Xong', phan, tong, ten}.
+   * YeuCau {phienId|phienTongHopId|phienSoanThaoId, maTroLy, tuyChon?} → KetQuaNhap (gộp)
+   */
+  GuiTuDong(yeuCau) {
+    const { maTroLy, ...conLai } = yeuCau;
+    return this.BocPhanHoi('DichVuTroLy.Goi', conLai, async () => {
+      await this.NapKhoaDaLuu();
+      const truc = this.boChon.LayTheoMa(maTroLy);
+      if (!truc || !this.boChon.LayCacTroLyTuDong().includes(truc)) {
+        throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', maTroLy === 'claude-truc-tiep' ? 'Claude gọi trực tiếp chỉ có khi mở trang trên claude.ai.' : 'Trợ lý này không gửi tự động được.');
+      }
       const sanSang = await truc.KiemTraSanSang();
-      if (!sanSang.sanSang) throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', sanSang.lyDo);
-      const cacGoi = await this.TaoGoiNoiBo(yeuCau);
+      if (!sanSang.sanSang) throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', sanSang.lyDo, { canKhoa: truc.CheDo === 'QuaApi' });
+      this.daHuyTuDong = false;
+      const cacGoi = (await this.TaoGoiNoiBo(conLai)).filter((g) => g.trangThai === 'Cho');
       const tong = { soSuaDoi: 0, soDeXuat: 0, soMucChuyenDeXuat: 0, canhBao: [], conCho: [], cacPhan: [] };
-      for (const goi of cacGoi.filter((g) => g.trangThai === 'Cho')) {
+      const Bao = (giaiDoan, phan) => this.Phat('tien-do-ai', { giaiDoan, phan, tong: cacGoi.length, ten: truc.Ten });
+      for (const [k, goi] of cacGoi.entries()) {
+        if (this.daHuyTuDong) break;
+        Bao('Gui', k + 1);
         const traLoi = await truc.HoiTrucTiep(goi);
-        const kq = await this.NhanVaoPhien(await this.DocDoiTuong(yeuCau), traLoi);
+        Bao('Nhan', k + 1);
+        let kq = await this.NhanVaoPhien(await this.DocDoiTuong(conLai), traLoi);
+        if (kq.cauNhacSua && truc.CheDo === 'QuaApi' && !this.daHuyTuDong) {
+          // Một lần nhờ AI gửi bổ sung các mục thiếu trường (L-007); lỗi ở lần này không làm mất phần đã nhận
+          Bao('BoSung', k + 1);
+          try {
+            const boSung = await truc.HoiTrucTiep({ ...goi, noiDung: kq.cauNhacSua }, { lichSu: [{ vaiTro: 'user', chu: goi.noiDung }, { vaiTro: 'assistant', chu: traLoi }] });
+            const kqBs = await this.NhanVaoPhien(await this.DocDoiTuong(conLai), boSung);
+            kq = { ...kq, soSuaDoi: kq.soSuaDoi + kqBs.soSuaDoi, soDeXuat: kq.soDeXuat + kqBs.soDeXuat, soMucChuyenDeXuat: kq.soMucChuyenDeXuat + kqBs.soMucChuyenDeXuat, canhBao: kqBs.cauNhacSua ? [...kqBs.canhBao] : [], conCho: kqBs.conCho, cauNhacSua: kqBs.cauNhacSua };
+          } catch { /* giữ kết quả lần đầu và cảnh báo */ }
+        }
         tong.soSuaDoi += kq.soSuaDoi;
         tong.soDeXuat += kq.soDeXuat;
         tong.soMucChuyenDeXuat += kq.soMucChuyenDeXuat;
@@ -230,9 +318,12 @@ export class DichVuTroLy extends DichVuCoSo {
         tong.conCho = kq.conCho;
         tong.cacPhan.push(kq.phan);
         tong.maGoi = kq.maGoi;
+        if (kq.cauNhacSua) tong.cauNhacSua = kq.cauNhacSua;
         if (kq.coBangSoLieu !== undefined) tong.coBangSoLieu = kq.coBangSoLieu;
         if (kq.coDuThao !== undefined) Object.assign(tong, { coDuThao: kq.coDuThao, soDoanDuThao: kq.soDoanDuThao });
       }
+      Bao('Xong', cacGoi.length);
+      tong.daDung = this.daHuyTuDong;
       return tong;
     });
   }
