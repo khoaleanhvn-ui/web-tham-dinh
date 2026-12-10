@@ -1,5 +1,6 @@
 import { LoiUngDung } from '../../loi/LoiUngDung.js';
 import { CauHinhUngDung } from '../../loi/CauHinhUngDung.js';
+import { BoKiemNeo } from '../ai/BoKiemNeo.js';
 
 /**
  * Gốc một lần rà soát: dữ liệu phiên (lưu bền được) + máy trạng thái bước (thiết kế mục 5.4).
@@ -131,11 +132,13 @@ export class PhienRaSoat {
 
   /**
    * @param {string} id
-   * @param {'ChapNhan'|'Bo'|'SuaNoiDung'} hanhDong
+   * @param {'ChapNhan'|'Bo'|'SuaNoiDung'|'ApDung'} hanhDong ApDung: đổi đề xuất thành chỗ sửa có theo dõi (QĐ-38)
    * @param {string} [noiDungMoi]
+   * @returns {object} mục đã cập nhật (ApDung: chỗ sửa mới)
    */
   CapNhatMuc(id, hanhDong, noiDungMoi) {
     const muc = this.LayMuc(id);
+    if (hanhDong === 'ApDung') return this.ApDungDeXuat(muc, noiDungMoi);
     if (hanhDong === 'ChapNhan') muc.trangThai = 'DaChapNhan';
     else if (hanhDong === 'Bo') muc.trangThai = 'Bo';
     else if (hanhDong === 'SuaNoiDung') {
@@ -148,6 +151,38 @@ export class PhienRaSoat {
       throw new LoiUngDung('E_DAU_VAO', `Hành động “${hanhDong}” không hợp lệ.`);
     }
     return muc;
+  }
+
+  /**
+   * Áp dụng đề xuất vào văn bản: thay chữ ở chỗ neo bằng `noiDungMoi` thành chỗ sửa có theo dõi (đã chấp nhận);
+   * đề xuất chuyển sang "Bỏ" và ghi `daApDung` = mã chỗ sửa để giao diện, phiếu trình không tính hai lần.
+   * @param {object} muc mục đề xuất
+   * @param {string} noiDungMoi chữ thay cho chỗ neo
+   * @returns {object} chỗ sửa mới
+   * @throws {LoiUngDung} E_DAU_VAO (không phải đề xuất, không gắn chữ cụ thể, chữ mới rỗng hoặc trùng), E_CHONG_LAN
+   */
+  ApDungDeXuat(muc, noiDungMoi) {
+    const d = muc.duLieu;
+    if (muc.loai !== 'de_xuat') throw new LoiUngDung('E_DAU_VAO', 'Chỉ áp dụng được đề xuất; chỗ sửa thì bấm “Chấp nhận”.');
+    if (muc.daApDung) throw new LoiUngDung('E_DAU_VAO', `Đề xuất này đã áp dụng thành chỗ sửa ${muc.daApDung}.`);
+    const chu = d.doan === null || d.doan === undefined ? null : this.LayChuDoan(d.doan);
+    if (chu === null || !d.neo || !BoKiemNeo.KiemDeXuat(d, chu)) {
+      throw new LoiUngDung('E_DAU_VAO', 'Đề xuất này không gắn với một chữ cụ thể trong văn bản, nên không áp dụng tự động được. Hãy sửa trực tiếp trong Word.');
+    }
+    const moi = String(noiDungMoi ?? '').trim();
+    if (!moi || moi === d.neo) throw new LoiUngDung('E_DAU_VAO', 'Hãy nhập chữ mới khác chữ đang có ở văn bản.');
+    const sua = { doan: d.doan, cu: d.neo, moi, lan: BoKiemNeo.ChuanLan(d.lan) };
+    const khoang = BoKiemNeo.KhoangSuaDoi(sua, chu);
+    const trung = this.duLieu.muc.find((m) => m.loai === 'sua_doi' && m.trangThai !== 'Bo' && m.duLieu.doan === d.doan
+      && (() => { const k = BoKiemNeo.KhoangSuaDoi(m.duLieu, chu); return k && BoKiemNeo.ChongLan(k, khoang); })());
+    if (trung) throw new LoiUngDung('E_CHONG_LAN', `Chỗ này trùng với chỗ sửa ${trung.id} (“${trung.duLieu.cu || ''}” → “${trung.duLieu.moi || ''}”). Bỏ chỗ sửa đó trước nếu muốn áp dụng đề xuất này.`);
+    const moiMuc = this.ThemMuc({
+      loai: 'sua_doi', nguonGoc: muc.nguonGoc, buoc: muc.buoc, trangThai: 'DaChapNhan',
+      duLieu: { ...sua, nhom: d.nhom, ly_do: `Theo đề xuất ${muc.id}: ${d.van_de || d.de_xuat || ''}`.trim(), ...(muc.nguonGoc === 'TongHop' ? { id: `${muc.id}-AD` } : {}) },
+    });
+    muc.trangThai = 'Bo';
+    muc.daApDung = moiMuc.id;
+    return moiMuc;
   }
 
   /**

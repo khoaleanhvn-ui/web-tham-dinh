@@ -143,6 +143,29 @@ export class ManHinhKetQua extends ManHinhCoSo {
       if (!dongY) return;
       noiDungMoi = o.value;
     }
+    if (hanhDong === 'ApDung') {
+      const d = muc.duLieu;
+      const laChoTrong = /^[.…_\s]*$/u.test(d.neo);
+      const o = DungPhanTu.Tao('textarea', { lop: 'o-chu', id: 'ap-dung', ariaLabel: `Chữ thay cho “${d.neo}”` });
+      // Đề xuất là câu hướng dẫn (của máy) thì điền sẵn chữ gốc để sửa tại chỗ; là chữ thay thế (thường của AI) thì điền chữ đó
+      const laHuongDan = !d.de_xuat || /^(Cơ quan soạn thảo|Đề nghị|Kiểm tra|Xem lại|Rà soát|Bổ sung|Cần|Nên|Sửa|Thay|Ghi|Dùng|Bỏ|Viết)[\s,]/u.test(d.de_xuat) || d.de_xuat.length > Math.max(80, d.neo.length * 4);
+      o.value = laChoTrong ? '' : laHuongDan ? d.neo : d.de_xuat;
+      const dongY = await ThanhPhanHopThoai.Mo({
+        tieuDe: 'Áp dụng đề xuất vào văn bản',
+        noiDung: [
+          DungPhanTu.Tao('p', { lop: 'chu-phu' }, d.van_de),
+          DungPhanTu.Tao('p', null, `Thay “${d.neo}” ở đoạn ${d.doan} bằng:`),
+          o,
+          DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Chỗ này sẽ thành chỗ sửa có theo dõi (tô vàng) trong bản sửa và được áp vào bản đã sửa; đề xuất không còn là chú thích.'),
+        ],
+        cacNut: [{ chu: 'Áp dụng', lop: 'nut nut-nhan', giaTri: true }, { chu: 'Huỷ', giaTri: false }],
+      });
+      if (!dongY) return;
+      const sua = await this.Goi(this.DichVu('dichVuRaSoat').CapNhatMuc({ phienId: this.kq.tomTat.phienId, maMuc: muc.id, hanhDong, noiDungMoi: o.value }));
+      if (sua) this.giaoDien.thongBao.Hien(`Đã thay “${sua.duLieu.cu}” bằng “${sua.duLieu.moi}” (chỗ sửa ${sua.id}).`);
+      await this.VeLai();
+      return;
+    }
     const moi = await this.Goi(this.DichVu('dichVuRaSoat').CapNhatMuc({ phienId: this.kq.tomTat.phienId, maMuc: muc.id, hanhDong, noiDungMoi }));
     if (!moi) {
       await this.VeLai();

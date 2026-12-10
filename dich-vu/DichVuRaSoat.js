@@ -179,7 +179,7 @@ export class DichVuRaSoat extends DichVuCoSo {
     });
   }
 
-  /** YeuCau {phienId, maMuc, hanhDong, noiDungMoi?} → MucRaSoat */
+  /** YeuCau {phienId, maMuc, hanhDong, noiDungMoi?} → MucRaSoat (ApDung: chỗ sửa mới tạo từ đề xuất, QĐ-38) */
   CapNhatMuc(yeuCau) {
     return this.BocPhanHoi('DichVuRaSoat.CapNhatMuc', yeuCau, async () => {
       const phien = await this.khoPhien.Doc(yeuCau.phienId);
@@ -233,7 +233,7 @@ export class DichVuRaSoat extends DichVuCoSo {
       phien.DatTrangThai('XuatTep', 'DaXong');
       await this.Luu(phien);
       const bc = tep.baoCao;
-      return { ...daLuu, baoCao: bc ? { soSua: bc.soSua, soChuThich: bc.soChuThich, loi: bc.loi, cacMaLoi: bc.cacMaLoi } : null };
+      return { ...daLuu, baoCao: bc ? { soSua: bc.soSua, soChuThich: bc.soChuThich, loi: bc.loi, cacMaLoi: bc.cacMaLoi, ...(bc.banSach ? { banSach: true, soDeXuat: bc.soDeXuat } : {}) } : null };
     });
   }
 

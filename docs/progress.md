@@ -17,12 +17,13 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - Kho tĩnh `kho-tinh/` (QĐ-34): thư viện văn bản và mẫu dùng chung cho mọi máy, nhãn “Thư viện chung”, chỉ đọc; công cụ `npm run kho-tinh`. Ca nghiệm thu Playwright AC-01, 04, 15, 16, 19, 21; sửa L-001 (Xem lại nhãn mất lựa chọn gán).
 - Ca nghiệm thu phần AI (AC-05, 08, 14, 17, 20) trên trang sản phẩm; sửa L-002 (sửa đổi AI sai neo bị bỏ mất → chuyển thành đề xuất), L-003 (nhãn nguồn pháp lý có ngày, “nguồn thứ cấp”, khớp thư viện), **L-004 (mức Chặn: số định danh cuối câu lọt khi bật che dữ liệu cá nhân)**, L-005 (thông báo có chữ “JSON”).
 - Bộ đối chứng ca-03 (hộp văn bản, `mc:AlternateContent`) và ca-04 (MẬT ở đầu trang) sinh bằng skill Python (QĐ-35); bản JS trùng 100%; đối chứng ca-01…ca-04 chạy lại trong trình duyệt bằng mã trang sản phẩm; AC-18 đạt.
+- Áp dụng đề xuất vào văn bản (nút “Áp dụng vào văn bản” → chỗ sửa có theo dõi) và tải “Bản đã sửa” sạch cạnh “Bản sửa” (QĐ-38).
 - Đóng gói: `npm run dong-goi` → `phat-hanh/doc-lap/`, `phat-hanh/trolyvanban-doc-lap.zip`, `phat-hanh/claude-ai/` (QĐ-32). Hướng dẫn đưa lên: `docs/huong-dan-vibe-host.md`.
 
 ## Kiểm thử hiện có
 
-- `npm test`: 81/81 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
-- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 62/62 (31 ca × 2 trình duyệt), chạy lặp 2 lần đạt (124/124); gồm trang sản phẩm (AC-12), bàn phím (AC-11), nghiệm thu `nghiem-thu.spec.js` (AC-01, 04, 15, 16, 21), `tong-hop-tay.spec.js` (AC-19, [L-001]), `nghiem-thu-ai.spec.js` (AC-05, 08, 14, 17, 20), `doi-chung.spec.js` (AC-02 trong trình duyệt, AC-18).
+- `npm test`: 85/85 ca, KiemTraTenGoi 0 vi phạm, KiemTraHopDong 0 vi phạm. `npm audit`: 0 lỗ hổng.
+- `npm run kiem-thu-trinh-duyet` (Chrome + Edge): 66/66 (33 ca × 2 trình duyệt); gồm trang sản phẩm (AC-12), bàn phím (AC-11), nghiệm thu `nghiem-thu.spec.js` (AC-01, 04, 15, 16, 21), `tong-hop-tay.spec.js` (AC-19, [L-001]), `nghiem-thu-ai.spec.js` (AC-05, 08, 14, 17, 20), `doi-chung.spec.js` (AC-02 trong trình duyệt, AC-18).
 
 | Nhóm AC | Tình trạng |
 |---|---|
@@ -82,3 +83,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – bộ đối chứng ca-03, ca-04 (python-docx, QĐ-35), đối chứng trong trình duyệt, AC-18 – npm test 81/81, Playwright 62/62 (lặp 2 lần 124/124) – commit kèm tệp này
 - 10/12/2026 – chặng 7 – Vibe Host không đặt được header: bản độc lập tự chặn nhúng khung (QĐ-36), hướng dẫn Vibe Host theo màn hình thật – npm test 83/83, Playwright 64/64 – commit kèm tệp này
 - 10/12/2026 – chặng 7 – nhánh `phat-hanh` cho Vibe Host triển khai từ GitHub, `npm run day-phat-hanh` (QĐ-37); mở PR giai-doan-2 → main – npm test 83/83 – commit kèm tệp này
+- 10/12/2026 – QĐ-38 – áp dụng đề xuất thành chỗ sửa, bản đã sửa sạch (`BanSach`), ca tích hợp + Playwright; hàm mở hộp chọn tệp trong ca bàn phím thử tối đa 3 lần – npm test 85/85, Playwright 66/66 – commit kèm tệp này

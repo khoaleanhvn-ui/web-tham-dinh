@@ -31,9 +31,10 @@ export class ManHinhTaiVe extends ManHinhCoSo {
       this.vungTepGoc,
       DungPhanTu.Tao('div', { lop: 'luoi-ba' },
         this.VeThe('Bản sửa (.docx)', 'Sửa có theo dõi thay đổi (Track Changes) tô vàng, chú thích ĐỀ XUẤT và trang bảng theo dõi.', 'BanSua', true),
+        this.VeThe('Bản đã sửa (.docx)', 'Văn bản sạch: mọi chỗ sửa đã chấp nhận đã áp, không còn đánh dấu, chú thích – để đọc lại, in, trình ký.', 'BanSach', true),
         this.VeThe('Phiếu trình kết quả rà soát', 'Đúng thể thức Nghị định 30/2020/NĐ-CP, kèm phụ lục.', 'PhieuTrinh', true),
         kq.tomTat && kq.ketQua.tong_hop_so_lieu ? this.VeThe('Bảng tổng hợp số liệu (.xlsx)', 'Từng chỉ tiêu: trong kỳ, lũy kế, cách tính, mức tin cậy.', 'BangTongHop', false) : null,
-        this.VeThe('Gói thẩm định (.zip)', 'Bản sửa, phiếu trình và dữ liệu rà soát trong một tệp – để chuyển cho người thẩm định.', 'GoiThamDinh', false)),
+        this.VeThe('Gói thẩm định (.zip)', 'Bản sửa, bản đã sửa, phiếu trình trong một tệp – để chuyển cho người thẩm định.', 'GoiThamDinh', false)),
       this.vungBaoCao,
       DungPhanTu.Tao('section', { lop: 'hop hop-nhat' },
         DungPhanTu.Tao('h2', { lop: 'tieu-de-nho' }, 'Trước khi trình ký, trong Word:'),
@@ -81,7 +82,8 @@ export class ManHinhTaiVe extends ManHinhCoSo {
     const bc = kq.baoCao;
     DungPhanTu.Thay(this.vungBaoCao, DungPhanTu.Tao('div', { lop: ['hop', bc && bc.loi && bc.loi.length ? 'hop-canh-bao' : 'hop-tot'], role: 'status' },
       DungPhanTu.Tao('strong', null, `✓ Đã lưu ${kq.tenTep}`),
-      bc ? DungPhanTu.Tao('p', null, `${bc.soSua} chỗ sửa có theo dõi, ${bc.soChuThich} chú thích.`) : null,
+      bc && bc.banSach ? DungPhanTu.Tao('p', null, `${bc.soSua} chỗ sửa đã áp vào văn bản, không còn đánh dấu.${bc.soDeXuat ? ` ${bc.soDeXuat} đề xuất không tự sửa được – xem chú thích trong bản sửa.` : ''}`) : null,
+      bc && !bc.banSach ? DungPhanTu.Tao('p', null, `${bc.soSua} chỗ sửa có theo dõi, ${bc.soChuThich} chú thích.`) : null,
       bc && bc.loi && bc.loi.length ? [DungPhanTu.Tao('p', null, 'Một số mục không đặt được vào văn bản (không tìm thấy chỗ sửa hoặc chồng lên mục khác) – hãy kiểm tra:'),
         DungPhanTu.Tao('ul', { lop: 'ds-gach' }, bc.loi.slice(0, 10).map((l) => DungPhanTu.Tao('li', null, String(l))))] : null));
   }

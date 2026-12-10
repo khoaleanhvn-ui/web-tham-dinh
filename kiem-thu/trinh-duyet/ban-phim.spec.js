@@ -21,9 +21,9 @@ async function TabToi(trang, ten, soLanToiDa = 120) {
   throw new Error(`Không Tab tới được “${ten}”; tiêu điểm đã qua: ${[...new Set(daQua)].slice(0, 25).join(' | ')}`);
 }
 
-/** Enter trên nút đang có tiêu điểm để mở hộp chọn tệp; Edge chạy ẩn đôi khi bỏ lần đầu nên bấm lại một lần. */
+/** Enter trên nút đang có tiêu điểm để mở hộp chọn tệp; trình duyệt chạy ẩn, máy bận đôi khi bỏ lần nhấn (cả Chrome) nên thử tối đa ba lần. */
 async function MoHopChonTep(trang) {
-  for (let lan = 0; lan < 2; lan += 1) {
+  for (let lan = 0; lan < 3; lan += 1) {
     const cho = trang.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null);
     await trang.keyboard.press('Enter');
     const hop = await cho;
