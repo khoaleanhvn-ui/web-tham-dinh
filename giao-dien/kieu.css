@@ -258,10 +258,6 @@ details.hop ol { margin: 8px 0 0; }
 .buoc-Cho .buoc-than { opacity: 0.6; }
 .buoc-than { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-top: 7px; }
 .buoc-tieu-de { margin: 0; font-size: 17px; }
-.luoi-chon-ai { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-.the-ai { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--mauVien); border-radius: 12px; cursor: pointer; background: #fff; }
-.the-ai .chu-nho { grid-column: 2; color: var(--mauChuPhu); }
-.the-ai.dang-chon { border: 2px solid var(--mauNhan); box-shadow: 0 2px 0 var(--mauNhan); }
 .nut-lon { min-height: 52px; padding: 0 26px; font-size: 17px; }
 .hop-chay { border-color: var(--mauChu); gap: 10px; }
 .hang-chay { display: flex; align-items: center; gap: 10px; }
@@ -271,7 +267,6 @@ details.hop ol { margin: 8px 0 0; }
 .phan-Gui, .phan-Nhan, .phan-BoSung { font-weight: 600; }
 .phan-Xong { color: var(--mauChacChan); }
 .phan-Cho { color: var(--mauChuPhu); }
-.nang-cao summary { cursor: pointer; color: var(--mauChuPhu); font-size: var(--coChuNho); }
 .thanh-duoi { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--mauVienNhat); }
 .menu-phu { position: relative; margin-left: auto; }
 .menu-phu > summary { list-style: none; cursor: pointer; }

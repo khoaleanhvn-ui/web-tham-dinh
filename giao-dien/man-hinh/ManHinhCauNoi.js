@@ -113,7 +113,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
   /** Bật/tắt các nút gửi theo xác nhận và khoá API. */
   CapNhatNutGui() {
     for (const n of this.goc.querySelectorAll('[data-can-xac-nhan]')) {
-      n.disabled = !this.CoTheGui || n.dataset.thieuKhoa === '1' || this.dangChay;
+      n.disabled = !this.CoTheGui || this.dangChay;
     }
   }
 
@@ -135,7 +135,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
   /* ---------- Khối 2: hai thẻ ---------- */
 
   VeCacThe(cacPhan, maGoi) {
-    const cacThe = [['TuDong', 'Tự động', 'Trang tự gửi cho AI và nhận kết quả'], ['ThuCong', 'Thủ công', 'Sao chép – dán qua trang của AI']];
+    const cacThe = [['TuDong', 'Tự động', 'Đăng nhập Claude, trang tự gửi và nhận'], ['ThuCong', 'Thủ công', 'Sao chép – dán qua trang của AI']];
     const nutThe = cacThe.map(([ma, ten, mo]) => DungPhanTu.Tao('button', {
       type: 'button', role: 'tab', id: `the-${ma}`, ariaSelected: String(this.the === ma), ariaControls: `bang-${ma}`,
       tabindex: this.the === ma ? '0' : '-1', lop: 'the-chon',
@@ -163,66 +163,52 @@ export class ManHinhCauNoi extends ManHinhCoSo {
 
   /* --- Thẻ Tự động --- */
 
+  /**
+   * Gửi tự động bằng tài khoản Claude của người dùng (QĐ-06, QĐ-09, thiết kế 3.3; QĐ-40).
+   * Trên claude.ai: gửi thẳng. Bản độc lập: không có đăng nhập, không khoá – dẫn sang bản claude.ai.
+   */
   VeTuDong(cacPhan) {
-    const tuDong = this.dsTroLy.filter((t) => t.cheDo === 'QuaApi' || t.cheDo === 'TrucTiep');
-    if (!tuDong.length) return DungPhanTu.Tao('p', null, 'Bản này chưa có AI gửi tự động. Dùng thẻ “Thủ công”.');
-    const chon = this.maTuDong && tuDong.some((t) => t.ma === this.maTuDong) ? tuDong.find((t) => t.ma === this.maTuDong) : (tuDong.find((t) => t.dangChonTuDong) || tuDong[0]);
-    this.maTuDong = chon.ma;
-    const canKhoa = chon.cheDo === 'QuaApi';
-    const coKhoa = !canKhoa || chon.coKhoa;
-    const nutGui = DungPhanTu.Nut(`Gửi cho ${chon.ten} và nhận kết quả`, () => this.GuiTuDong(chon), {
-      lop: 'nut nut-nhan nut-lon', dataCanXacNhan: '1', dataThieuKhoa: coKhoa ? '0' : '1', tatDi: !this.CoTheGui || !coKhoa,
+    const truc = this.dsTroLy.find((t) => t.cheDo === 'TrucTiep');
+    if (!truc) return this.VeDangNhapClaude();
+    const nutGui = DungPhanTu.Nut('Gửi cho Claude và nhận kết quả', () => this.GuiTuDong(truc), {
+      lop: 'nut nut-nhan nut-lon', dataCanXacNhan: '1', tatDi: !this.CoTheGui,
     });
     const soPhan = cacPhan.length ? cacPhan.filter((g) => g.trangThai === 'Cho').length : null;
     return DungPhanTu.Tao('ol', { lop: 'ds-buoc' },
-      ManHinhCauNoi.Buoc(1, 'Chọn AI', 'Xong',
-        DungPhanTu.Tao('div', { lop: 'luoi-chon-ai', role: 'radiogroup', ariaLabel: 'AI gửi tự động' }, tuDong.map((t) => DungPhanTu.Tao('label', { lop: ['the-ai', t.ma === chon.ma ? 'dang-chon' : null] },
-          DungPhanTu.Tao('input', { type: 'radio', name: 'ai-tu-dong', value: t.ma, daChon: t.ma === chon.ma, khiDoi: async () => {
-            this.maTuDong = t.ma;
-            await this.Goi(this.DichVu('dichVuTroLy').ChonTroLyTuDong({ ma: t.ma }));
-            this.VeLai();
-          } }),
-          DungPhanTu.Tao('strong', null, t.ten),
-          DungPhanTu.Tao('span', { lop: 'chu-nho' }, t.cheDo === 'TrucTiep' ? 'Ngay trên claude.ai, không cần khoá' : (t.coKhoa ? `Đã có khoá ${t.khoaRutGon}` : 'Cần khoá API')))))),
-      canKhoa ? ManHinhCauNoi.Buoc(2, `Khoá API ${chon.ten}`, coKhoa ? 'Xong' : 'DangLam', this.VeKhoa(chon)) : null,
-      ManHinhCauNoi.Buoc(canKhoa ? 3 : 2, 'Gửi và nhận kết quả', coKhoa ? 'DangLam' : 'Cho',
-        DungPhanTu.Tao('p', { lop: 'chu-phu' }, `Trang gửi lần lượt ${soPhan ? `${soPhan} phần` : 'từng phần'} cho ${chon.ten}, chờ trả lời rồi tự nhận vào kết quả. Mỗi phần thường mất 1–3 phút; phần pháp lý có tra cứu web lâu hơn.`),
+      ManHinhCauNoi.Buoc(1, 'Tài khoản Claude của bạn', 'Xong',
+        DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Đang dùng tài khoản claude.ai bạn đã đăng nhập; lượt dùng tính vào gói Claude của bạn.')),
+      ManHinhCauNoi.Buoc(2, 'Gửi và nhận kết quả', 'DangLam',
+        DungPhanTu.Tao('p', { lop: 'chu-phu' }, `Trang gửi lần lượt ${soPhan ? `${soPhan} phần` : 'từng phần'} cho Claude, chờ trả lời rồi tự nhận vào kết quả. Mỗi phần thường mất 1–3 phút.`),
         this.vungChay,
         DungPhanTu.Tao('div', { lop: 'hang-nut' }, nutGui)));
   }
 
-  VeKhoa(t) {
-    if (t.coKhoa) {
-      return DungPhanTu.Tao('div', { lop: 'hang-nut' },
-        DungPhanTu.Tao('span', { lop: 'chu-phu' }, `Khoá ${t.khoaRutGon}${t.moHinh && t.moHinh !== t.moHinhMacDinh ? ` · mô hình ${t.moHinh}` : ''}`),
-        DungPhanTu.Nut('Đổi khoá', async () => { await this.Goi(this.DichVu('dichVuTroLy').DatKhoaApi({ ma: t.ma, khoa: '' })); this.VeLai(); }, { lop: 'nut nut-nho' }));
-    }
-    const oKhoa = DungPhanTu.Tao('input', { lop: 'o-nhap', id: 'td-khoa', type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: 'Dán khoá API vào đây' });
-    const oMoHinh = DungPhanTu.Tao('input', { lop: 'o-nhap', id: 'td-mo-hinh', type: 'text', placeholder: t.moHinhMacDinh || '' });
-    const nho = DungPhanTu.Tao('input', { type: 'checkbox', id: 'td-nho', daChon: true });
-    const Luu = async () => {
-      if (!oKhoa.value.trim()) { oKhoa.focus(); return; }
-      const kq = await this.Goi(this.DichVu('dichVuTroLy').DatKhoaApi({ ma: t.ma, khoa: oKhoa.value, moHinh: oMoHinh.value.trim(), nho: nho.checked }));
-      if (kq) { this.giaoDien.thongBao.Hien(`Đã lưu khoá API ${t.ten}.`); this.VeLai(); }
-    };
-    oKhoa.addEventListener('keydown', (e) => { if (e.key === 'Enter') Luu(); });
-    return [
-      DungPhanTu.Tao('div', { lop: 'truong' }, DungPhanTu.Tao('label', { htmlFor: 'td-khoa', lop: 'an-di' }, `Khoá API ${t.ten}`), oKhoa),
-      DungPhanTu.Tao('label', { lop: 'hop-kiem' }, nho, ' Nhớ khoá trên máy này (không gửi đi đâu ngoài máy chủ AI)'),
-      DungPhanTu.Tao('details', { lop: 'nang-cao' }, DungPhanTu.Tao('summary', null, 'Mô hình (nâng cao)'),
-        DungPhanTu.Tao('div', { lop: 'truong' }, DungPhanTu.Tao('label', { htmlFor: 'td-mo-hinh' }, 'Tên mô hình – để trống dùng mặc định'), oMoHinh)),
-      DungPhanTu.Tao('div', { lop: 'hang-nut' },
-        DungPhanTu.Nut('Lưu khoá', Luu, { lop: 'nut nut-chinh' }),
-        DungPhanTu.Tao('a', { lop: 'lien-ket', href: t.diaChi, target: '_blank', rel: 'noopener noreferrer' }, `Lấy khoá ${t.ten} ↗`)),
-      DungPhanTu.Tao('p', { lop: 'chu-nho chu-phu' }, 'Khoá API khác gói trả tiền hằng tháng (ChatGPT Plus, Claude Pro, Gemini Advanced không kèm khoá). Phí tính theo lượng dùng vào tài khoản API của bạn.'),
-    ];
+  /** Bản độc lập: nút “Đăng nhập bằng Claude” mở bản claude.ai (liên kết thường, không kèm dữ liệu). */
+  VeDangNhapClaude() {
+    const lienKet = this.giaoDien.boChua.Lay('lienKetClaudeAi');
+    const sangThuCong = DungPhanTu.Nut('Dùng thẻ Thủ công', () => { this.the = 'ThuCong'; this.VeLai(); }, { lop: 'nut' });
+    return DungPhanTu.Tao('ol', { lop: 'ds-buoc' },
+      ManHinhCauNoi.Buoc(1, 'Đăng nhập bằng tài khoản Claude', 'DangLam',
+        DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Gửi tự động dùng chính tài khoản Claude của bạn, nên công cụ chạy bên trong claude.ai. Trang này không hỏi mật khẩu hay khoá nào.'),
+        lienKet
+          ? DungPhanTu.Tao('div', { lop: 'hang-nut' },
+            DungPhanTu.Tao('a', { lop: 'nut nut-nhan nut-lon', href: lienKet, target: '_blank', rel: 'noopener noreferrer' }, 'Đăng nhập bằng Claude ↗'))
+          : DungPhanTu.Tao('p', { lop: 'hop hop-canh-bao', role: 'note' }, 'Bản trên claude.ai chưa được chủ trang đăng. Trong lúc chờ, dùng thẻ Thủ công.')),
+      ManHinhCauNoi.Buoc(2, 'Thả lại dự thảo trên claude.ai, bấm gửi', 'Cho',
+        DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Dữ liệu trên trang này không tự chuyển sang claude.ai: thả lại tệp dự thảo ở đó. Trang trên claude.ai tự gửi cho Claude và nhận kết quả, có thanh tiến độ.')),
+      ManHinhCauNoi.Buoc(3, 'ChatGPT, Gemini', 'Cho',
+        DungPhanTu.Tao('ul', { lop: 'ds-gach chu-phu' },
+          DungPhanTu.Tao('li', null, 'ChatGPT: OpenAI chưa cấp quyền “Đăng nhập bằng ChatGPT” cho trang này.'),
+          DungPhanTu.Tao('li', null, 'Gemini: Google chưa cho trang web khác dùng tài khoản Gemini.')),
+        DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Hai AI này dùng qua thẻ Thủ công (sao chép – dán), vẫn bằng tài khoản của bạn.'),
+        DungPhanTu.Tao('div', { lop: 'hang-nut' }, sangThuCong)));
   }
 
   async GuiTuDong(t) {
     if (!(await this.ChotXacNhan())) return;
     this.dangChay = true;
     this.CapNhatNutGui();
-    for (const n of this.goc.querySelectorAll('.the-chon, input[name="ai-tu-dong"]')) n.disabled = true;
+    for (const n of this.goc.querySelectorAll('.the-chon')) n.disabled = true;
     const batDau = Date.now();
     const cacPhan = [];
     const tienDo = DungPhanTu.Tao('div');
@@ -238,7 +224,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
       const s = Math.floor((Date.now() - batDau) / 1000);
       dongHo.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     }, 1000);
-    const MO_TA = { Gui: 'đang gửi, chờ AI trả lời…', Nhan: 'đã trả lời, đang nhận vào kết quả…', BoSung: 'nhờ AI bổ sung mục còn thiếu…', Xong: '✓ đã nhận' };
+    const MO_TA = { Gui: 'đang gửi, chờ AI trả lời…', Nhan: 'đã trả lời, đang nhận vào kết quả…', Xong: '✓ đã nhận' };
     const huyNghe = this.giaoDien.boChua.Lay('bus').DangKyNghe('tien-do-ai', (d) => {
       if (d.giaiDoan === 'Xong') { VeTienDo(d.tong, d.tong); return; }
       cacPhan[d.phan - 1] = d.giaiDoan;
@@ -260,11 +246,6 @@ export class ManHinhCauNoi extends ManHinhCoSo {
         DungPhanTu.Tao('strong', null, loi.thongDiep),
         DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Các phần đã nhận trước đó vẫn được giữ.'),
         DungPhanTu.Tao('div', { lop: 'hang-nut' },
-          loi.chiTiet && loi.chiTiet.canKhoa && t.cheDo === 'QuaApi' ? DungPhanTu.Nut('Nhập lại khoá', async () => {
-            await this.Goi(this.DichVu('dichVuTroLy').DatKhoaApi({ ma: t.ma, khoa: '' }));
-            this.ketQuaGanNhat = null;
-            this.VeLai();
-          }, { lop: 'nut nut-nho' }) : null,
           DungPhanTu.Nut('Chuyển sang thủ công', () => { this.the = 'ThuCong'; this.ketQuaGanNhat = null; this.VeLai(); }, { lop: 'nut nut-nho' })));
     }
     await this.VeLai();
@@ -276,7 +257,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
 
   VeThuCong(cacPhan, maGoi) {
     if (!maGoi) {
-      const nutTao = DungPhanTu.Nut('Tạo gói lệnh', () => this.TaoGoi(), { lop: 'nut nut-nhan', dataCanXacNhan: '1', dataThieuKhoa: '0', tatDi: !this.CoTheGui });
+      const nutTao = DungPhanTu.Nut('Tạo gói lệnh', () => this.TaoGoi(), { lop: 'nut nut-nhan', dataCanXacNhan: '1', tatDi: !this.CoTheGui });
       return DungPhanTu.Tao('ol', { lop: 'ds-buoc' },
         ManHinhCauNoi.Buoc(1, 'Tạo và sao chép gói lệnh', 'DangLam',
           DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Trang soạn sẵn gói lệnh gồm yêu cầu và phần văn bản cần AI xem.'),
