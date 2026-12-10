@@ -2,7 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- CSP dự phòng bằng thẻ meta (thiết kế mục 9); máy chủ gửi thêm header CSP có frame-ancestors -->
+<!-- CSP bằng thẻ meta (thiết kế mục 9). frame-ancestors không đặt được bằng meta: máy chủ gửi header nếu được,
+     bản độc lập còn tự từ chối chạy khi bị nhúng khung (QĐ-36) -->
+
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">

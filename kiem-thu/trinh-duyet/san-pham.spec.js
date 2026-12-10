@@ -37,3 +37,30 @@ test('trang sản phẩm: luồng rà soát nhanh văn bản mẫu, 0 yêu cầu
   expect(loiConsole).toEqual([]);
   await nguCanh.close();
 });
+
+// QĐ-36: Vibe Host không gửi được header frame-ancestors. Bỏ header khỏi phản hồi để kiểm riêng lớp
+// tự chặn trong mã: bản độc lập bị nhúng khung thì không khởi động; bản claude.ai (chạy trong khung) vẫn chạy.
+test('trang sản phẩm: bản độc lập từ chối chạy khi bị nhúng khung, bản claude.ai vẫn chạy', async ({ browser }) => {
+  const nguCanh = await browser.newContext();
+  await nguCanh.route('http://127.0.0.1:4182/khung-thu/*', (tuyen) => {
+    const ban = tuyen.request().url().endsWith('/claude-ai') ? 'claude-ai' : 'doc-lap';
+    return tuyen.fulfill({ contentType: 'text/html', body: `<!DOCTYPE html><iframe title="khung" src="/${ban}/" width="900" height="600"></iframe>` });
+  });
+  await nguCanh.route(/\/(doc-lap|claude-ai)\/$/u, async (tuyen) => {
+    const phanHoi = await tuyen.fetch();
+    const header = { ...phanHoi.headers() };
+    delete header['content-security-policy'];
+    delete header['x-frame-options'];
+    return tuyen.fulfill({ response: phanHoi, headers: header });
+  });
+  const trang = await nguCanh.newPage();
+
+  await trang.goto('http://127.0.0.1:4182/khung-thu/doc-lap');
+  const khungDocLap = trang.frameLocator('iframe');
+  await expect(khungDocLap.locator('.dan-nhap')).toHaveText(/chỉ chạy khi mở trực tiếp/u);
+  await expect(khungDocLap.getByRole('button', { name: 'Chọn tệp từ máy' })).toHaveCount(0);
+
+  await trang.goto('http://127.0.0.1:4182/khung-thu/claude-ai');
+  await expect(trang.frameLocator('iframe').getByRole('button', { name: 'Chọn tệp từ máy' })).toBeVisible({ timeout: 15000 });
+  await nguCanh.close();
+});

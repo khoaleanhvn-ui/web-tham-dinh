@@ -16,6 +16,25 @@ export class CongNenTang {
   }
 
   /**
+   * Bản độc lập đang bị nhúng trong khung của trang khác (QĐ-36). Bù cho `frame-ancestors` khi máy chủ
+   * (Vibe Host) không gửi được header. Chỉ bản có thẻ meta `ban-phat-hanh` = `doc-lap` (do `DongGoiPhatHanh`
+   * gắn) mới bị chặn; bản claude.ai và bản phát triển luôn trả false.
+   * @returns {boolean}
+   */
+  BiNhungKhungTraiPhep() {
+    const cuaSo = globalThis.window;
+    const taiLieu = globalThis.document;
+    if (!cuaSo || !taiLieu || typeof taiLieu.querySelector !== 'function') return false;
+    const the = taiLieu.querySelector('meta[name="ban-phat-hanh"]');
+    if (!the || the.getAttribute('content') !== 'doc-lap') return false;
+    try {
+      return cuaSo.top !== cuaSo.self;
+    } catch {
+      return true;
+    }
+  }
+
+  /**
    * Lấy khả năng (`user`, `db`, `sample`, `downloads`); quá 10 giây hoặc không có → null.
    * @param {string} ten
    * @returns {Promise<*|null>}

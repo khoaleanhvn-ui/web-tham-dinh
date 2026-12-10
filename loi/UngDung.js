@@ -21,6 +21,8 @@ import { DichVuNguoiDung } from '../dich-vu/DichVuNguoiDung.js';
 import { DichVuMau } from '../dich-vu/DichVuMau.js';
 import { DichVuSoanThao } from '../dich-vu/DichVuSoanThao.js';
 
+const THONG_BAO_BI_NHUNG_KHUNG = 'Trang này chỉ chạy khi mở trực tiếp. Hãy gõ địa chỉ trang vào thanh địa chỉ của trình duyệt.';
+
 /**
  * Gốc ghép thành phần (QĐ-22): nhận biết môi trường, lấy khả năng nền tảng, đăng ký mọi đối tượng dùng chung,
  * rồi gắn giao diện. Kiểm thử gọi `TaoBoChua` với bản giả.
@@ -95,10 +97,24 @@ export class UngDung {
 
   /** Điểm vào của `index.html`. */
   static async ChayTrongTrinhDuyet() {
+    const goc = globalThis.document.getElementById('ung-dung');
+    if (new CongNenTang().BiNhungKhungTraiPhep()) {
+      UngDung.BaoBiNhungKhung(goc);
+      return null;
+    }
     const boChua = await UngDung.KhoiDongNen();
     const { GiaoDienChinh } = await import('../giao-dien/GiaoDienChinh.js');
-    new GiaoDienChinh(boChua, globalThis.document.getElementById('ung-dung')).KhoiDong();
+    new GiaoDienChinh(boChua, goc).KhoiDong();
     return boChua;
+  }
+
+  /**
+   * Bản độc lập bị nhúng khung (QĐ-36): không khởi động, chỉ báo cho người dùng.
+   * @param {HTMLElement} goc
+   */
+  static BaoBiNhungKhung(goc) {
+    const dong = goc.querySelector('.dan-nhap');
+    if (dong) dong.textContent = THONG_BAO_BI_NHUNG_KHUNG;
   }
 }
 

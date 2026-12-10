@@ -1,6 +1,6 @@
 # Hướng dẫn: đưa bản chính thức lên Vibe Host, tên miền trolyvanban.id.vn
 
-Dành cho người dùng, làm tay. Cập nhật 10/12/2026 (QĐ-30, QĐ-32): bổ sung từng bước trỏ tên miền mới. Thứ tự: mục 1 → 2 → 3 → 4 → 5.
+Dành cho người dùng, làm tay. Cập nhật 10/12/2026 (QĐ-30, QĐ-32, QĐ-36): từng bước trỏ tên miền mới; Vibe Host không đặt được header. Thứ tự: mục 1 → 2 → 3 → 4 → 5.
 
 ## 1. Tạo tệp .zip (PowerShell, thư mục kho `web-tham-dinh`)
 
@@ -16,25 +16,24 @@ Kết quả: `phat-hanh\trolyvanban-doc-lap.zip` (≈450 KB). Tệp này là tra
 
 ## 2. Triển khai
 
-Trong Vibe Host, chọn **Triển khai website** → **Tải file** → `trolyvanban-doc-lap.zip`. Kiểu website là trang tĩnh, biến môi trường để trống.
+- **Lần đầu:** Vibe Host → **Đưa website lên mạng** → **Tải tệp lên** `trolyvanban-doc-lap.zip` → Tên website `trolyvanban`, Địa chỉ `trolyvanban` (thành `trolyvanban.n1.tinhgon.xyz`) → gói **Starter** → **Đưa website lên mạng**.
+- **Lần sau:** website `trolyvanban` → tab **Cấu hình** → **Nguồn triển khai** → **Đổi nguồn** → tải tệp .zip mới → **Triển khai lại**. Triển khai lại cũng vá luôn lỗ hổng hệ điều hành mà Vibe Host báo.
 
-## 3. Header bảo mật – dán vào phần cấu hình header của Vibe Host
+## 3. Header bảo mật – không cần làm gì (QĐ-36)
 
-| Header | Giá trị |
-|---|---|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'` |
-| `X-Content-Type-Options` | `nosniff` |
-| `Referrer-Policy` | `no-referrer` |
-| `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
-| `X-Frame-Options` | `DENY` |
+Vibe Host không có chỗ đặt header và không đọc `.htaccess`, `_headers`, `web.config` trong gói (máy chủ nginx). Trang tự bảo vệ bằng:
 
-Áp cho mọi đường dẫn (`/*`). Gói cũng kèm sẵn các tệp `_headers`, `.htaccess`, `web.config` có đúng những header này. Nếu Vibe Host đọc được một trong ba tệp đó thì không cần dán tay.
+- CSP trong thẻ meta của `index.html`: chặn mọi kết nối ra ngoài, chặn mã lạ;
+- thẻ meta `no-referrer`;
+- tự từ chối chạy khi bị trang khác nhúng vào khung (bù cho `frame-ancestors`).
+
+Còn thiếu `nosniff` và `Permissions-Policy`; rủi ro thấp vì trang không dùng máy ảnh, micro, vị trí, thanh toán. Nếu sau này chuyển sang máy chủ khác, các tệp header trong gói đã có sẵn giá trị đúng thiết kế mục 9.
 
 ## 4. Tên miền mới `trolyvanban.id.vn`
 
 Giá trị bản ghi (địa chỉ IP, đích CNAME) **lấy đúng từ màn hình Vibe Host**, không chép từ dự án cũ hay trang hướng dẫn khác, vì mỗi dịch vụ, mỗi thời điểm có thể khác nhau.
 
-1. **Vibe Host → website vừa triển khai → Tên miền → Thêm tên miền**: nhập `trolyvanban.id.vn`, rồi thêm tiếp `www.trolyvanban.id.vn`. Vibe Host hiện bảng bản ghi cần tạo; chụp lại hoặc để mở tab đó.
+1. **Vibe Host → website `trolyvanban` → tab Cấu hình → ô Tên miền → Chỉnh sửa**: nhập `trolyvanban.id.vn`, rồi thêm tiếp `www.trolyvanban.id.vn`. Vibe Host hiện bảng bản ghi cần tạo; chụp lại hoặc để mở tab đó.
 2. **Trang quản lý tên miền** (nơi mua `trolyvanban.id.vn`, ví dụ Mắt Bão) → **Quản lý DNS** của tên miền:
 
    | Tên (Host) | Loại | Giá trị | TTL |
@@ -54,18 +53,18 @@ Giá trị bản ghi (địa chỉ IP, đích CNAME) **lấy đúng từ màn h�
 
    Kết quả phải ra đúng IP ở bước 1.
 4. Quay lại Vibe Host → **Xác minh** tên miền → **bật SSL** (chứng chỉ miễn phí, thường Let's Encrypt) và **bật chuyển HTTP → HTTPS**. Chọn `trolyvanban.id.vn` làm tên miền chính; `www` chuyển về đó.
-5. Header ở mục 3 áp theo website nên giữ nguyên khi thêm tên miền; vẫn kiểm lại theo mục 5.
+5. Địa chỉ tạm `trolyvanban.n1.tinhgon.xyz` vẫn chạy song song; dùng `trolyvanban.id.vn` khi gửi cho người khác.
 
 ## 5. Kiểm tra sau khi đưa lên (theo `docs/kiem-tra-truoc-phat-hanh.md`)
 
 1. Mở `https://trolyvanban.id.vn`: thanh địa chỉ có ổ khoá. Trang hiện dòng "Thả dự thảo vào, nhận lại bản sửa và phiếu trình".
-2. Nhấn F12, chọn tab **Network**, tải lại trang. Bấm dòng đầu tiên: phần **Response Headers** phải có `content-security-policy` đúng giá trị ở mục 3, đủ `frame-ancestors 'none'`.
+2. Mở `phien-ban.json` sau địa chỉ trang (ví dụ `https://trolyvanban.id.vn/phien-ban.json`): `maCommit` phải trùng bản vừa đóng gói.
 3. Bấm lần lượt **Thử với văn bản mẫu** → **Bắt đầu rà soát** → **Xem kết quả** → **Tải về** → **Tải bản sửa**, rồi mở tệp bằng Word. Các chỗ sửa phải có theo dõi thay đổi và tô vàng.
 4. Trong tab Network, mọi dòng phải thuộc `trolyvanban.id.vn`. Thấy tên miền khác là lỗi, chụp lại gửi về.
 
 ## Cập nhật phiên bản mới, quay về bản cũ
 
-- **Bản mới:** làm lại mục 1, rồi triển khai lại website bằng tệp .zip mới. Tên miền và header giữ nguyên.
+- **Bản mới:** làm lại mục 1, rồi làm "Lần sau" ở mục 2. Tên miền giữ nguyên.
 - **Quay về bản cũ:** xem mã commit trong `phien-ban.json` của bản cũ, rồi chạy `git checkout <mã>` và `npm run dong-goi`. Đưa tệp lên xong thì chạy `git switch giai-doan-2`.
 
 ## Dữ liệu

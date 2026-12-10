@@ -31,7 +31,7 @@ Ghi kết quả từng mục: ☐ chưa · ☑ đạt · ✗ không đạt (ghi 
 
 - ☐ C1. Tệp giả có dấu MẬT (ở thân và ở đầu trang) và tệp giả văn bản Đảng bị chặn **trước** khi tạo gói lệnh hoặc gọi Claude; chưa xác nhận phạm vi thì không tạo được gói (AC-04, AC-18).
 - ☐ C2. Thư viện rỗng: đề xuất pháp lý không có link hợp lệ mang "Cần xác minh"; link hợp lệ do AI dẫn có nhãn "AI dẫn …, chưa mở kiểm" trong phiếu trình và chú thích Word (AC-05).
-- ☐ C3. **Bản độc lập**: rà soát trọn 1 dự thảo, tab Network của DevTools ghi nhận 0 yêu cầu ra tên miền khác (AC-12); CSP đúng thiết kế mục 9 có trong `index.html` (meta) và `_headers` của `phat-hanh/doc-lap/`.
+- ☐ C3. **Bản độc lập**: rà soát trọn 1 dự thảo, tab Network của DevTools ghi nhận 0 yêu cầu ra tên miền khác (AC-12); CSP đúng thiết kế mục 9 có trong `index.html` (meta) và `_headers` của `phat-hanh/doc-lap/`; `index.html` của gói độc lập có `<meta name="ban-phat-hanh" content="doc-lap">` (tự chặn nhúng khung, QĐ-36 – Vibe Host không đặt được header).
 - ☐ C4. **Bản claude.ai**: tài khoản A không thấy phiên của tài khoản B, cả khi phiên lưu ở `db` lẫn khi lưu trong trình duyệt (AC-06) – chạy khi có thay đổi ở `cong/`, `nghiep-vu/kho/` hoặc quy tắc `db`; các lần khác kiểm mẫu nhanh.
 - ☐ C5. Tài khoản không phải chủ sở hữu không thấy nút sửa thư viện, mẫu, cấu hình mặc định.
 - ☐ C6. Dán chuỗi `<img src=x onerror=alert(1)>` vào ô dán kết quả AI và vào một đoạn dự thảo giả: hiển thị nguyên chữ, không chạy mã.

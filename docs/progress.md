@@ -45,13 +45,15 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 
 ## Việc tiếp theo (Claude Code)
 
-1. `phat-hanh/` đóng gói lại 10/12/2026 từ commit b90497f (có bản sửa L-001…L-005); người dùng đưa lên Vibe Host theo `docs/huong-dan-vibe-host.md`.
+1. Đã đưa lên Vibe Host 10/12/2026: `https://trolyvanban.n1.tinhgon.xyz` (bản 88a68b0, có L-001…L-005). Vibe Host không đặt được header (QĐ-36): bản độc lập tự chặn nhúng khung. Người dùng triển khai lại bằng gói mới có QĐ-36, rồi gắn tên miền.
 2. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
 ## Việc chỉ người dùng làm được
 
-- [ ] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host, đặt header CSP, gắn `trolyvanban.id.vn`, kiểm theo mục 5 của `docs/huong-dan-vibe-host.md`.
-- [ ] **Đưa bản mới lên Vibe Host sớm**: bản cũ có L-004 (số định danh cuối câu không bị che khi gửi AI).
+- [x] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host (10/12/2026, `trolyvanban.n1.tinhgon.xyz`).
+- [ ] Triển khai lại bằng gói mới (QĐ-36 tự chặn nhúng khung; vá lỗ hổng hệ điều hành Vibe Host báo).
+- [ ] Gắn `trolyvanban.id.vn` (tab Cấu hình → Tên miền), kiểm theo mục 4, 5 của `docs/huong-dan-vibe-host.md`.
+- [ ] Gửi chi tiết “2 lỗ hổng trong 4 gói” ở tab Bảo mật của Vibe Host (nút “Chép lời nhắn cho AI”) để xem có phải JSZip.
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
 - [ ] Thêm văn bản pháp luật, mẫu dùng chung vào `kho-tinh/` theo QĐ-34 (mục 4) nếu muốn mọi máy cùng thấy.
 - [ ] Thử cầu nối với ChatGPT, Gemini, Claude thật (AC-13).
@@ -77,3 +79,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 09/12/2026 – ca nghiệm thu AC-05, 08, 14, 17, 20; sửa L-002, L-003, L-004 (Chặn), L-005; ổn định ca bàn phím trên Edge – npm test 73/73, Playwright 52/52 (lặp 3 lần 156/156) – commit ce437da, c5aae17, f6c903e, 23531e7
 - 10/12/2026 – chặng 7 – đóng gói lại từ b90497f (phien-ban.json đúng mã commit); bổ sung từng bước trỏ tên miền mới vào huong-dan-vibe-host.md – không đổi mã
 - 10/12/2026 – bộ đối chứng ca-03, ca-04 (python-docx, QĐ-35), đối chứng trong trình duyệt, AC-18 – npm test 81/81, Playwright 62/62 (lặp 2 lần 124/124) – commit kèm tệp này
+- 10/12/2026 – chặng 7 – Vibe Host không đặt được header: bản độc lập tự chặn nhúng khung (QĐ-36), hướng dẫn Vibe Host theo màn hình thật – npm test 83/83, Playwright 64/64 – commit kèm tệp này

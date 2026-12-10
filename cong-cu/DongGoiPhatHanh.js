@@ -63,6 +63,19 @@ export class DongGoiPhatHanh {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<configuration>\n  <system.webServer>\n    <httpProtocol>\n      <customHeaders>\n${dong}\n      </customHeaders>\n    </httpProtocol>\n    <staticContent>\n      <remove fileExtension=".woff2" /><mimeMap fileExtension=".woff2" mimeType="font/woff2" />\n      <remove fileExtension=".md" /><mimeMap fileExtension=".md" mimeType="text/markdown" />\n      <remove fileExtension=".json" /><mimeMap fileExtension=".json" mimeType="application/json" />\n    </staticContent>\n    <directoryBrowse enabled="false" />\n  </system.webServer>\n</configuration>\n`;
   }
 
+  /**
+   * Gắn thẻ meta nhận biết bản độc lập vào `index.html` của gói (QĐ-36): trang tự từ chối chạy khi bị nhúng khung,
+   * vì Vibe Host không gửi được header `frame-ancestors`.
+   * @param {string} thuMuc
+   */
+  static GanDauBanDocLap(thuMuc) {
+    const tep = join(thuMuc, 'index.html');
+    const chu = readFileSync(tep, 'utf8');
+    const moc = '<meta name="referrer" content="no-referrer">';
+    if (!chu.includes(moc)) throw new Error('index.html thiếu thẻ referrer để gắn dấu bản độc lập');
+    writeFileSync(tep, chu.replace(moc, `${moc}\n<meta name="ban-phat-hanh" content="doc-lap">`));
+  }
+
   static MaCommit() {
     try { return execSync('git rev-parse --short HEAD', { cwd: GOC }).toString().trim(); } catch { return ''; }
   }
@@ -106,6 +119,7 @@ export class DongGoiPhatHanh {
 
     const docLap = join(phatHanh, 'doc-lap');
     const tepDocLap = DongGoiPhatHanh.Chep(docLap);
+    DongGoiPhatHanh.GanDauBanDocLap(docLap);
     writeFileSync(join(docLap, '_headers'), DongGoiPhatHanh.TepHeaders());
     writeFileSync(join(docLap, '.htaccess'), DongGoiPhatHanh.TepHtaccess());
     writeFileSync(join(docLap, 'web.config'), DongGoiPhatHanh.TepWebConfig());
