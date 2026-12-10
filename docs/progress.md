@@ -44,7 +44,7 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 
 ## Việc tiếp theo (Claude Code)
 
-1. `phat-hanh/` đã đóng gói lại với bản sửa L-001…L-005; người dùng đưa lên Vibe Host theo `docs/huong-dan-vibe-host.md`.
+1. `phat-hanh/` đóng gói lại 10/12/2026 từ commit b90497f (có bản sửa L-001…L-005); người dùng đưa lên Vibe Host theo `docs/huong-dan-vibe-host.md`.
 2. AC-18: cần ca-04 – người dùng cho phép cài `python-docx` (hoặc luồng 1 sinh kết quả mong đợi); ca-03 cũng vậy.
 3. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
@@ -76,3 +76,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 09/12/2026 – chặng 6 – ManHinhMau, ManHinhSoanThao, cầu nối cho phiên soạn thảo, điện thoại chỉ xem; ca [E_…] đủ 28 mã (AC-10), Playwright bàn phím (AC-11); QĐ-33 – npm test 65/65, Playwright 28/28 – các commit sau 195a87f
 - 09/12/2026 – kho tĩnh (QĐ-34), ca nghiệm thu AC-01, 04, 15, 16, 19, 21, sửa L-001 – npm test 67/67, Playwright 42/42 (lặp 2 lần 84/84) – commit 2861632, 8b1af32, 8f5f05a
 - 09/12/2026 – ca nghiệm thu AC-05, 08, 14, 17, 20; sửa L-002, L-003, L-004 (Chặn), L-005; ổn định ca bàn phím trên Edge – npm test 73/73, Playwright 52/52 (lặp 3 lần 156/156) – commit ce437da, c5aae17, f6c903e, 23531e7
+- 10/12/2026 – chặng 7 – đóng gói lại từ b90497f (phien-ban.json đúng mã commit); bổ sung từng bước trỏ tên miền mới vào huong-dan-vibe-host.md – không đổi mã
