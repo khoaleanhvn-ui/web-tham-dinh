@@ -1,6 +1,6 @@
 # Hướng dẫn: đưa bản chính thức lên Vibe Host, tên miền trolyvanban.id.vn
 
-Dành cho người dùng, làm tay. Cập nhật 10/12/2026 (QĐ-30, QĐ-32, QĐ-36): từng bước trỏ tên miền mới; Vibe Host không đặt được header. Thứ tự: mục 1 → 2 → 3 → 4 → 5.
+Dành cho người dùng, làm tay. Cập nhật 10/12/2026 (QĐ-30, QĐ-32, QĐ-36, QĐ-37): từng bước trỏ tên miền mới; Vibe Host không đặt được header. Thứ tự: mục 1 → 2 → 3 → 4 → 5.
 
 ## 1. Tạo tệp .zip (PowerShell, thư mục kho `web-tham-dinh`)
 
@@ -17,7 +17,18 @@ Kết quả: `phat-hanh\trolyvanban-doc-lap.zip` (≈450 KB). Tệp này là tra
 ## 2. Triển khai
 
 - **Lần đầu:** Vibe Host → **Đưa website lên mạng** → **Tải tệp lên** `trolyvanban-doc-lap.zip` → Tên website `trolyvanban`, Địa chỉ `trolyvanban` (thành `trolyvanban.n1.tinhgon.xyz`) → gói **Starter** → **Đưa website lên mạng**.
-- **Lần sau:** website `trolyvanban` → tab **Cấu hình** → **Nguồn triển khai** → **Đổi nguồn** → tải tệp .zip mới → **Triển khai lại**. Triển khai lại cũng vá luôn lỗ hổng hệ điều hành mà Vibe Host báo.
+- **Chuyển sang lấy từ GitHub (QĐ-37, làm một lần):** website `trolyvanban` → tab **Cấu hình** → **Nguồn triển khai** → **Đổi nguồn**:
+
+  | Ô | Giá trị |
+  |---|---|
+  | Loại nguồn | **GitHub** (kết nối tài khoản GitHub, không cần mã truy cập). Nếu chọn **Git URL** thì phải tạo mã truy cập ở bước dưới |
+  | Địa chỉ kho mã | `https://github.com/khoaleanhvn-ui/web-tham-dinh.git` |
+  | Nhánh triển khai | `phat-hanh` (**không** để trống, không dùng `main`) |
+  | Thư mục con | để trống |
+  | Mã truy cập (chỉ khi Git URL) | GitHub → Settings → Developer settings → Fine-grained tokens → chỉ kho `web-tham-dinh`, quyền **Contents: Read-only**, có hạn dùng. Tự dán, không gửi mã này cho ai |
+
+  → **Lưu nguồn mới** → **Triển khai lại**.
+- **Lần sau (bản mới):** trong thư mục kho chạy `npm run dong-goi` rồi `npm run day-phat-hanh`, sau đó bấm **Triển khai lại** trên Vibe Host. Triển khai lại cũng vá luôn lỗ hổng hệ điều hành mà Vibe Host báo.
 
 ## 3. Header bảo mật – không cần làm gì (QĐ-36)
 
@@ -64,7 +75,7 @@ Giá trị bản ghi (địa chỉ IP, đích CNAME) **lấy đúng từ màn h�
 
 ## Cập nhật phiên bản mới, quay về bản cũ
 
-- **Bản mới:** làm lại mục 1, rồi làm "Lần sau" ở mục 2. Tên miền giữ nguyên.
+- **Bản mới:** làm "Lần sau" ở mục 2. Tên miền giữ nguyên.
 - **Quay về bản cũ:** xem mã commit trong `phien-ban.json` của bản cũ, rồi chạy `git checkout <mã>` và `npm run dong-goi`. Đưa tệp lên xong thì chạy `git switch giai-doan-2`.
 
 ## Dữ liệu

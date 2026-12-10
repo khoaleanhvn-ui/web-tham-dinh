@@ -51,7 +51,8 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 ## Việc chỉ người dùng làm được
 
 - [x] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host (10/12/2026, `trolyvanban.n1.tinhgon.xyz`).
-- [ ] Triển khai lại bằng gói mới (QĐ-36 tự chặn nhúng khung; vá lỗ hổng hệ điều hành Vibe Host báo).
+- [ ] Đổi nguồn Vibe Host sang GitHub, nhánh `phat-hanh` (QĐ-37, mục 2 hướng dẫn), rồi Triển khai lại (có QĐ-36; vá lỗ hổng hệ điều hành Vibe Host báo).
+- [ ] Duyệt PR `giai-doan-2` → `main` trên GitHub.
 - [ ] Gắn `trolyvanban.id.vn` (tab Cấu hình → Tên miền), kiểm theo mục 4, 5 của `docs/huong-dan-vibe-host.md`.
 - [ ] Gửi chi tiết “2 lỗ hổng trong 4 gói” ở tab Bảo mật của Vibe Host (nút “Chép lời nhắn cho AI”) để xem có phải JSZip.
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
@@ -80,3 +81,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – chặng 7 – đóng gói lại từ b90497f (phien-ban.json đúng mã commit); bổ sung từng bước trỏ tên miền mới vào huong-dan-vibe-host.md – không đổi mã
 - 10/12/2026 – bộ đối chứng ca-03, ca-04 (python-docx, QĐ-35), đối chứng trong trình duyệt, AC-18 – npm test 81/81, Playwright 62/62 (lặp 2 lần 124/124) – commit kèm tệp này
 - 10/12/2026 – chặng 7 – Vibe Host không đặt được header: bản độc lập tự chặn nhúng khung (QĐ-36), hướng dẫn Vibe Host theo màn hình thật – npm test 83/83, Playwright 64/64 – commit kèm tệp này
+- 10/12/2026 – chặng 7 – nhánh `phat-hanh` cho Vibe Host triển khai từ GitHub, `npm run day-phat-hanh` (QĐ-37); mở PR giai-doan-2 → main – npm test 83/83 – commit kèm tệp này
