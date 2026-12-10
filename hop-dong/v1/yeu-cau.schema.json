@@ -99,7 +99,8 @@
      "enum": [
       "ChapNhan",
       "Bo",
-      "SuaNoiDung"
+      "SuaNoiDung",
+      "ApDung"
      ]
     },
     "noiDungMoi": {
@@ -196,6 +197,7 @@
     "loai": {
      "enum": [
       "BanSua",
+      "BanSach",
       "PhieuTrinh",
       "BangTongHop",
       "GoiThamDinh"

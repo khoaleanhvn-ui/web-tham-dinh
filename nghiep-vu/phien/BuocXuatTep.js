@@ -5,7 +5,7 @@ import { TrinhXuatXlsx } from '../../van-ban/TrinhXuatXlsx.js';
 import { TrinhZip } from '../../cong/TrinhZip.js';
 import { LoiUngDung } from '../../loi/LoiUngDung.js';
 
-/** Bước 7: bản dự thảo đã sửa (Track Changes + chú thích + trang theo dõi), phiếu trình, bảng tổng hợp. */
+/** Bước 7: bản sửa (Track Changes + chú thích + trang theo dõi), bản đã sửa sạch, phiếu trình, bảng tổng hợp. */
 export class BuocXuatTep extends BuocXuLy {
   get Ten() { return 'XuatTep'; }
 
@@ -20,7 +20,7 @@ export class BuocXuatTep extends BuocXuLy {
 
   /**
    * @param {import('./PhienRaSoat.js').PhienRaSoat} phien
-   * @param {'BanSua'|'PhieuTrinh'|'BangTongHop'|'GoiThamDinh'} loai
+   * @param {'BanSua'|'BanSach'|'PhieuTrinh'|'BangTongHop'|'GoiThamDinh'} loai
    * @param {{nhiPhanGoc:Uint8Array, cauHinh:object, ngayIso:string, homNay:Date}} nguCanh
    * @returns {Promise<{tenTep:string, kieuMime:string, duLieu:Uint8Array, baoCao?:object}>}
    */
@@ -37,6 +37,11 @@ export class BuocXuatTep extends BuocXuLy {
       phien.duLieu.baoCaoApDung = { soSua: baoCao.soSua, soChuThich: baoCao.soChuThich, loi: baoCao.loi, cacMaLoi: baoCao.cacMaLoi };
       return { tenTep: `${goc}_ban-sua.docx`, kieuMime: BuocXuatTep.DOCX, duLieu: nhiPhan, baoCao };
     };
+    // Bản sạch (QĐ-38): mọi chỗ sửa đã chấp nhận đã áp, không đánh dấu, không chú thích – để in, trình ký sau khi đọc lại
+    const TaoBanSach = async () => {
+      const { nhiPhan, baoCao } = await TrinhTaoBanSua.TaoBanSach(nguCanh.nhiPhanGoc, kq.sua_doi, { tacGia: ch.tac_gia_sua_doi || 'Trợ lý rà soát', ngay: nguCanh.ngayIso });
+      return { tenTep: `${goc}_da-sua.docx`, kieuMime: BuocXuatTep.DOCX, duLieu: nhiPhan, baoCao: { ...baoCao, banSach: true, soDeXuat: kq.de_xuat.length } };
+    };
     const TaoPhieu = async () => {
       const nhi = await TrinhTaoPhieuTrinh.Tao(kq, ch, { homNay: nguCanh.homNay, moTaViTri: phien.duLieu.moTaViTri, trangThaiBuoc: phien.LayDongTrangThaiBuoc() });
       return { tenTep: `Phieu-trinh-ra-soat_${goc}.docx`, kieuMime: BuocXuatTep.DOCX, duLieu: nhi };
@@ -49,11 +54,12 @@ export class BuocXuatTep extends BuocXuLy {
       throw new LoiUngDung('E_DAU_VAO', 'Cần chọn lại tệp dự thảo gốc để tạo bản sửa.', { canTepGoc: true });
     }
     if (loai === 'BanSua') return TaoBanSua();
+    if (loai === 'BanSach') return TaoBanSach();
     if (loai === 'PhieuTrinh') return TaoPhieu();
     if (loai === 'BangTongHop') return TaoBang();
     if (loai === 'GoiThamDinh') {
       const banSua = await TaoBanSua();
-      const cacTep = [banSua, await TaoPhieu()];
+      const cacTep = [banSua, await TaoBanSach(), await TaoPhieu()];
       if (kq.tong_hop_so_lieu) cacTep.push(await TaoBang());
       const zip = TrinhZip.TaoMoi();
       for (const t of cacTep) zip.file(t.tenTep, t.duLieu);

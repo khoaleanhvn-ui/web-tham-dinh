@@ -54,6 +54,29 @@ export class TrinhTaoBanSua {
   }
 
   /**
+   * Bản đã sửa sạch: áp các chỗ sửa đã chấp nhận rồi chấp nhận mọi thay đổi, bỏ tô vàng; không chú thích, không trang theo dõi.
+   * @param {Uint8Array} nhiPhanGoc
+   * @param {object[]} suaDoi
+   * @param {{tacGia:string, ngay:string}} tuyChon
+   * @returns {Promise<{nhiPhan:Uint8Array, baoCao:{soSua:number, soChuThich:number, loi:string[], cacMaLoi:object[], cacMaDaApDung:string[]}}>}
+   * @throws {LoiUngDung} E_XUAT_TEP
+   */
+  static async TaoBanSach(nhiPhanGoc, suaDoi, tuyChon) {
+    const { nhiPhan, baoCao } = await TrinhTaoBanSua.Tao(nhiPhanGoc, { sua_doi: suaDoi, de_xuat: [] }, { ...tuyChon, khongPhuLuc: true });
+    try {
+      const taiLieu = await TaiLieuDocx.Mo(nhiPhan);
+      for (const ins of NutXml.HauDue(taiLieu.LayThan(), 'ins')) {
+        for (const hl of NutXml.HauDue(ins, 'highlight')) if (hl.parentNode) hl.parentNode.removeChild(hl);
+      }
+      TrinhTaoBanSua.ChapNhanThayDoi(taiLieu);
+      return { nhiPhan: await taiLieu.XuatNhiPhan(), baoCao: { ...baoCao, soChuThich: 0 } };
+    } catch (loi) {
+      if (loi instanceof LoiUngDung) throw loi;
+      throw new LoiUngDung('E_XUAT_TEP', 'Chưa tạo được bản dự thảo đã sửa.', { loai: loi && loi.name ? loi.name : 'Loi' });
+    }
+  }
+
+  /**
    * Chấp nhận mọi thay đổi có theo dõi (dùng để kiểm tra: xoá w:del, mở w:ins).
    * @param {import('./TaiLieuDocx.js').TaiLieuDocx} taiLieu
    */
