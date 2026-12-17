@@ -55,7 +55,6 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 
 - [x] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host (10/12/2026, `trolyvanban.n1.tinhgon.xyz`).
 - [ ] Đổi nguồn Vibe Host sang GitHub, nhánh `phat-hanh` (QĐ-37, mục 2 hướng dẫn), rồi Triển khai lại (có QĐ-36; vá lỗ hổng hệ điều hành Vibe Host báo).
-- [ ] Duyệt PR `giai-doan-2` → `main` trên GitHub.
 - [x] Gắn `trolyvanban.id.vn` (đã chạy HTTPS, kiểm 17/12/2026).
 - [x] Triển khai lại Vibe Host: đang phát 5515bdc (kiểm 17/12/2026).
 - [ ] (Tuỳ chọn) Thêm bản ghi `www` (CNAME) và gắn `www.trolyvanban.id.vn` trên Vibe Host.
@@ -68,7 +67,7 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - [ ] Bấm **Triển khai lại** trên Vibe Host để bản độc lập có link mới.
 - [ ] (Tuỳ chọn) Nộp đơn “Sign in with ChatGPT” với OpenAI – xem `docs/ban-giao-du-an-claude.md` mục 6.
 - [ ] Thử bản claude.ai bằng 2 tài khoản (AC-06); chia sẻ bản claude.ai.
-- [ ] Duyệt bản cuối, đồng ý gộp `giai-doan-2` vào `main`.
+- [x] Duyệt bản cuối, đồng ý gộp `giai-doan-2` vào `main` (chủ dự án duyệt 17/12/2026; gộp tua nhanh).
 
 ## Nhật ký phiên
 
@@ -97,3 +96,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – QĐ-41 – đăng bản thử claude.ai (151 tệp, khai báo db/user/sample/downloads), điền link vào `index.html`, ca Playwright tự đặt meta – npm test 91/91, Playwright 70/70 – commit kèm tệp này
 - 17/12/2026 – chặng 7 – kiểm Vibe Host: tên miền chạy, bản đang phát c87567d (L-008); đóng gói 5515bdc, đẩy nhánh phat-hanh; luồng rà nhanh văn bản mẫu trên trang thật đạt, mọi yêu cầu cùng tên miền, không lỗi console – npm test 91/91
 - 17/12/2026 – chặng 7 – kiểm sau triển khai lại: trolyvanban.id.vn và địa chỉ tạm đều phát 5515bdc, `connect-src 'self'`, có dấu ban-phat-hanh, TroLyQuaApi.js 404; rà nhanh văn bản mẫu đạt, 151 yêu cầu cùng tên miền, không lỗi console – không đổi mã
+- 17/12/2026 – chủ dự án duyệt bản cuối; gộp tua nhanh `giai-doan-2` vào `main` – npm test 91/91, npm audit 0 lỗ hổng
