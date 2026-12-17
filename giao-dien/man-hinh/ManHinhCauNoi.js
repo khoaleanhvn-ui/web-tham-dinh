@@ -13,7 +13,6 @@ import { ThanhPhanTienDo } from '../thanh-phan/ThanhPhanTienDo.js';
 export class ManHinhCauNoi extends ManHinhCoSo {
   get TieuDe() { return 'Nhờ AI làm tiếp'; }
 
-  get ChiMayTinh() { return true; }
 
   static CAC_AI_THU_CONG = [['ChatGPT', 'https://chatgpt.com/'], ['Gemini', 'https://gemini.google.com/app'], ['Claude', 'https://claude.ai/new']];
 

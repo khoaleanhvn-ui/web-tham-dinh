@@ -55,7 +55,7 @@ export class ThanhPhanMucRaSoat {
       DungPhanTu.Tao('span', { lop: 'chu-nho' }, `· ${trangThai}`)),
     noiDung,
     phu.map((p) => DungPhanTu.Tao('p', { lop: 'muc-phu' }, p)),
-    muc.daApDung ? null : DungPhanTu.Tao('div', { lop: 'hang-nut chi-may-tinh' },
+    muc.daApDung ? null : DungPhanTu.Tao('div', { lop: 'hang-nut' },
       apDungDuoc ? DungPhanTu.Nut('Áp dụng vào văn bản', () => khiHanhDong('ApDung'), { lop: 'nut nut-nho nut-chinh', ariaLabel: `Áp dụng đề xuất ${muc.id} vào văn bản` }) : null,
       DungPhanTu.Nut(coChoDuyet ? 'Chấp nhận' : 'Đã chấp nhận', () => khiHanhDong('ChapNhan'), { lop: coChoDuyet && !apDungDuoc ? 'nut nut-nho nut-chinh' : 'nut nut-nho', tatDi: !coChoDuyet, ariaLabel: `Chấp nhận mục ${muc.id}` }),
       DungPhanTu.Nut(muc.trangThai === 'Bo' ? 'Đã bỏ' : 'Bỏ', () => khiHanhDong('Bo'), { lop: 'nut nut-nho', tatDi: muc.trangThai === 'Bo', ariaLabel: `Bỏ mục ${muc.id}` }),

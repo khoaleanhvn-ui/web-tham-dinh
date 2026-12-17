@@ -11,7 +11,6 @@ import { ThanhPhanThaTep } from '../thanh-phan/ThanhPhanThaTep.js';
 export class ManHinhMau extends ManHinhCoSo {
   get TieuDe() { return 'Thư viện mẫu'; }
 
-  get ChiMayTinh() { return true; }
 
   get MucDieuHuong() { return 'Mau'; }
 

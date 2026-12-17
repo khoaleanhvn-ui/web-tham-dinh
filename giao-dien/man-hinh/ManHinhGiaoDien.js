@@ -28,7 +28,6 @@ export class ManHinhGiaoDien extends ManHinhCoSo {
 
   get TieuDe() { return 'Tuỳ chỉnh giao diện'; }
 
-  get ChiMayTinh() { return true; }
 
   get LaQuanTri() { return Boolean(this.giaoDien.nguoiDung && this.giaoDien.nguoiDung.cheDoQuanTri); }
 

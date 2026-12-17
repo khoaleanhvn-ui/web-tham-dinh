@@ -9,7 +9,6 @@ import { ThanhPhanBang } from '../thanh-phan/ThanhPhanBang.js';
 export class ManHinhXemLaiNhan extends ManHinhCoSo {
   get TieuDe() { return 'Xem lại nhãn số liệu'; }
 
-  get ChiMayTinh() { return true; }
 
   static LOAI = [['dong_chay', 'Cộng dồn theo kỳ'], ['ton', 'Số tại thời điểm'], ['ty_le', 'Tỷ lệ (%)']];
 

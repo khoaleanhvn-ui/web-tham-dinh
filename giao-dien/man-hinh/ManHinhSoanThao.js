@@ -9,7 +9,6 @@ import { ThanhPhanThaTep } from '../thanh-phan/ThanhPhanThaTep.js';
 export class ManHinhSoanThao extends ManHinhCoSo {
   get TieuDe() { return 'Soạn từ mẫu'; }
 
-  get ChiMayTinh() { return true; }
 
   static GIOI_HAN_NGUON = 20;
 

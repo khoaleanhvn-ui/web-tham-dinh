@@ -1,5 +1,4 @@
 import { DungPhanTu } from './thanh-phan/DungPhanTu.js';
-import { ManHinhCoSo } from './man-hinh/ManHinhCoSo.js';
 import { ThanhPhanThongBao } from './thanh-phan/ThanhPhanThongBao.js';
 import { ThanhPhanHopThoai } from './thanh-phan/ThanhPhanHopThoai.js';
 import { ThanhPhanChanTrang } from './thanh-phan/ThanhPhanChanTrang.js';
@@ -189,8 +188,7 @@ export class GiaoDienChinh {
     this.manHienTai = man;
     this.tenManHienTai = ten;
     this.CapNhatDau();
-    if (man.ChiMayTinh) man.goc.classList.add('chi-may-tinh');
-    DungPhanTu.Thay(this.vungMan, man.ChiMayTinh ? ManHinhCoSo.LoiNhanDienThoai() : null, man.goc);
+    DungPhanTu.Thay(this.vungMan, man.goc);
     globalThis.document.title = man.TieuDe;
     await man.VeLai();
     if (this.manHienTai === man) {
