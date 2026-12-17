@@ -5,7 +5,6 @@ import { DungPhanTu } from '../thanh-phan/DungPhanTu.js';
 export class ManHinhCauHinh extends ManHinhCoSo {
   get TieuDe() { return 'Cấu hình đơn vị'; }
 
-  get ChiMayTinh() { return true; }
 
   async Ve() {
     const ch = await this.Goi(this.DichVu('dichVuCauHinh').LayCauHinh({}));

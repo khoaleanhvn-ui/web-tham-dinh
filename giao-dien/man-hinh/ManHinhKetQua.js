@@ -38,8 +38,8 @@ export class ManHinhKetQua extends ManHinhCoSo {
           DungPhanTu.Tao('h1', { lop: 'tieu-de' }, 'Kết quả rà soát'),
           DungPhanTu.Tao('p', { lop: 'chu-phu' }, `${tt.tenTep} · ${tt.cheDo === 'DayDu' ? 'Thẩm định đầy đủ' : 'Rà nhanh'} · ${kq.muc.length} mục, ${choDuyet} chờ duyệt`)),
         DungPhanTu.Tao('div', { lop: 'hang-nut' },
-          choAI ? DungPhanTu.Nut('Tiếp tục với AI', () => this.giaoDien.DiToi('CauNoi', { phienId: tt.phienId }), { lop: 'nut chi-may-tinh' }) : null,
-          DungPhanTu.Nut('Tổng hợp số liệu vào dự thảo', () => this.giaoDien.DiToi('TongHop', { phienId: tt.phienId }), { lop: 'nut chi-may-tinh' }),
+          choAI ? DungPhanTu.Nut('Tiếp tục với AI', () => this.giaoDien.DiToi('CauNoi', { phienId: tt.phienId }), { lop: 'nut' }) : null,
+          DungPhanTu.Nut('Tổng hợp số liệu vào dự thảo', () => this.giaoDien.DiToi('TongHop', { phienId: tt.phienId }), { lop: 'nut' }),
           DungPhanTu.Nut('Tải về', () => this.giaoDien.DiToi('TaiVe', { phienId: tt.phienId }), { lop: 'nut nut-nhan' }))),
       ThanhPhanDaiBuoc.Ve(kq.trangThaiBuoc),
       DungPhanTu.Tao('div', { lop: 'hai-cot' }, this.cotVanBan, this.cotMuc),
@@ -61,11 +61,11 @@ export class ManHinhKetQua extends ManHinhCoSo {
     const choAI = this.kq.muc.filter((m) => m.nguonGoc === 'AI' && m.trangThai === 'ChoDuyet').length;
     DungPhanTu.Thay(this.cotMuc,
       ThanhPhanBoLoc.Ve(this.kq.muc, this.boLoc, (bl) => { this.boLoc = bl; this.chiSoChon = 0; this.VeHaiCot(); }),
-      DungPhanTu.Tao('div', { lop: 'hang-nut chi-may-tinh' },
+      DungPhanTu.Tao('div', { lop: 'hang-nut' },
         choMay ? DungPhanTu.Nut(`Chấp nhận ${choMay} mục của máy đang chờ`, () => this.HangLoat({ nguonGoc: 'May', trangThai: 'ChoDuyet' }, 'ChapNhan'), { lop: 'nut nut-nho' }) : null,
         choAI ? DungPhanTu.Nut(`Chấp nhận ${choAI} mục của AI`, () => this.HangLoat({ nguonGoc: 'AI', trangThai: 'ChoDuyet' }, 'ChapNhan'), { lop: 'nut nut-nho' }) : null,
         ds.length ? DungPhanTu.Nut('Bỏ các mục đang lọc', () => this.HangLoat({ ...this.boLoc }, 'Bo'), { lop: 'nut nut-nho' }) : null),
-      DungPhanTu.Tao('p', { lop: 'ghi-chu-phim' }, 'Phím tắt: ', DungPhanTu.Tao('kbd', null, 'J'), ' mục sau · ', DungPhanTu.Tao('kbd', null, 'K'), ' mục trước · ',
+      DungPhanTu.Tao('p', { lop: 'ghi-chu-phim an-tren-dien-thoai' }, 'Phím tắt: ', DungPhanTu.Tao('kbd', null, 'J'), ' mục sau · ', DungPhanTu.Tao('kbd', null, 'K'), ' mục trước · ',
         DungPhanTu.Tao('kbd', null, 'A'), ' chấp nhận · ', DungPhanTu.Tao('kbd', null, 'B'), ' bỏ'),
       ds.length
         ? DungPhanTu.Tao('ul', { lop: 'ds-muc' }, ds.map((m, k) => ThanhPhanMucRaSoat.Ve(m, {
