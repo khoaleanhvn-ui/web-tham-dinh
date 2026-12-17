@@ -48,7 +48,7 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 
 ## Việc tiếp theo (Claude Code)
 
-1. Kiểm 17/12/2026: `https://trolyvanban.id.vn` chạy (HTTPS, http chuyển 308 sang https, IP 103.138.88.28), nhưng **đang là bản c87567d còn chế độ khoá API (L-008, mức Chặn)**. Nhánh `phat-hanh` đã có bản 5515bdc (QĐ-40, QĐ-41): người dùng bấm Triển khai lại. `www.trolyvanban.id.vn` chưa có bản ghi DNS.
+1. Kiểm 17/12/2026: `https://trolyvanban.id.vn` chạy (HTTPS, http chuyển 308 sang https, IP 103.138.88.28), bản 5515bdc (QĐ-40, QĐ-41; đã gỡ khoá API) – người dùng triển khai lại 17/12/2026, đã kiểm. `www.trolyvanban.id.vn` chưa có bản ghi DNS.
 2. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
 ## Việc chỉ người dùng làm được
@@ -57,7 +57,7 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - [ ] Đổi nguồn Vibe Host sang GitHub, nhánh `phat-hanh` (QĐ-37, mục 2 hướng dẫn), rồi Triển khai lại (có QĐ-36; vá lỗ hổng hệ điều hành Vibe Host báo).
 - [ ] Duyệt PR `giai-doan-2` → `main` trên GitHub.
 - [x] Gắn `trolyvanban.id.vn` (đã chạy HTTPS, kiểm 17/12/2026).
-- [ ] **Triển khai lại Vibe Host ngay** để thay bản c87567d (L-008) bằng 5515bdc.
+- [x] Triển khai lại Vibe Host: đang phát 5515bdc (kiểm 17/12/2026).
 - [ ] (Tuỳ chọn) Thêm bản ghi `www` (CNAME) và gắn `www.trolyvanban.id.vn` trên Vibe Host.
 - [ ] Gửi chi tiết “2 lỗ hổng trong 4 gói” ở tab Bảo mật của Vibe Host (nút “Chép lời nhắn cho AI”) để xem có phải JSZip.
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
@@ -96,3 +96,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – QĐ-40 – chủ dự án chỉ ra QĐ-39 sai yêu cầu (khoá API); gỡ hẳn, CSP về `'self'`, thẻ Tự động: Đăng nhập bằng Claude → bản claude.ai; L-008; tài liệu bàn giao `docs/ban-giao-du-an-claude.md` – npm test 91/91, Playwright 70/70 – commit kèm tệp này
 - 10/12/2026 – QĐ-41 – đăng bản thử claude.ai (151 tệp, khai báo db/user/sample/downloads), điền link vào `index.html`, ca Playwright tự đặt meta – npm test 91/91, Playwright 70/70 – commit kèm tệp này
 - 17/12/2026 – chặng 7 – kiểm Vibe Host: tên miền chạy, bản đang phát c87567d (L-008); đóng gói 5515bdc, đẩy nhánh phat-hanh; luồng rà nhanh văn bản mẫu trên trang thật đạt, mọi yêu cầu cùng tên miền, không lỗi console – npm test 91/91
+- 17/12/2026 – chặng 7 – kiểm sau triển khai lại: trolyvanban.id.vn và địa chỉ tạm đều phát 5515bdc, `connect-src 'self'`, có dấu ban-phat-hanh, TroLyQuaApi.js 404; rà nhanh văn bản mẫu đạt, 151 yêu cầu cùng tên miền, không lỗi console – không đổi mã
