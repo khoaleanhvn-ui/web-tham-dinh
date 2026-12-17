@@ -32,7 +32,10 @@ export class DichVuCauHinh extends DichVuCoSo {
 
   /** YeuCau {cauHinh} */
   LuuCauHinh(yeuCau) {
-    return this.BocPhanHoi('DichVuCauHinh.LuuCauHinh', yeuCau, async () => this.khoCauHinh.Luu(DichVuCauHinh.Loc(yeuCau.cauHinh)));
+    return this.BocPhanHoi('DichVuCauHinh.LuuCauHinh', yeuCau, async () => {
+      await this.KiemQuanTri('sửa được thông tin đơn vị dùng chung');
+      return this.khoCauHinh.Luu(DichVuCauHinh.Loc(yeuCau.cauHinh));
+    });
   }
 
   XuatCauHinh(yeuCau = {}) {
@@ -48,6 +51,7 @@ export class DichVuCauHinh extends DichVuCoSo {
       let ch;
       try { ch = JSON.parse(new TextDecoder('utf-8').decode(await DichVuRaSoat.DocTep(yeuCau.tep))); } catch { ch = null; }
       if (!ch || typeof ch !== 'object' || Array.isArray(ch)) throw new LoiUngDung('E_DAU_VAO', 'Tệp cấu hình không hợp lệ.');
+      await this.KiemQuanTri('nhập được thông tin đơn vị dùng chung');
       return this.khoCauHinh.Luu(DichVuCauHinh.Loc(ch));
     });
   }
@@ -66,9 +70,9 @@ export class DichVuCauHinh extends DichVuCoSo {
   }
 
   /** Chỉ người quản trị. */
-  async KiemQuanTri() {
+  async KiemQuanTri(viec = 'sửa được giao diện') {
     if (!(await this.boChua.Lay('nguoiDung').LaQuanTri())) {
-      throw new LoiUngDung('E_KHONG_CO_QUYEN', 'Chỉ người quản trị mới sửa được giao diện.');
+      throw new LoiUngDung('E_KHONG_CO_QUYEN', `Chỉ người quản trị mới ${viec}.`);
     }
   }
 
