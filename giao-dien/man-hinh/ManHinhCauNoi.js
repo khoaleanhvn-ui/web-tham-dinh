@@ -24,6 +24,8 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     this.the = 'TuDong';
     this.daXacNhan = false;
     this.daSaoChep = new Set();
+    /** Tên AI vừa bấm "Sao chép và mở" mà trình duyệt chặn sao chép: hiện liên kết mở tay. */
+    this.chuaMoDuoc = null;
     this.dangChay = false;
   }
 
@@ -270,7 +272,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     const tong = cacPhan.length;
     const nhan = tong > 1 ? ` phần ${phanCho.phan.so}/${tong}` : '';
     const daChep = this.daSaoChep.has(`${maGoi}-${phanCho.phan.so}`);
-    const oDan = DungPhanTu.Tao('textarea', { lop: 'o-chu', id: 'cn-dan', placeholder: 'Dán toàn bộ câu trả lời của AI vào đây…' });
+    const oDan = DungPhanTu.Tao('textarea', { lop: 'o-chu', id: 'cn-dan', placeholder: 'Dán câu trả lời của AI vào đây – một phần hay nhiều phần cùng lúc đều được…' });
     const Nhap = async () => {
       if (!oDan.value.trim()) { oDan.focus(); return; }
       const ph = await this.DichVu('dichVuTroLy').NhapKetQua({ ...this.DoiTuong, vanBanDan: oDan.value });
@@ -281,6 +283,16 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     };
     oDan.addEventListener('paste', () => setTimeout(Nhap, 0));
     const cacAI = [...ManHinhCauNoi.CAC_AI_THU_CONG];
+    const ChepVaMo = async (ten, diaChi) => {
+      const daChepDuoc = await this.giaoDien.SaoChep(phanCho.noiDung, `gói lệnh${nhan}`);
+      this.daSaoChep.add(`${maGoi}-${phanCho.phan.so}`);
+      // Chỉ mở trang chủ AI (địa chỉ cố định, không kèm dữ liệu – QĐ-43); chép không được thì để người dùng tự mở
+      if (daChepDuoc) window.open(diaChi, '_blank', 'noopener,noreferrer');
+      else this.chuaMoDuoc = ten;
+      this.VeLai();
+    };
+    const lienKetDuPhong = cacAI.filter(([ten]) => ten === this.chuaMoDuoc)
+      .map(([ten, diaChi]) => DungPhanTu.LienKetNgoai(`Mở ${ten}`, diaChi, { lop: 'nut nut-nho nut-ai', bieuTuong: 'AI' }));
     return [
       tong > 1 ? ThanhPhanTienDo.Ve(daNhan, tong, 'Phần đã nhận') : null,
       DungPhanTu.Tao('ol', { lop: 'ds-buoc' },
@@ -291,11 +303,15 @@ export class ManHinhCauNoi extends ManHinhCoSo {
             this.daSaoChep.add(`${maGoi}-${phanCho.phan.so}`);
             this.VeLai();
           }, { lop: daChep ? 'nut nut-da-chep' : 'nut nut-chinh', bieuTuong: daChep ? 'DaXong' : 'SaoChep' }))),
-        ManHinhCauNoi.Buoc(2, 'Dán vào AI của bạn và gửi', daChep ? 'DangLam' : 'Cho',
-          DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Mở cuộc trò chuyện mới (nên dùng chế độ tạm thời), dán gói và gửi. Đợi AI trả lời xong, kể cả phần tra cứu.'),
-          DungPhanTu.Tao('div', { lop: 'hang-nut' }, cacAI.map(([ten, diaChi]) => DungPhanTu.LienKetNgoai(`Mở ${ten}`, diaChi, { lop: 'nut nut-nho nut-ai', bieuTuong: 'AI' })))),
+        ManHinhCauNoi.Buoc(2, 'Dán vào AI của bạn và gửi', 'DangLam',
+          DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Bấm một nút: trang sao chép gói rồi mở AI ở thẻ mới. Mở cuộc trò chuyện mới (nên dùng chế độ tạm thời), bấm Ctrl+V để dán gói và gửi. Đợi AI trả lời xong, kể cả phần tra cứu.'),
+          DungPhanTu.Tao('div', { lop: 'hang-nut' },
+            cacAI.map(([ten, diaChi]) => DungPhanTu.Nut(`Sao chép và mở ${ten}`, () => ChepVaMo(ten, diaChi), { lop: 'nut nut-nho nut-ai', bieuTuong: 'MoNgoai' })),
+            lienKetDuPhong)),
         ManHinhCauNoi.Buoc(3, 'Dán câu trả lời của AI', daChep ? 'DangLam' : 'Cho',
-          DungPhanTu.Tao('label', { htmlFor: 'cn-dan', lop: 'chu-phu' }, 'Dán vào ô dưới – trang tự nhận ngay khi dán.'),
+          DungPhanTu.Tao('label', { htmlFor: 'cn-dan', lop: 'chu-phu' }, tong > 1
+            ? 'Dán vào ô dưới – trang tự nhận ngay khi dán. Có thể gom câu trả lời của nhiều phần rồi dán một lần.'
+            : 'Dán vào ô dưới – trang tự nhận ngay khi dán.'),
           oDan,
           DungPhanTu.Tao('div', { lop: 'hang-nut' }, DungPhanTu.Nut('Nhận kết quả', Nhap, { lop: 'nut nut-nhan', bieuTuong: 'Nhan' })))),
     ];
@@ -389,9 +405,14 @@ export class ManHinhCauNoi extends ManHinhCoSo {
       ? (r.coBangSoLieu ? 'Đã nhận bảng số liệu của AI.' : 'Câu trả lời chưa có bảng số liệu.')
       : `${r.laBoSung ? 'Đã nhận phần bổ sung' : 'Đã nhận'}: ${cau.length ? cau.join(', ') : 'không có mục mới'}${r.soMucChuyenDeXuat ? `; ${r.soMucChuyenDeXuat} chỗ sửa không khớp văn bản đã chuyển thành đề xuất` : ''}.`;
     if (r.coDuThao !== undefined) chinh = r.coDuThao ? `Đã nhận dự thảo của AI (${r.soDoanDuThao} đoạn).` : 'Câu trả lời chưa có dự thảo.';
+    if (Array.isArray(r.cacPhan) && r.cacPhan.length > 1) chinh = `${r.cacPhan.length} phần (${r.cacPhan.join(', ')}) · ${chinh}`;
     return DungPhanTu.Tao('div', { lop: ['hop', r.canhBao.length ? 'hop-canh-bao' : 'hop-tot'], role: 'status' },
       DungPhanTu.Tao('strong', null, `✓ ${chinh}`),
-      r.canhBao.length ? DungPhanTu.Tao('ul', { lop: 'ds-gach' }, r.canhBao.slice(0, 8).map((c) => DungPhanTu.Tao('li', null, c))) : null);
+      r.canhBao.length ? DungPhanTu.Tao('ul', { lop: 'ds-gach' }, r.canhBao.slice(0, 8).map((c) => DungPhanTu.Tao('li', null, c))) : null,
+      (r.cacPhanLoi || []).some((l) => l.cauNhacSua)
+        ? DungPhanTu.Tao('div', { lop: 'hang-nut' }, r.cacPhanLoi.filter((l) => l.cauNhacSua).slice(0, 5).map((l) => DungPhanTu.Nut(
+          `Sao chép câu nhắc sửa${l.phan ? ` phần ${l.phan}` : ''}`, () => this.giaoDien.SaoChep(l.cauNhacSua, 'câu nhắc sửa'), { lop: 'nut nut-nho' })))
+        : null);
   }
 
   VeLoiNhap(loi) {
