@@ -16,6 +16,7 @@ export class TrinhDocTep {
 
   /**
    * Đọc tệp đi kèm trang (cùng nguồn), vd. văn bản thử. Node: đọc từ đĩa.
+   * Máy chủ không phục vụ đuôi tệp (vd. `.docx` trên claude.ai) thì đọc bản `<tệp>.json` {base64} cạnh đó (QĐ-44).
    * @param {URL} diaChi
    * @returns {Promise<Uint8Array>}
    */
@@ -24,9 +25,23 @@ export class TrinhDocTep {
       const { readFile } = await import('node:fs/promises');
       return new Uint8Array(await readFile(diaChi));
     }
-    const phanHoi = await fetch(diaChi);
-    if (!phanHoi.ok) throw new LoiUngDung('E_DAU_VAO', 'Không mở được văn bản thử.');
-    return new Uint8Array(await phanHoi.arrayBuffer());
+    const phanHoi = await fetch(diaChi).catch(() => null);
+    if (phanHoi && phanHoi.ok) return new Uint8Array(await phanHoi.arrayBuffer());
+    const banJson = await fetch(new URL(`${diaChi.pathname.split('/').pop()}.json`, diaChi)).catch(() => null);
+    if (!banJson || !banJson.ok) throw new LoiUngDung('E_DAU_VAO', 'Không mở được văn bản thử.');
+    return TrinhDocTep.GiaiMaBase64((await banJson.json()).base64);
+  }
+
+  /**
+   * @param {string} chuoi base64
+   * @returns {Uint8Array}
+   */
+  static GiaiMaBase64(chuoi) {
+    if (typeof chuoi !== 'string') throw new LoiUngDung('E_DAU_VAO', 'Không mở được văn bản thử.');
+    const nhiPhan = atob(chuoi);
+    const ra = new Uint8Array(nhiPhan.length);
+    for (let i = 0; i < nhiPhan.length; i += 1) ra[i] = nhiPhan.charCodeAt(i);
+    return ra;
   }
 
   /**

@@ -64,3 +64,25 @@ test('trang sản phẩm: bản độc lập từ chối chạy khi bị nhúng 
   await expect(trang.frameLocator('iframe').getByRole('button', { name: 'Chọn tệp từ máy' })).toBeVisible({ timeout: 15000 });
   await nguCanh.close();
 });
+
+test('[QĐ-44] bản claude.ai: máy chủ không phục vụ .docx, .woff2 → “Thử với văn bản mẫu” vẫn mở (bản .json); phông trỏ tài sản /_blob', async ({ browser }) => {
+  const nguCanh = await browser.newContext();
+  const yeuCauNgoai = [];
+  await nguCanh.route('**/*', (tuyen) => {
+    const url = tuyen.request().url();
+    if (LaNgoai(url)) { yeuCauNgoai.push(url); return tuyen.abort(); }
+    // Giả máy chủ artifact: không phục vụ .docx, .woff2 như tệp trang
+    if (/\.(docx|woff2)$/u.test(new URL(url).pathname) || new URL(url).pathname.startsWith('/_blob/')) return tuyen.fulfill({ status: 404, body: '' });
+    return tuyen.continue();
+  });
+  const trang = await nguCanh.newPage();
+  await trang.goto('http://127.0.0.1:4182/claude-ai/');
+  const css = await (await trang.request.get('http://127.0.0.1:4182/claude-ai/thu-vien-ngoai/phong-chu/phong-chu.css')).text();
+  expect(css.match(/url\('\/_blob\/[0-9a-f]+'\)/gu)).toHaveLength(10);
+  expect(css).not.toContain("url('./");
+  await trang.getByRole('button', { name: 'Thử với văn bản mẫu' }).click();
+  await expect(trang.locator('h1')).toHaveText('Đã nhận dự thảo');
+  await expect(trang.locator('main')).toContainText('To-trinh-thu.docx');
+  expect(yeuCauNgoai).toEqual([]);
+  await nguCanh.close();
+});

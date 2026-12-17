@@ -112,6 +112,32 @@ export class DongGoiPhatHanh {
     writeFileSync(tepZip, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 9 } }));
   }
 
+  /**
+   * Bản claude.ai (QĐ-44): máy chủ artifact không phục vụ `.woff2`, `.docx` như tệp trang.
+   * (1) Phông đã tải lên làm tài sản artifact (`cong-cu/tai-san-claude-ai.json`): đổi `url('./X.woff2')` trong
+   * `phong-chu.css` sang địa chỉ `/_blob/…` cùng nguồn; mã băm tệp phông phải trùng lúc tải lên.
+   * (2) Văn bản thử: thêm `to-trinh-thu.docx.json` {tenTep, base64} để `TrinhDocTep.DocTuDiaChi` đọc thay.
+   * @returns {string[]} tệp đã thêm
+   */
+  static GanTaiSanClaudeAi(thuMuc) {
+    const taiSan = JSON.parse(readFileSync(join(GOC, 'cong-cu', 'tai-san-claude-ai.json'), 'utf8'));
+    const tepCss = join(thuMuc, 'thu-vien-ngoai', 'phong-chu', 'phong-chu.css');
+    let css = readFileSync(tepCss, 'utf8');
+    for (const [ten, { diaChi, sha256 }] of Object.entries(taiSan.phongChu)) {
+      const bam = createHash('sha256').update(readFileSync(join(GOC, 'thu-vien-ngoai', 'phong-chu', ten))).digest('hex');
+      if (bam !== sha256) throw new Error(`Phông ${ten} khác bản đã tải lên artifact – tải lại tài sản, cập nhật tai-san-claude-ai.json`);
+      if (!/^\/_blob\/[0-9a-f]+$/u.test(diaChi)) throw new Error(`Địa chỉ tài sản không hợp lệ: ${diaChi}`);
+      const cu = `url('./${ten}')`;
+      if (!css.includes(cu)) throw new Error(`phong-chu.css không có ${cu}`);
+      css = css.split(cu).join(`url('${diaChi}')`);
+    }
+    if (/url\('\.\//u.test(css)) throw new Error('phong-chu.css còn phông chưa có tài sản artifact');
+    writeFileSync(tepCss, css);
+    const tepMau = 'du-lieu/van-ban-thu/to-trinh-thu.docx';
+    writeFileSync(join(thuMuc, `${tepMau}.json`), `${JSON.stringify({ tenTep: 'to-trinh-thu.docx', base64: readFileSync(join(GOC, tepMau)).toString('base64') })}\n`);
+    return [`${tepMau}.json`];
+  }
+
   static async Chay() {
     const goi = JSON.parse(readFileSync(join(GOC, 'package.json'), 'utf8'));
     const phatHanh = join(GOC, 'phat-hanh');
@@ -131,6 +157,7 @@ export class DongGoiPhatHanh {
 
     const claudeAi = join(phatHanh, 'claude-ai');
     const tepClaude = DongGoiPhatHanh.Chep(claudeAi);
+    tepClaude.push(...DongGoiPhatHanh.GanTaiSanClaudeAi(claudeAi));
     writeFileSync(join(claudeAi, 'phien-ban.json'), `${JSON.stringify({ ...thongTin, banPhatHanh: 'claude-ai' }, null, 1)}\n`);
     DongGoiPhatHanh.GhiTongKiem(claudeAi, [...tepClaude, 'phien-ban.json']);
 

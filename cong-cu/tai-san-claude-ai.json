@@ -1,0 +1,15 @@
+{
+ "ghiChu": "QĐ-44: phông chữ đã tải lên làm tài sản của artifact bản claude.ai (96b6bb0d-9bd6-41d5-9c0c-03b94e04a9ae) ngày 17/12/2026. DongGoiPhatHanh đổi url trong phong-chu.css của bản claude.ai sang các địa chỉ này. Đổi tệp phông thì tải lại tài sản và sửa tệp này.",
+ "phongChu": {
+  "BeVietnamPro-400-latin.woff2": { "diaChi": "/_blob/2f152a32214bfba509f177611f1d218c", "sha256": "03d1b589cff172e1a670b3573e731d3380bc326f80cf83b0d3504e3188e2e074" },
+  "BeVietnamPro-400-vietnamese.woff2": { "diaChi": "/_blob/e1d0e6e290dc196576e08f459c0683e0", "sha256": "dc085e2fba3414e5c5bf1e6172f921a9f81c5859946a4ed3d63c1e470d96a9e2" },
+  "BeVietnamPro-600-latin.woff2": { "diaChi": "/_blob/fb3a110d03e6425d9e669c6b9cd7c4ae", "sha256": "9503dec2a7c532c8331e9600bcafea287a4fd208573b8668d85ab8d8de1863c7" },
+  "BeVietnamPro-600-vietnamese.woff2": { "diaChi": "/_blob/5f09733ac4120676d8b16155275c04bf", "sha256": "97658c6f9a384f29a3005c3d96e2a0d1c810192cf68979071c290f5a377a9f99" },
+  "BeVietnamPro-700-latin.woff2": { "diaChi": "/_blob/1936dd94496a5e4b537ec357e361bccf", "sha256": "a193dd87699bd2e18ddf72dc271493ea82a23dad9f5c334d9f2a257b1e05fc30" },
+  "BeVietnamPro-700-vietnamese.woff2": { "diaChi": "/_blob/772bf43a7e6721a306e212faa5a1400f", "sha256": "4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6" },
+  "Tinos-400-latin.woff2": { "diaChi": "/_blob/8f81436984e40c7a2c0667a5331aebff", "sha256": "18505b57c8a016326da164a1e9a14e8d1c5081ae78e9fe7b57bb66a330ea4ef9" },
+  "Tinos-400-vietnamese.woff2": { "diaChi": "/_blob/fa617bed90beae3bb155d641fda0b70e", "sha256": "1a9f67bba0444f527d6d457e8384f0cfe993c2537c20cecd628c32cc2d77ab9e" },
+  "Tinos-700-latin.woff2": { "diaChi": "/_blob/9491fb9fec794f2ac4653f5b606d7971", "sha256": "4132bff0c1156d037289c3372cab59f16e4b0967b71d6cd219ce67619d02de73" },
+  "Tinos-700-vietnamese.woff2": { "diaChi": "/_blob/81986fd4e87c6b8528629371ec468f5b", "sha256": "a9204f5c97e8a95676b729bc0dc2b925acc71e3152c2b9df33dab27dbaff112c" }
+ }
+}
