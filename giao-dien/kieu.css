@@ -279,3 +279,75 @@ details.hop ol { margin: 8px 0 0; }
 }
 .tien-do-xu-ly { margin-bottom: 18px; }
 .tien-do-xu-ly .tien-do > span { background: var(--mauChacChan); }
+
+/* QĐ-42: biểu tượng và hiệu ứng cho nút, thẻ việc, khay, liên kết đầu trang */
+@keyframes nay { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes nhip-do { 0%, 100% { box-shadow: 0 0 0 0 rgba(179, 18, 43, 0.35); } 50% { box-shadow: 0 0 0 7px rgba(179, 18, 43, 0); } }
+.bieu-tuong { width: 1.2em; height: 1.2em; flex: none; transition: transform 0.18s ease-out; }
+.nut-nho .bieu-tuong { width: 1.1em; height: 1.1em; }
+.nut { position: relative; transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.12s; }
+.nut:not(:disabled):not([aria-disabled="true"]):hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgba(27, 31, 29, 0.12); }
+.nut:not(:disabled):not([aria-disabled="true"]):active { transform: translateY(1px); box-shadow: none; }
+.nut-chinh:not(:disabled):hover { box-shadow: 0 4px 12px rgba(27, 31, 29, 0.25); }
+.nut-nhan:not(:disabled):hover { box-shadow: 0 4px 14px rgba(179, 18, 43, 0.3); }
+.nut-chinh, .nut-nhan { overflow: hidden; }
+.nut-chinh::after, .nut-nhan::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+}
+.nut-chinh:not(:disabled):hover::after, .nut-nhan:not(:disabled):hover::after { transform: translateX(120%); transition: transform 0.6s ease-out; }
+.nut:hover .bt-Gui, .nut:hover .bt-MuiTen { transform: translateX(3px); }
+.nut:hover .bt-TaiXuong { transform: translateY(2px); }
+.nut:hover .bt-TaiLen { transform: translateY(-2px); }
+.nut:hover .bt-mo-ngoai { transform: translate(2px, -2px); }
+.nut:hover .bt-AI { transform: rotate(14deg) scale(1.08); }
+.nut:hover .bt-SaoChep, .nut:hover .bt-Chay, .nut:hover .bt-Nhan, .nut:hover .bt-DangNhap { transform: scale(1.1); }
+.nut:hover .bt-LamLai { transform: rotate(-90deg); }
+.bt-mo-ngoai { width: 0.95em; height: 0.95em; opacity: 0.7; }
+.nut-da-chep { border-color: var(--mauChacChan); color: var(--mauChacChan); background: var(--mauNenChacChan); }
+.nut-da-chep:hover { border-color: var(--mauChacChan); color: var(--mauChacChan); }
+.nut-da-chep .bt-DaXong { animation: dau-xong 0.45s ease-out; }
+.cong-tac button { transition: background-color 0.18s, color 0.18s; }
+.cong-tac button[aria-pressed="false"]:hover { background: var(--mauNenXam); }
+
+.lien-ket { display: inline-flex; align-items: center; gap: 6px; }
+.lien-ket .bieu-tuong { width: 1.05em; height: 1.05em; color: var(--mauChuPhu); transition: color 0.15s, transform 0.18s; }
+.lien-ket:hover .bieu-tuong, .lien-ket[aria-current="page"] .bieu-tuong { color: var(--mauNhan); }
+.lien-ket:hover .bieu-tuong { transform: translateY(-1px); }
+
+.the-viec { flex-direction: row; align-items: flex-start; gap: 14px; transition: border-color 0.15s, box-shadow 0.2s, transform 0.15s; }
+.the-viec-chu { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.the-viec .the-viec-hinh {
+  flex: none; width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mauNenXam); color: var(--mauChu); transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.the-viec-hinh .bieu-tuong { width: 24px; height: 24px; }
+.the-viec:not(:disabled):hover { border-color: var(--mauChu); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(27, 31, 29, 0.08); }
+.the-viec:not(:disabled):hover .the-viec-hinh { transform: rotate(-6deg); }
+.the-viec[aria-pressed="true"] .the-viec-hinh { background: var(--mauNhan); color: #fff; }
+.the-viec[aria-pressed="true"]:hover { border-color: var(--mauNhan); box-shadow: 0 2px 0 var(--mauNhan), 0 6px 16px rgba(179, 18, 43, 0.12); }
+
+.khay { transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
+.khay:hover { border-color: var(--mauChu); }
+.khay-hinh {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--mauVienNhat); box-shadow: 0 4px 14px rgba(27, 31, 29, 0.06); transition: transform 0.2s;
+}
+.khay-hinh .so-lon { font-size: 44px; line-height: 1; }
+.khay-hinh .khay-mui-ten {
+  position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; padding: 6px; border-radius: 50%;
+  background: var(--mauChu); color: #fff; box-shadow: 0 0 0 3px var(--mauNenNhat);
+}
+.khay:hover .khay-mui-ten { animation: nay 0.9s ease-in-out infinite; }
+.khay.dang-keo { box-shadow: inset 0 0 0 4px rgba(255, 228, 92, 0.55); }
+.khay.dang-keo .khay-hinh { transform: scale(1.06); }
+.khay.dang-keo .khay-mui-ten { animation: nay 0.6s ease-in-out infinite; background: var(--mauNhan); }
+
+.buoc-DangLam .buoc-so { animation: nhip-do 1.8s ease-in-out infinite; }
+.hop[role="status"], .hop[role="alert"] { animation: hien-ra 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nut:hover, .nut:active, .the-viec:hover, .nut:hover .bieu-tuong, .the-viec:hover .the-viec-hinh, .lien-ket:hover .bieu-tuong, .khay.dang-keo .khay-hinh { transform: none !important; }
+  .nut-chinh::after, .nut-nhan::after { display: none; }
+  .khay-mui-ten, .buoc-DangLam .buoc-so, .nut-da-chep .bt-DaXong, .hop[role="status"], .hop[role="alert"] { animation: none !important; }
+}

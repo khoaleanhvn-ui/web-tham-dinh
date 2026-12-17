@@ -171,7 +171,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     const truc = this.dsTroLy.find((t) => t.cheDo === 'TrucTiep');
     if (!truc) return this.VeDangNhapClaude();
     const nutGui = DungPhanTu.Nut('Gửi cho Claude và nhận kết quả', () => this.GuiTuDong(truc), {
-      lop: 'nut nut-nhan nut-lon', dataCanXacNhan: '1', tatDi: !this.CoTheGui,
+      lop: 'nut nut-nhan nut-lon', bieuTuong: 'AI', dataCanXacNhan: '1', tatDi: !this.CoTheGui,
     });
     const soPhan = cacPhan.length ? cacPhan.filter((g) => g.trangThai === 'Cho').length : null;
     return DungPhanTu.Tao('ol', { lop: 'ds-buoc' },
@@ -192,7 +192,7 @@ export class ManHinhCauNoi extends ManHinhCoSo {
         DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Gửi tự động dùng chính tài khoản Claude của bạn, nên công cụ chạy bên trong claude.ai. Trang này không hỏi mật khẩu hay khoá nào.'),
         lienKet
           ? DungPhanTu.Tao('div', { lop: 'hang-nut' },
-            DungPhanTu.Tao('a', { lop: 'nut nut-nhan nut-lon', href: lienKet, target: '_blank', rel: 'noopener noreferrer' }, 'Đăng nhập bằng Claude ↗'))
+            DungPhanTu.LienKetNgoai('Đăng nhập bằng Claude', lienKet, { lop: 'nut nut-nhan nut-lon', bieuTuong: 'DangNhap' }))
           : DungPhanTu.Tao('p', { lop: 'hop hop-canh-bao', role: 'note' }, 'Bản trên claude.ai chưa được chủ trang đăng. Trong lúc chờ, dùng thẻ Thủ công.')),
       ManHinhCauNoi.Buoc(2, 'Thả lại dự thảo trên claude.ai, bấm gửi', 'Cho',
         DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Dữ liệu trên trang này không tự chuyển sang claude.ai: thả lại tệp dự thảo ở đó. Trang trên claude.ai tự gửi cho Claude và nhận kết quả, có thanh tiến độ.')),
@@ -290,14 +290,14 @@ export class ManHinhCauNoi extends ManHinhCoSo {
             await this.giaoDien.SaoChep(phanCho.noiDung, `gói lệnh${nhan}`);
             this.daSaoChep.add(`${maGoi}-${phanCho.phan.so}`);
             this.VeLai();
-          }, { lop: daChep ? 'nut' : 'nut nut-chinh' }))),
+          }, { lop: daChep ? 'nut nut-da-chep' : 'nut nut-chinh', bieuTuong: daChep ? 'DaXong' : 'SaoChep' }))),
         ManHinhCauNoi.Buoc(2, 'Dán vào AI của bạn và gửi', daChep ? 'DangLam' : 'Cho',
           DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Mở cuộc trò chuyện mới (nên dùng chế độ tạm thời), dán gói và gửi. Đợi AI trả lời xong, kể cả phần tra cứu.'),
-          DungPhanTu.Tao('div', { lop: 'hang-nut' }, cacAI.map(([ten, diaChi]) => DungPhanTu.Tao('a', { lop: 'nut nut-nho', href: diaChi, target: '_blank', rel: 'noopener noreferrer' }, `Mở ${ten} ↗`)))),
+          DungPhanTu.Tao('div', { lop: 'hang-nut' }, cacAI.map(([ten, diaChi]) => DungPhanTu.LienKetNgoai(`Mở ${ten}`, diaChi, { lop: 'nut nut-nho nut-ai', bieuTuong: 'AI' })))),
         ManHinhCauNoi.Buoc(3, 'Dán câu trả lời của AI', daChep ? 'DangLam' : 'Cho',
           DungPhanTu.Tao('label', { htmlFor: 'cn-dan', lop: 'chu-phu' }, 'Dán vào ô dưới – trang tự nhận ngay khi dán.'),
           oDan,
-          DungPhanTu.Tao('div', { lop: 'hang-nut' }, DungPhanTu.Nut('Nhận kết quả', Nhap, { lop: 'nut nut-nhan' })))),
+          DungPhanTu.Tao('div', { lop: 'hang-nut' }, DungPhanTu.Nut('Nhận kết quả', Nhap, { lop: 'nut nut-nhan', bieuTuong: 'Nhan' })))),
     ];
   }
 
