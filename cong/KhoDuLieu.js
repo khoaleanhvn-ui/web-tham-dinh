@@ -1,6 +1,6 @@
 /**
  * Kho dữ liệu trừu tượng (thiết kế mục 7). Dữ liệu chia theo "kho" (bộ sưu tập):
- * `phien`, `banGoc`, `phienTongHop`, `cauHinh`, `troLy`, `thuVien`, `mau`.
+ * `phien`, `banGoc`, `phienTongHop`, `cauHinh`, `troLy`, `thuVien`, `mau`, `giaoDien` (QĐ-46).
  */
 export class KhoDuLieu {
   /** @param {string} kho @param {string} khoa @returns {Promise<object|null>} */
