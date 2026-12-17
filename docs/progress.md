@@ -48,7 +48,7 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 
 ## Việc tiếp theo (Claude Code)
 
-1. Đã đưa lên Vibe Host 10/12/2026: `https://trolyvanban.n1.tinhgon.xyz` (bản 88a68b0, có L-001…L-005). Vibe Host không đặt được header (QĐ-36): bản độc lập tự chặn nhúng khung. Người dùng triển khai lại bằng gói mới có QĐ-36, rồi gắn tên miền.
+1. Kiểm 17/12/2026: `https://trolyvanban.id.vn` chạy (HTTPS, http chuyển 308 sang https, IP 103.138.88.28), nhưng **đang là bản c87567d còn chế độ khoá API (L-008, mức Chặn)**. Nhánh `phat-hanh` đã có bản 5515bdc (QĐ-40, QĐ-41): người dùng bấm Triển khai lại. `www.trolyvanban.id.vn` chưa có bản ghi DNS.
 2. `nghiep-vu/mo-hinh/` chưa tạo (QĐ-31: mô hình là đối tượng thường).
 
 ## Việc chỉ người dùng làm được
@@ -56,7 +56,9 @@ Chủ dự án quyết định ngày 09/12/2026: bỏ phiếu thử 1A và các 
 - [x] Đưa `phat-hanh/trolyvanban-doc-lap.zip` lên Vibe Host (10/12/2026, `trolyvanban.n1.tinhgon.xyz`).
 - [ ] Đổi nguồn Vibe Host sang GitHub, nhánh `phat-hanh` (QĐ-37, mục 2 hướng dẫn), rồi Triển khai lại (có QĐ-36; vá lỗ hổng hệ điều hành Vibe Host báo).
 - [ ] Duyệt PR `giai-doan-2` → `main` trên GitHub.
-- [ ] Gắn `trolyvanban.id.vn` (tab Cấu hình → Tên miền), kiểm theo mục 4, 5 của `docs/huong-dan-vibe-host.md`.
+- [x] Gắn `trolyvanban.id.vn` (đã chạy HTTPS, kiểm 17/12/2026).
+- [ ] **Triển khai lại Vibe Host ngay** để thay bản c87567d (L-008) bằng 5515bdc.
+- [ ] (Tuỳ chọn) Thêm bản ghi `www` (CNAME) và gắn `www.trolyvanban.id.vn` trên Vibe Host.
 - [ ] Gửi chi tiết “2 lỗ hổng trong 4 gói” ở tab Bảo mật của Vibe Host (nút “Chép lời nhắn cho AI”) để xem có phải JSZip.
 - [ ] Thử lại L-001 (Xem lại nhãn → chọn chỉ tiêu, bấm “Gán” nhiều lần) trên bản Vibe Host.
 - [ ] Thêm văn bản pháp luật, mẫu dùng chung vào `kho-tinh/` theo QĐ-34 (mục 4) nếu muốn mọi máy cùng thấy.
@@ -93,3 +95,4 @@ Mẫu: `- dd/mm/yyyy – <lệnh/chặng> – <module> – <kết quả> – com
 - 10/12/2026 – QĐ-39 – thẻ Tự động (khoá API riêng, 3 nhà cung cấp), thẻ Thủ công, hoạt cảnh tiến độ; L-006, L-007 – npm test 90/90, Playwright 70/70 – commit kèm tệp này
 - 10/12/2026 – QĐ-40 – chủ dự án chỉ ra QĐ-39 sai yêu cầu (khoá API); gỡ hẳn, CSP về `'self'`, thẻ Tự động: Đăng nhập bằng Claude → bản claude.ai; L-008; tài liệu bàn giao `docs/ban-giao-du-an-claude.md` – npm test 91/91, Playwright 70/70 – commit kèm tệp này
 - 10/12/2026 – QĐ-41 – đăng bản thử claude.ai (151 tệp, khai báo db/user/sample/downloads), điền link vào `index.html`, ca Playwright tự đặt meta – npm test 91/91, Playwright 70/70 – commit kèm tệp này
+- 17/12/2026 – chặng 7 – kiểm Vibe Host: tên miền chạy, bản đang phát c87567d (L-008); đóng gói 5515bdc, đẩy nhánh phat-hanh; luồng rà nhanh văn bản mẫu trên trang thật đạt, mọi yêu cầu cùng tên miền, không lỗi console – npm test 91/91
