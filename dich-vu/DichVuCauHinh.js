@@ -60,6 +60,11 @@ export class DichVuCauHinh extends DichVuCoSo {
     });
   }
 
+  /** Kiểm tương phản bảng màu (đồng bộ, dùng cho xem trước ở màn Giao diện). */
+  static KiemTuongPhan(mau) {
+    return KhoGiaoDien.KiemTuongPhan(mau);
+  }
+
   /** Chỉ người quản trị. */
   async KiemQuanTri() {
     if (!(await this.boChua.Lay('nguoiDung').LaQuanTri())) {

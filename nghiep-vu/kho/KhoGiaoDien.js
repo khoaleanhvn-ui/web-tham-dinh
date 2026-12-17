@@ -30,6 +30,9 @@ export class KhoGiaoDien {
   /** Ngưỡng tương phản chữ thường (thiết kế 4.3). */
   static TUONG_PHAN_TOI_THIEU = 4.5;
 
+  /** Màu chữ phụ cố định (`--mauChuPhu`), phải đọc được trên nền trang. */
+  static MAU_CHU_PHU = '#5d625f';
+
   static MAU_MAC_DINH = Object.freeze({ nhan: '#b3122b', dauTrang: '#1f2a44', nen: '#f6f2e9', chu: '#1b1f1d' });
 
   /** @returns {object} giao diện mặc định (không có chữ riêng) */
@@ -126,6 +129,7 @@ export class KhoGiaoDien {
     return [
       ['Chữ trên nền trang', T(mau.chu, mau.nen)],
       ['Chữ trên thẻ trắng', T(mau.chu, '#ffffff')],
+      ['Chữ phụ (xám) trên nền trang', T(KhoGiaoDien.MAU_CHU_PHU, mau.nen)],
       ['Chữ trắng trên nút màu nhấn', T('#ffffff', mau.nhan)],
       ['Chữ trắng trên dải đầu trang', T('#ffffff', mau.dauTrang)],
       ['Chữ màu nhấn trên thẻ trắng', T(mau.nhan, '#ffffff')],

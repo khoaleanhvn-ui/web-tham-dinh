@@ -86,3 +86,45 @@ test('[QĐ-44] bản claude.ai: máy chủ không phục vụ .docx, .woff2 → 
   expect(yeuCauNgoai).toEqual([]);
   await nguCanh.close();
 });
+
+test('[QĐ-45/46] trang chủ không còn dải 7 bước; quản trị đổi tên, màu, lưu – nạp lại vẫn giữ; về mặc định', async ({ page: trang }) => {
+  const loiConsole = [];
+  // Trình duyệt tự tìm /favicon.ico (ngoài trang) – không tính.
+  trang.on('console', (tn) => { if (tn.type() === 'error' && !/favicon\.ico$/u.test(tn.location().url)) loiConsole.push(`${tn.text()} ${tn.location().url}`); });
+  trang.on('pageerror', (loi) => loiConsole.push(loi.message));
+  trang.on('response', (ph) => { if (ph.status() >= 400) loiConsole.push(`${ph.status()} ${ph.url()}`); });
+  await trang.goto(GOC);
+  await expect(trang.getByRole('list', { name: 'Quy trình' }).getByRole('listitem')).toHaveCount(4);
+  await expect(trang.getByText('Phiếu xử lý · 7 bước')).toHaveCount(0);
+
+  await trang.getByRole('button', { name: 'Cấu hình' }).click();
+  await trang.getByRole('button', { name: 'Tuỳ chỉnh giao diện' }).click();
+  await expect(trang.locator('h1')).toHaveText('Tuỳ chỉnh giao diện');
+  // Màu thiếu tương phản: báo chưa đạt, không lưu được.
+  await trang.getByLabel('Màu nhấn (nút chính, điểm nhấn) – mã hex').fill('#ffd84d');
+  await expect(trang.locator('.tp-khong').first()).toBeVisible();
+  await trang.getByRole('button', { name: 'Lưu giao diện' }).click();
+  await expect(trang.getByText('Màu chưa đủ tương phản', { exact: false })).toBeVisible();
+  // Bảng màu gợi ý + tên phần mềm mới.
+  await trang.getByRole('button', { name: 'Xanh công vụ' }).click();
+  await trang.getByLabel('Tên phần mềm (đầu trang, tiêu đề thẻ trình duyệt)').fill('Trợ lý văn bản thử');
+  await trang.locator('summary', { hasText: 'Trang chủ' }).click();
+  await trang.getByLabel('Nút mở văn bản mẫu').fill('Dùng thử ngay');
+  await expect(trang.locator('.thuong-hieu-ten strong')).toHaveText('Trợ lý văn bản thử');
+  await trang.getByRole('button', { name: 'Lưu giao diện' }).click();
+  await expect(trang.getByText('Đã lưu giao diện.')).toBeVisible();
+
+  await trang.reload();
+  await expect(trang.locator('.thuong-hieu-ten strong')).toHaveText('Trợ lý văn bản thử');
+  await expect(trang).toHaveTitle('Trợ lý văn bản thử');
+  await expect(trang.getByRole('button', { name: 'Dùng thử ngay' })).toBeVisible();
+  expect(await trang.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mauNhan').trim())).toBe('#0b5cad');
+
+  await trang.getByRole('button', { name: 'Cấu hình' }).click();
+  await trang.getByRole('button', { name: 'Tuỳ chỉnh giao diện' }).click();
+  await trang.getByRole('button', { name: 'Về mặc định' }).click();
+  await expect(trang.locator('.thuong-hieu-ten strong')).toHaveText('Trợ lý thẩm định dự thảo');
+  await trang.getByRole('button', { name: 'Về trang đầu' }).click();
+  await expect(trang.getByRole('button', { name: 'Thử với văn bản mẫu' })).toBeVisible();
+  expect(loiConsole).toEqual([]);
+});

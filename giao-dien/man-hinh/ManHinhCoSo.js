@@ -14,7 +14,7 @@ export class ManHinhCoSo {
   }
 
   /** Tên hiện ở thẻ trình duyệt. */
-  get TieuDe() { return 'Trợ lý thẩm định dự thảo'; }
+  get TieuDe() { return this.giaoDien.Chu ? this.giaoDien.Chu('tenPhanMem', 'Trợ lý thẩm định dự thảo') : 'Trợ lý thẩm định dự thảo'; }
 
   /** Màn tạo, sửa dữ liệu: trên điện thoại chỉ xem kết quả nên màn này bị ẩn (thiết kế mục 2, tương thích). */
   get ChiMayTinh() { return false; }

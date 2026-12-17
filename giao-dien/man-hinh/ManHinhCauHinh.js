@@ -25,7 +25,9 @@ export class ManHinhCauHinh extends ManHinhCoSo {
     return [
       DungPhanTu.Tao('div', { lop: 'truong' },
         DungPhanTu.Tao('h1', { lop: 'tieu-de' }, 'Thông tin đơn vị'),
-        DungPhanTu.Tao('p', { lop: 'dan-nhap' }, 'Dùng cho phiếu trình và quy ước rà soát. Lưu trên máy này (bản claude.ai: chỉ chủ sở hữu sửa cấu hình dùng chung).')),
+        DungPhanTu.Tao('p', { lop: 'dan-nhap' }, 'Dùng cho phiếu trình và quy ước rà soát. Lưu trên máy này (bản claude.ai: chỉ chủ sở hữu sửa cấu hình dùng chung).'),
+        DungPhanTu.Tao('div', { lop: 'hang-nut' },
+          DungPhanTu.Nut('Tuỳ chỉnh giao diện', () => this.giaoDien.DiToi('GiaoDien'), { lop: 'nut nut-nho', bieuTuong: 'XemTruoc' }))),
       DungPhanTu.Tao('fieldset', { lop: 'hop', tatDi: !laQuanTri },
         DungPhanTu.Tao('legend', { lop: 'tieu-de-nho' }, 'Cơ quan'),
         DungPhanTu.Tao('div', { lop: 'luoi-truong' },
