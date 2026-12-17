@@ -1,0 +1,43 @@
+{
+ "_ghi_chu": "Danh mục chữ hiển thị người quản trị sửa được (QĐ-46). Mỗi mục: khoa (không đổi), moTa (chỗ hiển thị), macDinh. Bỏ trống ở màn Giao diện = dùng mặc định.",
+ "nhom": [
+  {
+   "ten": "Đầu trang",
+   "cacChu": [
+    { "khoa": "tenPhanMem", "moTa": "Tên phần mềm (đầu trang, tiêu đề thẻ trình duyệt)", "macDinh": "Trợ lý thẩm định dự thảo" },
+    { "khoa": "chuDonViTrong", "moTa": "Dòng dưới tên khi chưa điền tên đơn vị", "macDinh": "Chưa điền thông tin đơn vị" },
+    { "khoa": "dieuHuongThuVien", "moTa": "Liên kết Thư viện văn bản", "macDinh": "Thư viện văn bản" },
+    { "khoa": "dieuHuongMau", "moTa": "Liên kết Thư viện mẫu", "macDinh": "Thư viện mẫu" },
+    { "khoa": "dieuHuongLichSu", "moTa": "Liên kết Lịch sử", "macDinh": "Lịch sử" },
+    { "khoa": "dieuHuongCauHinh", "moTa": "Liên kết Cấu hình", "macDinh": "Cấu hình" },
+    { "khoa": "dieuHuongGioiThieu", "moTa": "Liên kết Giới thiệu", "macDinh": "Giới thiệu" }
+   ]
+  },
+  {
+   "ten": "Trang chủ",
+   "cacChu": [
+    { "khoa": "trangChuNhan", "moTa": "Dòng nhỏ trên tiêu đề", "macDinh": "Văn phòng số · xử lý ngay trên máy" },
+    { "khoa": "trangChuTieuDe", "moTa": "Tiêu đề lớn", "macDinh": "Thả dự thảo vào, nhận lại bản sửa và phiếu trình" },
+    { "khoa": "trangChuDanNhap", "moTa": "Đoạn giới thiệu dưới tiêu đề", "macDinh": "Chọn việc cần làm, kéo tệp vào khay. Bạn duyệt từng chỗ sửa trước khi tải về." },
+    { "khoa": "quyTrinh1", "moTa": "Quy trình – bước 1", "macDinh": "Thả tệp .docx" },
+    { "khoa": "quyTrinh2", "moTa": "Quy trình – bước 2", "macDinh": "Máy rà soát" },
+    { "khoa": "quyTrinh3", "moTa": "Quy trình – bước 3", "macDinh": "Bạn duyệt" },
+    { "khoa": "quyTrinh4", "moTa": "Quy trình – bước 4", "macDinh": "Tải bản sửa, phiếu trình" },
+    { "khoa": "khayTieuDe", "moTa": "Tiêu đề khay thả tệp", "macDinh": "Kéo thả dự thảo .docx vào khay" },
+    { "khoa": "nutChonTep", "moTa": "Nút chọn tệp", "macDinh": "Chọn tệp từ máy" },
+    { "khoa": "khayGhiChu", "moTa": "Ghi chú dưới khay", "macDinh": ".docx tối đa 10 MB · Không nhận văn bản mật, văn bản của Đảng" },
+    { "khoa": "viecTieuDe", "moTa": "Tiêu đề cột việc", "macDinh": "Việc cần làm" },
+    { "khoa": "viecRaSoatTen", "moTa": "Việc 1 – tên", "macDinh": "Rà soát dự thảo" },
+    { "khoa": "viecRaSoatMoTa", "moTa": "Việc 1 – mô tả", "macDinh": "Chính tả, số liệu, thể thức, nội dung, pháp lý → bản sửa + phiếu trình" },
+    { "khoa": "viecTongHopTen", "moTa": "Việc 2 – tên", "macDinh": "Tổng hợp số liệu" },
+    { "khoa": "viecTongHopMoTa", "moTa": "Việc 2 – mô tả", "macDinh": "Thả báo cáo tuần/tháng; tách số trong kỳ và lũy kế, điền vào mẫu" },
+    { "khoa": "viecSoanThaoTen", "moTa": "Việc 3 – tên", "macDinh": "Soạn từ mẫu" },
+    { "khoa": "viecSoanThaoMoTa", "moTa": "Việc 3 – mô tả", "macDinh": "Báo cáo định kỳ, kế hoạch, đề án theo mẫu của đơn vị" },
+    { "khoa": "phamViDayDu", "moTa": "Nút chế độ đầy đủ", "macDinh": "Thẩm định đầy đủ" },
+    { "khoa": "phamViRaNhanh", "moTa": "Nút chế độ nhanh", "macDinh": "Rà nhanh" },
+    { "khoa": "nutThuMau", "moTa": "Nút mở văn bản mẫu", "macDinh": "Thử với văn bản mẫu" },
+    { "khoa": "trangChuCamKet", "moTa": "Dòng cam kết dữ liệu cuối trang chủ", "macDinh": "Dự thảo được xử lý ngay trong trình duyệt, không tải lên máy chủ; công cụ không có tài khoản, không hỏi key API. Các bước cần AI dùng AI của chính bạn: văn bản chỉ rời máy khi bạn tự sao chép gói lệnh." }
+   ]
+  }
+ ]
+}

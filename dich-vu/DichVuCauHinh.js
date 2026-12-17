@@ -2,8 +2,9 @@ import { DichVuCoSo } from './DichVuCoSo.js';
 import { DichVuRaSoat } from './DichVuRaSoat.js';
 import { LoiUngDung } from '../loi/LoiUngDung.js';
 import { KhoCauHinh } from '../nghiep-vu/kho/KhoCauHinh.js';
+import { KhoGiaoDien } from '../nghiep-vu/kho/KhoGiaoDien.js';
 
-/** Cấu hình đơn vị (thông tin cơ quan, người ký, quy ước), dung lượng, xoá dữ liệu trên máy. */
+/** Cấu hình đơn vị (thông tin cơ quan, người ký, quy ước), tuỳ chỉnh giao diện (QĐ-46), dung lượng, xoá dữ liệu trên máy. */
 export class DichVuCauHinh extends DichVuCoSo {
   static CAC_TRUONG = ['tinh', 'ten_co_quan', 'ten_co_quan_in_hoa', 'co_quan_chu_quan_viet_tat', 'ky_hieu_co_quan', 'dia_danh',
     'don_vi_truc_thuoc', 'nguoi_ky', 'nguoi_ky_mac_dinh', 'ky_hieu_phieu_trinh', 'quy_uoc_dau_thanh', 'lam_tron_so_le',
@@ -12,6 +13,7 @@ export class DichVuCauHinh extends DichVuCoSo {
   constructor(boChua) {
     super(boChua);
     this.khoCauHinh = new KhoCauHinh(boChua.Lay('khoDuLieu'));
+    this.khoGiaoDien = new KhoGiaoDien(boChua.Lay('khoDuLieu'), boChua.Co('khoTinh') ? boChua.Lay('khoTinh') : null);
   }
 
   /** Giữ đúng các trường cấu hình đã biết. */
@@ -47,6 +49,53 @@ export class DichVuCauHinh extends DichVuCoSo {
       try { ch = JSON.parse(new TextDecoder('utf-8').decode(await DichVuRaSoat.DocTep(yeuCau.tep))); } catch { ch = null; }
       if (!ch || typeof ch !== 'object' || Array.isArray(ch)) throw new LoiUngDung('E_DAU_VAO', 'Tệp cấu hình không hợp lệ.');
       return this.khoCauHinh.Luu(DichVuCauHinh.Loc(ch));
+    });
+  }
+
+  /** → {apDung, daLuu, chung, danhMuc, tuongPhan} – giao diện đang áp, phần đã lưu, phần của kho chung, danh mục chữ. */
+  LayGiaoDien(yeuCau = {}) {
+    return this.BocPhanHoi('DichVuCauHinh.LayGiaoDien', yeuCau, async () => {
+      const { apDung, daLuu, chung } = await this.khoGiaoDien.Doc();
+      return { apDung, daLuu, chung, danhMuc: KhoGiaoDien.LayDanhMuc(), tuongPhan: KhoGiaoDien.KiemTuongPhan(apDung.mau) };
+    });
+  }
+
+  /** Kiểm tương phản bảng màu (đồng bộ, dùng cho xem trước ở màn Giao diện). */
+  static KiemTuongPhan(mau) {
+    return KhoGiaoDien.KiemTuongPhan(mau);
+  }
+
+  /** Chỉ người quản trị. */
+  async KiemQuanTri() {
+    if (!(await this.boChua.Lay('nguoiDung').LaQuanTri())) {
+      throw new LoiUngDung('E_KHONG_CO_QUYEN', 'Chỉ người quản trị mới sửa được giao diện.');
+    }
+  }
+
+  /** YeuCau {giaoDien} → giao diện áp dụng. Màu thiếu tương phản → E_DAU_VAO. */
+  LuuGiaoDien(yeuCau) {
+    return this.BocPhanHoi('DichVuCauHinh.LuuGiaoDien', yeuCau, async () => {
+      await this.KiemQuanTri();
+      const apDung = await this.khoGiaoDien.Luu(yeuCau.giaoDien);
+      return apDung;
+    });
+  }
+
+  /** Bỏ phần đã lưu, quay về kho chung hoặc mặc định. */
+  DatLaiGiaoDien(yeuCau = {}) {
+    return this.BocPhanHoi('DichVuCauHinh.DatLaiGiaoDien', yeuCau, async () => {
+      await this.KiemQuanTri();
+      const apDung = await this.khoGiaoDien.Xoa();
+      return apDung;
+    });
+  }
+
+  /** Tải tệp `tuy-chinh.json` (đặt vào `kho-tinh/giao-dien/` rồi phát hành để áp cho mọi người – bản độc lập). */
+  XuatGiaoDien(yeuCau = {}) {
+    return this.BocPhanHoi('DichVuCauHinh.XuatGiaoDien', yeuCau, async () => {
+      const { apDung } = await this.khoGiaoDien.Doc();
+      const tep = { phienBanLuocDo: KhoGiaoDien.PHIEN_BAN_LUOC_DO, ...KhoGiaoDien.LamSach(apDung) };
+      return this.boChua.Lay('taiXuong').LuuTep('tuy-chinh.json', JSON.stringify(tep, null, 1), 'application/json');
     });
   }
 

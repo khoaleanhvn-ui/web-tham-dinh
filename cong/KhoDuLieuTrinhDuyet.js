@@ -4,7 +4,7 @@ import { CauHinhUngDung } from '../loi/CauHinhUngDung.js';
 
 /** IndexedDB, cơ sở dữ liệu `tro-ly-tham-dinh` (thiết kế mục 7.2). */
 export class KhoDuLieuTrinhDuyet extends KhoDuLieu {
-  static CAC_KHO = ['phien', 'banGoc', 'phienTongHop', 'cauHinh', 'troLy', 'thuVien', 'mau'];
+  static CAC_KHO = ['phien', 'banGoc', 'phienTongHop', 'cauHinh', 'troLy', 'thuVien', 'mau', 'giaoDien'];
 
   constructor() {
     super();
@@ -16,7 +16,7 @@ export class KhoDuLieuTrinhDuyet extends KhoDuLieu {
   Mo() {
     if (!this.huaMo) {
       this.huaMo = new Promise((xong, loi) => {
-        const yeuCau = indexedDB.open(CauHinhUngDung.LayGiaTri('TEN_CO_SO_DU_LIEU'), 2);
+        const yeuCau = indexedDB.open(CauHinhUngDung.LayGiaTri('TEN_CO_SO_DU_LIEU'), 3);
         yeuCau.onupgradeneeded = () => {
           const coSo = yeuCau.result;
           for (const ten of KhoDuLieuTrinhDuyet.CAC_KHO) {

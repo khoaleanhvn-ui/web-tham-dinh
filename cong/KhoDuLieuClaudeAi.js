@@ -4,7 +4,7 @@ import { CauHinhUngDung } from '../loi/CauHinhUngDung.js';
 
 /**
  * Kho `db` của claude.ai (thiết kế mục 7.1, QĐ-17). Dữ liệu riêng ở `data/users/<id>/…`;
- * dữ liệu dùng chung (`cau-hinh/don-vi`, `thu-vien-van-ban/…`, `thu-vien-mau/…`) chỉ chủ sở hữu ghi.
+ * dữ liệu dùng chung (`cau-hinh/giao-dien` – QĐ-46, `thu-vien-van-ban/…`, `thu-vien-mau/…`) chỉ chủ sở hữu ghi.
  * Không lưu nhị phân bản gốc.
  */
 export class KhoDuLieuClaudeAi extends KhoDuLieu {
@@ -24,7 +24,8 @@ export class KhoDuLieuClaudeAi extends KhoDuLieu {
     switch (kho) {
       case 'thuVien': return 'thu-vien-van-ban';
       case 'mau': return 'thu-vien-mau';
-      case 'cauHinhChung': return 'cau-hinh';
+      case 'cauHinhChung':
+      case 'giaoDien': return 'cau-hinh';
       default: return `${rieng}/${kho}`;
     }
   }

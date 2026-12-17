@@ -20,6 +20,7 @@ import { ManHinhLichSu } from './man-hinh/ManHinhLichSu.js';
 import { ManHinhGioiThieu } from './man-hinh/ManHinhGioiThieu.js';
 import { ManHinhMau } from './man-hinh/ManHinhMau.js';
 import { ManHinhSoanThao } from './man-hinh/ManHinhSoanThao.js';
+import { ManHinhGiaoDien } from './man-hinh/ManHinhGiaoDien.js';
 
 /**
  * Khung trang: đầu trang, vùng màn hình, chân trang, thông báo; điều hướng giữa các màn (trong bộ nhớ, không đổi địa chỉ).
@@ -30,9 +31,21 @@ export class GiaoDienChinh {
     ['ChonTroLy', ManHinhChonTroLy], ['CauNoi', ManHinhCauNoi], ['KetQua', ManHinhKetQua], ['TaiVe', ManHinhTaiVe],
     ['TongHop', ManHinhTongHop], ['XemLaiNhan', ManHinhXemLaiNhan], ['ThuVien', ManHinhThuVien], ['NapVanBan', ManHinhNapVanBan],
     ['CauHinh', ManHinhCauHinh], ['LichSu', ManHinhLichSu], ['GioiThieu', ManHinhGioiThieu], ['Mau', ManHinhMau], ['SoanThao', ManHinhSoanThao],
+    ['GiaoDien', ManHinhGiaoDien],
   ]);
 
+  /** Liên kết đầu trang; chữ lấy theo khoá `dieuHuong<Ma>` của danh mục chữ (QĐ-46). */
   static DIEU_HUONG = [['ThuVien', 'Thư viện văn bản'], ['Mau', 'Thư viện mẫu'], ['LichSu', 'Lịch sử'], ['CauHinh', 'Cấu hình'], ['GioiThieu', 'Giới thiệu']];
+
+  /** Màn con được đánh dấu theo liên kết cha. */
+  static MUC_CHA = new Map([['GiaoDien', 'CauHinh']]);
+
+  /** Phông người quản trị chọn được (chỉ phông đóng gói hoặc phông hệ thống – QĐ-13). */
+  static PHONG = new Map([
+    ['BeVietnamPro', "'Be Vietnam Pro', system-ui, 'Segoe UI', sans-serif"],
+    ['Tinos', "Tinos, 'Times New Roman', serif"],
+    ['HeThong', "system-ui, 'Segoe UI', Roboto, Arial, sans-serif"],
+  ]);
 
   /** Biểu tượng của liên kết đầu trang (QĐ-42). */
   static HINH_DIEU_HUONG = new Map([['ThuVien', 'ThuVien'], ['Mau', 'Mau'], ['LichSu', 'LichSu'], ['CauHinh', 'CauHinh'], ['GioiThieu', 'ThongTin']]);
@@ -51,6 +64,9 @@ export class GiaoDienChinh {
     this.cauHinh = null;
     /** Trạng thái dùng chung giữa các màn trong lúc trang mở. */
     this.trangThai = { cheDo: 'RaNhanh', viec: 'RaSoat' };
+    /** Giao diện đang áp và danh mục chữ (QĐ-46). */
+    this.giaoDienApDung = null;
+    this.chuMacDinh = new Map();
   }
 
   DichVu(ten) { return this.boChua.Lay(ten); }
@@ -64,10 +80,11 @@ export class GiaoDienChinh {
       return;
     }
     this.nguoiDung = nd.duLieu;
-    await this.NapCauHinh();
+    await Promise.all([this.NapCauHinh(), this.NapGiaoDien()]);
     this.vungMan = DungPhanTu.Tao('main', { lop: 'than-trang', id: 'noi-dung', tabindex: '-1' });
     this.dieuHuong = DungPhanTu.Tao('nav', { lop: 'dieu-huong', ariaLabel: 'Liên kết phụ' });
     this.tenDonVi = DungPhanTu.Tao('span', null, '');
+    this.tenPhanMem = DungPhanTu.Tao('strong', null, this.Chu('tenPhanMem'));
     this.daiNgoaiTuyen = DungPhanTu.Tao('div', { lop: 'dai-ngoai-tuyen', role: 'status', hidden: true }, 'Đang làm việc ngoại tuyến – kết quả chưa được lưu. Đừng đóng trang.');
     DungPhanTu.Thay(this.goc,
       DungPhanTu.Tao('div', { lop: 'khung' },
@@ -75,7 +92,7 @@ export class GiaoDienChinh {
         DungPhanTu.Tao('header', { lop: 'dau-trang' },
           DungPhanTu.Tao('button', { type: 'button', lop: 'thuong-hieu', khiBam: () => this.DiToi('TrangChu'), ariaLabel: 'Về trang đầu' },
             GiaoDienChinh.VeDau(),
-            DungPhanTu.Tao('span', { lop: 'thuong-hieu-ten' }, DungPhanTu.Tao('strong', null, 'Trợ lý thẩm định dự thảo'), this.tenDonVi)),
+            DungPhanTu.Tao('span', { lop: 'thuong-hieu-ten' }, this.tenPhanMem, this.tenDonVi)),
           this.dieuHuong),
         this.daiNgoaiTuyen,
         this.vungMan,
@@ -93,10 +110,64 @@ export class GiaoDienChinh {
     this.cauHinh = ch.ok ? ch.duLieu : null;
   }
 
+  /** Đọc giao diện (mặc định ← kho chung ← bản đã lưu) rồi áp; lỗi thì giữ mặc định. */
+  async NapGiaoDien() {
+    const ph = await this.DichVu('dichVuCauHinh').LayGiaoDien({});
+    if (!ph.ok) return;
+    this.chuMacDinh = new Map(ph.duLieu.danhMuc.flatMap((n) => n.cacChu.map((c) => [c.khoa, c.macDinh])));
+    this.ApGiaoDien(ph.duLieu.apDung);
+  }
+
+  /**
+   * Chữ hiển thị theo khoá của danh mục chữ: bản tuỳ chỉnh, không có thì mặc định.
+   * @param {string} khoa
+   * @param {string} [duPhong] chữ dùng khi danh mục chưa nạp
+   */
+  Chu(khoa, duPhong = '') {
+    const rieng = this.giaoDienApDung && this.giaoDienApDung.chu ? this.giaoDienApDung.chu[khoa] : '';
+    return rieng || this.chuMacDinh.get(khoa) || duPhong;
+  }
+
+  /** Trộn màu `hex` với đen theo tỷ lệ (làm đậm màu nhấn, màu đầu trang). */
+  static LamDam(hex, tyLe) {
+    const kenh = [1, 3, 5].map((i) => Math.round(Number.parseInt(hex.slice(i, i + 2), 16) * (1 - tyLe)));
+    return `#${kenh.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+  }
+
+  /**
+   * Áp giao diện lên trang: token màu, phông, cỡ chữ (qua CSSOM, không dùng thuộc tính style – CSP), lớp căn lề, hình nền, chữ đầu trang.
+   * @param {object} gd giao diện đầy đủ (đã gộp mặc định)
+   */
+  ApGiaoDien(gd) {
+    this.giaoDienApDung = gd;
+    const goc = globalThis.document.documentElement;
+    const Dat = (ten, gt) => goc.style.setProperty(ten, gt);
+    Dat('--mauNhan', gd.mau.nhan);
+    Dat('--mauDeXuat', gd.mau.nhan);
+    Dat('--mauNhanDam', GiaoDienChinh.LamDam(gd.mau.nhan, 0.22));
+    Dat('--mauDauTrang', gd.mau.dauTrang);
+    Dat('--mauDauTrangDam', GiaoDienChinh.LamDam(gd.mau.dauTrang, 0.3));
+    Dat('--mauNenTrang', gd.mau.nen);
+    Dat('--mauChu', gd.mau.chu);
+    Dat('--phongChu', GiaoDienChinh.PHONG.get(gd.phongChu) || GiaoDienChinh.PHONG.get('BeVietnamPro'));
+    Dat('--phongTieuDe', GiaoDienChinh.PHONG.get(gd.phongTieuDe) || 'var(--phongChu)');
+    Dat('--coChu', `${gd.coChu}px`);
+    Dat('--coChuNho', `${Math.max(13, gd.coChu - 2)}px`);
+    Dat('--coChuNhoNhat', `${Math.max(13, gd.coChu - 3)}px`);
+    goc.classList.toggle('co-hinh-nen', gd.hinhNen !== false);
+    goc.classList.toggle('tieu-de-giua', gd.canLeTieuDe === 'giua');
+    if (this.tenPhanMem) {
+      this.tenPhanMem.textContent = this.Chu('tenPhanMem');
+      this.CapNhatDau();
+      if (this.manHienTai) globalThis.document.title = this.manHienTai.TieuDe;
+    }
+  }
+
   CapNhatDau() {
-    this.tenDonVi.textContent = this.cauHinh && this.cauHinh.ten_co_quan ? this.cauHinh.ten_co_quan : 'Chưa điền thông tin đơn vị';
-    DungPhanTu.Thay(this.dieuHuong, GiaoDienChinh.DIEU_HUONG.map(([ma, ten]) => DungPhanTu.Nut(ten, () => this.DiToi(ma), {
-      lop: 'lien-ket', ariaCurrent: this.tenManHienTai === ma ? 'page' : null, bieuTuong: GiaoDienChinh.HINH_DIEU_HUONG.get(ma),
+    this.tenDonVi.textContent = this.cauHinh && this.cauHinh.ten_co_quan ? this.cauHinh.ten_co_quan : this.Chu('chuDonViTrong', 'Chưa điền thông tin đơn vị');
+    const mucDangMo = GiaoDienChinh.MUC_CHA.get(this.tenManHienTai) || this.tenManHienTai;
+    DungPhanTu.Thay(this.dieuHuong, GiaoDienChinh.DIEU_HUONG.map(([ma, ten]) => DungPhanTu.Nut(this.Chu(`dieuHuong${ma}`, ten), () => this.DiToi(ma), {
+      lop: 'lien-ket', ariaCurrent: mucDangMo === ma ? 'page' : null, bieuTuong: GiaoDienChinh.HINH_DIEU_HUONG.get(ma),
     })));
   }
 

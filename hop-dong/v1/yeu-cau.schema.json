@@ -610,6 +610,99 @@
    ],
    "additionalProperties": false
   },
+  "DichVuCauHinh.LayGiaoDien": {
+   "type": "object",
+   "additionalProperties": false
+  },
+  "DichVuCauHinh.LuuGiaoDien": {
+   "type": "object",
+   "properties": {
+    "giaoDien": {
+     "type": "object",
+     "description": "Tuỳ chỉnh giao diện của người quản trị (QĐ-46). Mọi trường tuỳ chọn; thiếu = mặc định. Khoá chữ ngoài danh mục du-lieu/chu-giao-dien.json bị bỏ qua.",
+     "additionalProperties": false,
+     "properties": {
+      "phienBanLuocDo": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1
+      },
+      "chu": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "maxLength": 300
+       }
+      },
+      "mau": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "nhan": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "dauTrang": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "nen": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "chu": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+       }
+      },
+      "phongChu": {
+       "type": "string",
+       "enum": [
+        "BeVietnamPro",
+        "Tinos",
+        "HeThong"
+       ]
+      },
+      "phongTieuDe": {
+       "type": "string",
+       "enum": [
+        "BeVietnamPro",
+        "Tinos",
+        "HeThong"
+       ]
+      },
+      "coChu": {
+       "type": "integer",
+       "minimum": 14,
+       "maximum": 20
+      },
+      "canLeTieuDe": {
+       "type": "string",
+       "enum": [
+        "trai",
+        "giua"
+       ]
+      },
+      "hinhNen": {
+       "type": "boolean"
+      }
+     }
+    }
+   },
+   "required": [
+    "giaoDien"
+   ],
+   "additionalProperties": false
+  },
+  "DichVuCauHinh.DatLaiGiaoDien": {
+   "type": "object",
+   "additionalProperties": false
+  },
+  "DichVuCauHinh.XuatGiaoDien": {
+   "type": "object",
+   "additionalProperties": false
+  },
   "ThongTinVanBan": {
    "type": "object",
    "properties": {

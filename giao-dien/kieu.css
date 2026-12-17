@@ -351,3 +351,84 @@ details.hop ol { margin: 8px 0 0; }
   .nut-chinh::after, .nut-nhan::after { display: none; }
   .khay-mui-ten, .buoc-DangLam .buoc-so, .nut-da-chep .bt-DaXong, .hop[role="status"], .hop[role="alert"] { animation: none !important; }
 }
+
+/* QĐ-45: làm mới giao diện – dải đầu trang màu mực, nền giấy có hoa văn, trang chủ dạng bàn làm việc.
+   Màu, phông, cỡ chữ lấy từ token; người quản trị đổi được ở màn Giao diện (QĐ-46). */
+body { background-color: var(--mauNenTrang); }
+html.co-hinh-nen body {
+  background-image:
+    radial-gradient(1100px 420px at 88% -140px, rgba(179, 18, 43, 0.09), transparent 70%),
+    radial-gradient(900px 380px at -8% 0, rgba(31, 42, 68, 0.08), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(31, 42, 68, 0.085) 1px, transparent 1.6px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed;
+}
+h1, h2, h3, .tieu-de-lon, .tieu-de, .tieu-de-nho { font-family: var(--phongTieuDe); }
+
+.dau-trang { background: var(--mauDauTrang); color: #fff; border-bottom: 0; box-shadow: inset 0 -3px 0 var(--mauNhan); padding-bottom: 17px; }
+.dau-trang :focus-visible { outline-color: #fff; }
+.dau-trang .thuong-hieu { color: #fff; }
+.dau-trang .thuong-hieu-ten strong { font-family: var(--phongTieuDe); font-size: 18px; letter-spacing: 0.1px; }
+.dau-trang .thuong-hieu-ten span { color: rgba(255, 255, 255, 0.8); }
+.dau-trang .dau-dong { border-color: #fff; color: #fff; background: var(--mauNhan); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12); }
+.dau-trang .dieu-huong { gap: 4px 6px; }
+.dau-trang .lien-ket { color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; transition: background-color 0.15s; }
+.dau-trang .lien-ket:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.dau-trang .lien-ket[aria-current="page"] { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 -2px 0 #fff; }
+.dau-trang .lien-ket .bieu-tuong { color: rgba(255, 255, 255, 0.8); }
+.dau-trang .lien-ket:hover .bieu-tuong, .dau-trang .lien-ket[aria-current="page"] .bieu-tuong { color: #fff; }
+
+.hop { box-shadow: 0 1px 2px rgba(31, 42, 68, 0.04), 0 8px 24px rgba(31, 42, 68, 0.05); }
+.nut-chinh { background: var(--mauDauTrang); border-color: var(--mauDauTrang); }
+.nut-chinh:hover { background: var(--mauDauTrangDam); border-color: var(--mauDauTrangDam); }
+.cong-tac { background: #fff; }
+.cong-tac button[aria-pressed="true"] { background: var(--mauDauTrang); }
+.chan-trang { background: rgba(255, 255, 255, 0.75); }
+
+/* Trang chủ */
+.trang-chu { display: flex; flex-direction: column; gap: 28px; }
+.mo-dau { display: flex; flex-direction: column; gap: 14px; }
+.nhan-tren {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 12px; border-radius: 999px;
+  font-size: var(--coChuNho); font-weight: 600; color: var(--mauNhan); background: #fff; border: 1px solid var(--mauVienNhat);
+}
+.nhan-tren::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--mauNhan); }
+.quy-trinh-ngan { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
+.quy-trinh-ngan li { display: inline-flex; align-items: center; gap: 6px; }
+.quy-trinh-ngan li:not(:last-child)::after { content: '→'; color: var(--mauChuPhu); margin-left: 2px; }
+.buoc-ngan {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--mauVienNhat); font-size: var(--coChuNho); font-weight: 600;
+}
+.buoc-ngan-so {
+  width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mauDauTrang); color: #fff; font-size: 13px;
+}
+html.tieu-de-giua .mo-dau { align-items: center; text-align: center; }
+html.tieu-de-giua .mo-dau .tieu-de-lon, html.tieu-de-giua .mo-dau .dan-nhap { margin-left: auto; margin-right: auto; }
+html.tieu-de-giua .quy-trinh-ngan { justify-content: center; }
+.trang-chu .khay { background: #fff; border-color: rgba(31, 42, 68, 0.35); box-shadow: 0 12px 32px rgba(31, 42, 68, 0.08); }
+.trang-chu .khay:hover { border-color: var(--mauDauTrang); }
+.trang-chu .khay-hinh { background: var(--mauNenTrang); }
+.trang-chu .khay-hinh .khay-mui-ten { background: var(--mauDauTrang); box-shadow: 0 0 0 3px #fff; }
+.trang-chu .cot-viec { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--mauVienNhat); border-radius: var(--boGocLon); padding: 18px; }
+.trang-chu .the-viec[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--mauNhan), 0 6px 18px rgba(179, 18, 43, 0.1); }
+.trang-chu .chu-cuoi {
+  display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border: 1px solid var(--mauVienNhat); border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.trang-chu .chu-cuoi .bieu-tuong { color: var(--mauChacChan); margin-top: 2px; }
+
+/* Màn Giao diện (QĐ-46) */
+.luoi-mau { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.o-mau { display: flex; gap: 8px; align-items: center; }
+.o-mau input[type="color"] { width: 48px; height: var(--vungCham); padding: 2px; border: 1px solid var(--mauVienKhay); border-radius: 8px; background: #fff; cursor: pointer; flex: none; }
+.o-mau .o-nhap { font-family: ui-monospace, Consolas, monospace; }
+.bang-mau-goi-y { display: flex; flex-wrap: wrap; gap: 8px; }
+.mau-goi-y { display: inline-flex; align-items: center; gap: 8px; }
+.cham-mau { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); display: inline-block; }
+.ds-tuong-phan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: var(--coChuNho); }
+.tp-dat { color: var(--mauChacChan); }
+.tp-khong { color: var(--mauNhan); font-weight: 600; }
+.nhom-chu summary { cursor: pointer; font-weight: 600; min-height: var(--vungCham); display: flex; align-items: center; }
+.thanh-luu { position: sticky; bottom: 0; z-index: 4; padding: 12px 16px; background: rgba(255, 255, 255, 0.95); border: 1px solid var(--mauVienNhat); border-radius: 12px; box-shadow: 0 -6px 20px rgba(31, 42, 68, 0.08); }
