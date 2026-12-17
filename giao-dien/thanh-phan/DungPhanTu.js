@@ -1,3 +1,5 @@
+import { BieuTuong } from './BieuTuong.js';
+
 /**
  * Dựng phần tử DOM an toàn: chữ luôn gán bằng `textContent`, không dùng chuỗi HTML.
  * Thuộc tính camelCase đổi sang tên HTML (ariaLabel → aria-label, dataMa → data-ma, htmlFor → for);
@@ -51,9 +53,31 @@ export class DungPhanTu {
     return DungPhanTu.ThemCon(el, con);
   }
 
-  /** Nút. */
-  static Nut(chu, khiBam, { lop = 'nut', ...khac } = {}) {
-    return DungPhanTu.Tao('button', { type: 'button', lop, khiBam, ...khac }, chu);
+  /**
+   * Nút. Nút kiểu `nut` tự có biểu tượng theo chữ đầu nhãn (`BieuTuong.THEO_NHAN`); `bieuTuong` chỉ định tên
+   * khác, `bieuTuong: false` bỏ biểu tượng. Biểu tượng chỉ để nhìn (`aria-hidden`), không đổi tên truy cập.
+   */
+  static Nut(chu, khiBam, { lop = 'nut', bieuTuong, ...khac } = {}) {
+    const laNut = String(Array.isArray(lop) ? lop.join(' ') : lop).split(' ').includes('nut');
+    let ten = null;
+    if (bieuTuong) ten = bieuTuong;
+    else if (bieuTuong !== false && laNut) ten = BieuTuong.TheoNhan(chu);
+    const hinh = ten ? BieuTuong.Tao(ten) : null;
+    return DungPhanTu.Tao('button', { type: 'button', lop, khiBam, ...khac }, hinh, hinh ? DungPhanTu.Tao('span', null, chu) : chu);
+  }
+
+  /**
+   * Liên kết mở trang ngoài trong thẻ mới, dáng nút, có biểu tượng “mở ngoài”. Chỉ địa chỉ cố định (thiết kế mục 9).
+   * @param {string} chu
+   * @param {string} diaChi
+   * @param {{lop?:string, bieuTuong?:string}} [tuyChon]
+   */
+  static LienKetNgoai(chu, diaChi, { lop = 'nut', bieuTuong = null } = {}) {
+    return DungPhanTu.Tao('a', { lop, href: diaChi, target: '_blank', rel: 'noopener noreferrer' },
+      bieuTuong ? BieuTuong.Tao(bieuTuong) : null,
+      DungPhanTu.Tao('span', null, chu),
+      BieuTuong.Tao('MoNgoai', { lop: 'bt-mo-ngoai' }),
+      DungPhanTu.Tao('span', { lop: 'an-di' }, ' (mở thẻ mới)'));
   }
 
   /** Số kiểu Việt Nam (1.234). */

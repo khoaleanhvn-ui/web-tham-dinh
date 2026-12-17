@@ -2,9 +2,13 @@ import { ManHinhCoSo } from './ManHinhCoSo.js';
 import { DungPhanTu } from '../thanh-phan/DungPhanTu.js';
 import { ThanhPhanThaTep } from '../thanh-phan/ThanhPhanThaTep.js';
 import { ThanhPhanDaiBuoc } from '../thanh-phan/ThanhPhanDaiBuoc.js';
+import { BieuTuong } from '../thanh-phan/BieuTuong.js';
 
 /** Một cửa ba việc: khay thả tệp, chọn việc, chọn phạm vi, thử với văn bản mẫu. */
 export class ManHinhTrangChu extends ManHinhCoSo {
+  /** Biểu tượng của từng việc (QĐ-42). */
+  static HINH_VIEC = new Map([['RaSoat', 'RaSoat'], ['TongHop', 'BangSo'], ['SoanThao', 'Mau']]);
+
   static CAC_VIEC = [
     ['RaSoat', 'Rà soát dự thảo', 'Chính tả, số liệu, thể thức, nội dung, pháp lý → bản sửa + phiếu trình'],
     ['TongHop', 'Tổng hợp số liệu', 'Thả báo cáo tuần/tháng; tách số trong kỳ và lũy kế, điền vào mẫu'],
@@ -20,7 +24,7 @@ export class ManHinhTrangChu extends ManHinhCoSo {
       tieuDe: 'Kéo thả dự thảo .docx vào khay',
       moTa: 'hoặc',
       chapNhan: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      hinh: DungPhanTu.Tao('span', { lop: 'so-lon tieu-de-lon', ariaHidden: 'true' }, '¶'),
+      hinh: DungPhanTu.Tao('span', { lop: 'khay-hinh', ariaHidden: 'true' }, DungPhanTu.Tao('span', { lop: 'so-lon tieu-de-lon' }, '¶'), BieuTuong.Tao('TaiLen', { lop: 'khay-mui-ten' })),
       khiChon: (cacTep) => this.NhanTep(cacTep[0], khay),
     });
     const ghiChuKhay = DungPhanTu.Tao('span', { lop: 'chu-phu' }, '.docx tối đa 10 MB · Không nhận văn bản mật, văn bản của Đảng');
@@ -43,7 +47,8 @@ export class ManHinhTrangChu extends ManHinhCoSo {
     const cacViec = ManHinhTrangChu.CAC_VIEC.map(([ma, ten, mo]) => DungPhanTu.Tao('button', {
       type: 'button', lop: 'the-viec', ariaPressed: String(tt.viec === ma),
       khiBam: () => { tt.viec = ma; this.VeLai(); },
-    }, DungPhanTu.Tao('strong', null, ten), DungPhanTu.Tao('span', null, mo)));
+    }, DungPhanTu.Tao('span', { lop: 'the-viec-hinh' }, BieuTuong.Tao(ManHinhTrangChu.HINH_VIEC.get(ma))),
+    DungPhanTu.Tao('span', { lop: 'the-viec-chu' }, DungPhanTu.Tao('strong', null, ten), DungPhanTu.Tao('span', null, mo))));
 
     const phamVi = DungPhanTu.Tao('div', { lop: 'cong-tac', role: 'group', ariaLabel: 'Phạm vi rà soát' },
       [['DayDu', 'Thẩm định đầy đủ'], ['RaNhanh', 'Rà nhanh']].map(([ma, ten]) => DungPhanTu.Tao('button', {

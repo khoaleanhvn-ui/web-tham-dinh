@@ -34,6 +34,9 @@ export class GiaoDienChinh {
 
   static DIEU_HUONG = [['ThuVien', 'Thư viện văn bản'], ['Mau', 'Thư viện mẫu'], ['LichSu', 'Lịch sử'], ['CauHinh', 'Cấu hình'], ['GioiThieu', 'Giới thiệu']];
 
+  /** Biểu tượng của liên kết đầu trang (QĐ-42). */
+  static HINH_DIEU_HUONG = new Map([['ThuVien', 'ThuVien'], ['Mau', 'Mau'], ['LichSu', 'LichSu'], ['CauHinh', 'CauHinh'], ['GioiThieu', 'ThongTin']]);
+
   /**
    * @param {import('../loi/BoChuaDichVu.js').BoChuaDichVu} boChua
    * @param {HTMLElement} goc
@@ -93,7 +96,7 @@ export class GiaoDienChinh {
   CapNhatDau() {
     this.tenDonVi.textContent = this.cauHinh && this.cauHinh.ten_co_quan ? this.cauHinh.ten_co_quan : 'Chưa điền thông tin đơn vị';
     DungPhanTu.Thay(this.dieuHuong, GiaoDienChinh.DIEU_HUONG.map(([ma, ten]) => DungPhanTu.Nut(ten, () => this.DiToi(ma), {
-      lop: 'lien-ket', ariaCurrent: this.tenManHienTai === ma ? 'page' : null,
+      lop: 'lien-ket', ariaCurrent: this.tenManHienTai === ma ? 'page' : null, bieuTuong: GiaoDienChinh.HINH_DIEU_HUONG.get(ma),
     })));
   }
 

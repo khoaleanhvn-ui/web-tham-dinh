@@ -34,7 +34,7 @@ async function MoManNhoAI(browser, { lienKet = null } = {}) {
 test('[L-008] bản độc lập, thẻ Tự động mặc định: “Đăng nhập bằng Claude” mở bản claude.ai, không ô khoá, 0 yêu cầu ra ngoài', async ({ browser }) => {
   const lienKet = 'https://claude.ai/public/artifacts/thu-nghiem';
   const { nguCanh, trang, yeuCauNgoai } = await MoManNhoAI(browser, { lienKet });
-  const nut = trang.getByRole('link', { name: 'Đăng nhập bằng Claude ↗' });
+  const nut = trang.getByRole('link', { name: /^Đăng nhập bằng Claude/u });
   await expect(nut).toHaveAttribute('href', lienKet);
   await expect(nut).toHaveAttribute('target', '_blank');
   await expect(trang.locator('input[type=password]')).toHaveCount(0);
