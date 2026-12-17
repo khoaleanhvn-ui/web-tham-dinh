@@ -24,8 +24,6 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     this.the = 'TuDong';
     this.daXacNhan = false;
     this.daSaoChep = new Set();
-    /** Tên AI vừa bấm "Sao chép và mở" mà trình duyệt chặn sao chép: hiện liên kết mở tay. */
-    this.chuaMoDuoc = null;
     this.dangChay = false;
   }
 
@@ -283,16 +281,17 @@ export class ManHinhCauNoi extends ManHinhCoSo {
     };
     oDan.addEventListener('paste', () => setTimeout(Nhap, 0));
     const cacAI = [...ManHinhCauNoi.CAC_AI_THU_CONG];
-    const ChepVaMo = async (ten, diaChi) => {
-      const daChepDuoc = await this.giaoDien.SaoChep(phanCho.noiDung, `gói lệnh${nhan}`);
-      this.daSaoChep.add(`${maGoi}-${phanCho.phan.so}`);
-      // Chỉ mở trang chủ AI (địa chỉ cố định, không kèm dữ liệu – QĐ-43); chép không được thì để người dùng tự mở
-      if (daChepDuoc) window.open(diaChi, '_blank', 'noopener,noreferrer');
-      else this.chuaMoDuoc = ten;
-      this.VeLai();
+    // Liên kết thường tới trang chủ AI (địa chỉ cố định, không kèm dữ liệu – QĐ-43): trình duyệt tự mở thẻ mới,
+    // khi bấm thì trang chép gói ngay trong cùng cú bấm. Không dùng window.open: khung artifact claude.ai chặn.
+    const ChepVaMo = (ten, diaChi) => {
+      const lk = DungPhanTu.LienKetNgoai(`Sao chép và mở ${ten}`, diaChi, { lop: 'nut nut-nho nut-ai', bieuTuong: 'SaoChep' });
+      lk.addEventListener('click', async () => {
+        await this.giaoDien.SaoChep(phanCho.noiDung, `gói lệnh${nhan}`);
+        this.daSaoChep.add(`${maGoi}-${phanCho.phan.so}`);
+        this.VeLai();
+      });
+      return lk;
     };
-    const lienKetDuPhong = cacAI.filter(([ten]) => ten === this.chuaMoDuoc)
-      .map(([ten, diaChi]) => DungPhanTu.LienKetNgoai(`Mở ${ten}`, diaChi, { lop: 'nut nut-nho nut-ai', bieuTuong: 'AI' }));
     return [
       tong > 1 ? ThanhPhanTienDo.Ve(daNhan, tong, 'Phần đã nhận') : null,
       DungPhanTu.Tao('ol', { lop: 'ds-buoc' },
@@ -304,10 +303,9 @@ export class ManHinhCauNoi extends ManHinhCoSo {
             this.VeLai();
           }, { lop: daChep ? 'nut nut-da-chep' : 'nut nut-chinh', bieuTuong: daChep ? 'DaXong' : 'SaoChep' }))),
         ManHinhCauNoi.Buoc(2, 'Dán vào AI của bạn và gửi', 'DangLam',
-          DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Bấm một nút: trang sao chép gói rồi mở AI ở thẻ mới. Mở cuộc trò chuyện mới (nên dùng chế độ tạm thời), bấm Ctrl+V để dán gói và gửi. Đợi AI trả lời xong, kể cả phần tra cứu.'),
+          DungPhanTu.Tao('p', { lop: 'chu-phu' }, 'Bấm một nút: trang sao chép gói và mở AI ở thẻ mới. Mở cuộc trò chuyện mới (nên dùng chế độ tạm thời), bấm Ctrl+V để dán gói và gửi. Đợi AI trả lời xong, kể cả phần tra cứu.'),
           DungPhanTu.Tao('div', { lop: 'hang-nut' },
-            cacAI.map(([ten, diaChi]) => DungPhanTu.Nut(`Sao chép và mở ${ten}`, () => ChepVaMo(ten, diaChi), { lop: 'nut nut-nho nut-ai', bieuTuong: 'MoNgoai' })),
-            lienKetDuPhong)),
+            cacAI.map(([ten, diaChi]) => ChepVaMo(ten, diaChi)))),
         ManHinhCauNoi.Buoc(3, 'Dán câu trả lời của AI', daChep ? 'DangLam' : 'Cho',
           DungPhanTu.Tao('label', { htmlFor: 'cn-dan', lop: 'chu-phu' }, tong > 1
             ? 'Dán vào ô dưới – trang tự nhận ngay khi dán. Có thể gom câu trả lời của nhiều phần rồi dán một lần.'

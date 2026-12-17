@@ -228,7 +228,7 @@ test('[QĐ-43] dự thảo dài: “Sao chép và mở ChatGPT” chép gói r�
   for (let k = 0; k < 330; k += 1) cacDoan.push(k % 15 === 0 ? { kieu: 'TieuDe1', noiDung: `I. NỘI DUNG PHẦN ${k / 15 + 1}` } : { kieu: 'Doan', noiDung: `${k}. ${cau}` });
   const { nguCanh, trang, yeuCauNgoai } = await MoTrang(browser);
   await TaoGoi(trang, await TepGia(cacDoan), { che: false });
-  const [cuaSo] = await Promise.all([trang.waitForEvent('popup'), trang.getByRole('button', { name: 'Sao chép và mở ChatGPT' }).click()]);
+  const [cuaSo] = await Promise.all([trang.waitForEvent('popup'), trang.getByRole('link', { name: /^Sao chép và mở ChatGPT/u }).click()]);
   expect(cuaSo.url()).toMatch(/^(https:\/\/chatgpt\.com\/|about:blank|chrome-error:)/u);
   expect(yeuCauNgoai.every((u) => u === 'https://chatgpt.com/')).toBe(true);
   const goi = await trang.evaluate(() => navigator.clipboard.readText());
