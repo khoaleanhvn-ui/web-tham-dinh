@@ -133,11 +133,12 @@ export class BoTiepNhanKetQuaAI {
   /**
    * Đánh dấu phần gói đã nhận; bước có mọi phần đã nhận → Đã xong.
    * @param {PhienRaSoat} phien
-   * @param {string} maGoi
+   * @param {{maGoi:string, phan:{so:number}}} goiDaNhan phần gói vừa nhận
    * @returns {string[]} phần còn chờ ("G-… phần 2/3")
    */
-  static DanhDauDaNhan(phien, maGoi) {
-    const goi = phien.duLieu.goi.find((g) => g.maGoi === maGoi);
+  static DanhDauDaNhan(phien, goiDaNhan) {
+    // Đánh dấu đúng phần vừa nhận (L-009: trước đây tìm theo mã gói nên luôn trúng phần 1)
+    const goi = phien.duLieu.goi.find((g) => g === goiDaNhan || (g.maGoi === goiDaNhan.maGoi && g.phan.so === goiDaNhan.phan.so));
     if (goi) goi.trangThai = 'DaNhan';
     const conHieuLuc = phien.duLieu.goi.filter((g) => g.trangThai !== 'Huy');
     for (const [pv, buoc] of Object.entries(PhienRaSoat.BUOC_CUA_PHAN_VIEC)) {

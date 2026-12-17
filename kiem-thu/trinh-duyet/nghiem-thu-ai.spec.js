@@ -221,3 +221,28 @@ test('[AC-08] dán sai câu trả lời: thông báo rõ, kết quả các bư�
   expect(tai.suggestedFilename()).toMatch(/\.docx$/u);
   await nguCanh.close();
 });
+
+test('[QĐ-43] dự thảo dài: “Sao chép và mở ChatGPT” chép gói rồi mở trang chủ AI không kèm dữ liệu; dán chung câu trả lời mọi phần một lần', async ({ browser }) => {
+  const cau = 'Ủy ban nhân dân phường Thử Nghiệm triển khai thực hiện nhiệm vụ phát triển văn hoá đọc trong cộng đồng dân cư, bảo đảm tiến độ, chất lượng và hiệu quả; huy động các nguồn lực xã hội hoá, phân công rõ trách nhiệm của từng cơ quan, đơn vị và cá nhân có liên quan.';
+  const cacDoan = [];
+  for (let k = 0; k < 330; k += 1) cacDoan.push(k % 15 === 0 ? { kieu: 'TieuDe1', noiDung: `I. NỘI DUNG PHẦN ${k / 15 + 1}` } : { kieu: 'Doan', noiDung: `${k}. ${cau}` });
+  const { nguCanh, trang, yeuCauNgoai } = await MoTrang(browser);
+  await TaoGoi(trang, await TepGia(cacDoan), { che: false });
+  const [cuaSo] = await Promise.all([trang.waitForEvent('popup'), trang.getByRole('button', { name: 'Sao chép và mở ChatGPT' }).click()]);
+  expect(cuaSo.url()).toMatch(/^(https:\/\/chatgpt\.com\/|about:blank|chrome-error:)/u);
+  expect(yeuCauNgoai.every((u) => u === 'https://chatgpt.com/')).toBe(true);
+  const goi = await trang.evaluate(() => navigator.clipboard.readText());
+  const mau = MauTraLoi(goi);
+  const tong = Number(mau.phan.split('/')[1]);
+  expect(tong).toBeGreaterThan(1);
+  await cuaSo.close();
+  await expect(trang.getByRole('button', { name: /^Sao chép gói/u })).toHaveClass(/nut-da-chep/u);
+  // Ghép câu trả lời của mọi phần, dán một lần
+  const traLoi = [];
+  for (let so = 1; so <= tong; so += 1) traLoi.push(`Phần ${so}:\n\`\`\`json\n${JSON.stringify({ maGoi: mau.maGoi, phan: `${so}/${tong}`, ketQua: {} })}\n\`\`\``);
+  await trang.locator('#cn-dan').fill(traLoi.join('\n\n'));
+  await trang.getByRole('button', { name: 'Nhận kết quả' }).click();
+  await expect(trang.locator('[role=status]').filter({ hasText: `${tong} phần` }).first()).toBeVisible();
+  await expect(trang.getByText('✓ Đã nhận đủ kết quả của AI.')).toBeVisible();
+  await nguCanh.close();
+});

@@ -3,6 +3,7 @@ import { LoiUngDung } from '../loi/LoiUngDung.js';
 import { CauHinhUngDung } from '../loi/CauHinhUngDung.js';
 import { TrinhBam } from '../cong/TrinhBam.js';
 import { TrinhDungLoiNhac } from '../tro-ly/TrinhDungLoiNhac.js';
+import { TrinhPhanTichKetQuaAI } from '../tro-ly/TrinhPhanTichKetQuaAI.js';
 import { BoSoanYeuCauAI } from '../nghiep-vu/ai/BoSoanYeuCauAI.js';
 import { BoTiepNhanKetQuaAI } from '../nghiep-vu/ai/BoTiepNhanKetQuaAI.js';
 import { BoCheDuLieuCaNhan } from '../nghiep-vu/ai/BoCheDuLieuCaNhan.js';
@@ -190,7 +191,7 @@ export class DichVuTroLy extends DichVuCoSo {
       });
       Object.assign(ra, { soSuaDoi: kq.soSuaDoi, soDeXuat: kq.soDeXuat, soMucChuyenDeXuat: kq.soMucChuyenDeXuat, soPhepTinh: kq.soPhepTinh });
       ra.canhBao.push(...kq.canhBao);
-      ra.conCho = BoTiepNhanKetQuaAI.DanhDauDaNhan(dt.phien, goi.maGoi);
+      ra.conCho = BoTiepNhanKetQuaAI.DanhDauDaNhan(dt.phien, goi);
     }
     if (cacLoi.length) {
       // Cảnh báo cho người dùng không dùng tên trường; chi tiết kỹ thuật chỉ nằm trong câu nhắc gửi AI (L-007)
@@ -208,7 +209,56 @@ export class DichVuTroLy extends DichVuCoSo {
 
   /** YeuCau {phienId|phienTongHopId, vanBanDan} → KetQuaNhap */
   NhapKetQua(yeuCau) {
-    return this.BocPhanHoi('DichVuTroLy.NhapKetQua', yeuCau, async () => this.NhanVaoPhien(await this.DocDoiTuong(yeuCau), yeuCau.vanBanDan));
+    return this.BocPhanHoi('DichVuTroLy.NhapKetQua', yeuCau, async () => {
+      const cacCauTraLoi = TrinhPhanTichKetQuaAI.TachCacCauTraLoi(yeuCau.vanBanDan);
+      if (cacCauTraLoi.length === 1) return this.NhanVaoPhien(await this.DocDoiTuong(yeuCau), yeuCau.vanBanDan);
+      return this.NhanNhieuCauTraLoi(yeuCau, cacCauTraLoi);
+    });
+  }
+
+  /**
+   * Nhiều câu trả lời dán chung một lần (QĐ-43): nhận lần lượt từng phần; phần nào lỗi thì ghi cảnh báo,
+   * các phần khác vẫn nhận. Không phần nào nhận được → báo lỗi của phần đầu. → KetQuaNhap (gộp, `cacPhan`)
+   */
+  async NhanNhieuCauTraLoi(yeuCau, cacCauTraLoi) {
+    const tong = DichVuTroLy.KetQuaGopRong();
+    let loiDau = null;
+    for (const cau of cacCauTraLoi) {
+      try {
+        DichVuTroLy.CongKetQua(tong, await this.NhanVaoPhien(await this.DocDoiTuong(yeuCau), cau));
+      } catch (loi) {
+        if (!(loi instanceof LoiUngDung)) throw loi;
+        loiDau = loiDau || loi;
+        let phan = null;
+        try { phan = String(TrinhPhanTichKetQuaAI.TachKhoiJson(cau).duLieu.phan || '') || null; } catch { /* không đọc được phần */ }
+        tong.soPhanLoi += 1;
+        tong.cacPhanLoi.push({ phan, thongDiep: loi.thongDiep, cauNhacSua: (loi.chiTiet && loi.chiTiet.cauNhacSua) || null });
+        tong.canhBao.push(`${phan ? `Phần ${phan}` : 'Một câu trả lời'} chưa nhận được: ${loi.thongDiep}`);
+      }
+    }
+    if (!tong.cacPhan.length) throw loiDau;
+    tong.phan = tong.cacPhan.join(', ');
+    return tong;
+  }
+
+  /** Kết quả gộp rỗng (gửi tự động, dán nhiều câu trả lời). */
+  static KetQuaGopRong() {
+    return { maGoi: null, phan: '', soSuaDoi: 0, soDeXuat: 0, soMucChuyenDeXuat: 0, canhBao: [], conCho: [], cacPhan: [], soPhanLoi: 0, cacPhanLoi: [] };
+  }
+
+  /** Cộng kết quả một phần vào kết quả gộp. */
+  static CongKetQua(tong, kq) {
+    tong.soSuaDoi += kq.soSuaDoi;
+    tong.soDeXuat += kq.soDeXuat;
+    tong.soMucChuyenDeXuat += kq.soMucChuyenDeXuat;
+    tong.canhBao.push(...kq.canhBao);
+    tong.conCho = kq.conCho;
+    tong.cacPhan.push(kq.phan);
+    tong.maGoi = kq.maGoi;
+    if (kq.cauNhacSua) tong.cauNhacSua = kq.cauNhacSua;
+    if (kq.coBangSoLieu !== undefined) tong.coBangSoLieu = kq.coBangSoLieu;
+    if (kq.coDuThao !== undefined) Object.assign(tong, { coDuThao: kq.coDuThao, soDoanDuThao: kq.soDoanDuThao });
+    return tong;
   }
 
   /** Claude trực tiếp (claude.ai): gửi lần lượt từng phần gói đang chờ. → KetQuaNhap (gộp) */
@@ -243,27 +293,18 @@ export class DichVuTroLy extends DichVuCoSo {
       if (!sanSang.sanSang) throw new LoiUngDung('E_TRO_LY_KHONG_KHA_DUNG', sanSang.lyDo);
       this.daHuyTuDong = false;
       const cacGoi = (await this.TaoGoiNoiBo(conLai)).filter((g) => g.trangThai === 'Cho');
-      const tong = { soSuaDoi: 0, soDeXuat: 0, soMucChuyenDeXuat: 0, canhBao: [], conCho: [], cacPhan: [] };
+      const tong = DichVuTroLy.KetQuaGopRong();
       const Bao = (giaiDoan, phan) => this.Phat('tien-do-ai', { giaiDoan, phan, tong: cacGoi.length, ten: truc.Ten });
       for (const [k, goi] of cacGoi.entries()) {
         if (this.daHuyTuDong) break;
         Bao('Gui', k + 1);
         const traLoi = await truc.HoiTrucTiep(goi);
         Bao('Nhan', k + 1);
-        const kq = await this.NhanVaoPhien(await this.DocDoiTuong(conLai), traLoi);
-        tong.soSuaDoi += kq.soSuaDoi;
-        tong.soDeXuat += kq.soDeXuat;
-        tong.soMucChuyenDeXuat += kq.soMucChuyenDeXuat;
-        tong.canhBao.push(...kq.canhBao);
-        tong.conCho = kq.conCho;
-        tong.cacPhan.push(kq.phan);
-        tong.maGoi = kq.maGoi;
-        if (kq.cauNhacSua) tong.cauNhacSua = kq.cauNhacSua;
-        if (kq.coBangSoLieu !== undefined) tong.coBangSoLieu = kq.coBangSoLieu;
-        if (kq.coDuThao !== undefined) Object.assign(tong, { coDuThao: kq.coDuThao, soDoanDuThao: kq.soDoanDuThao });
+        DichVuTroLy.CongKetQua(tong, await this.NhanVaoPhien(await this.DocDoiTuong(conLai), traLoi));
       }
       Bao('Xong', cacGoi.length);
       tong.daDung = this.daHuyTuDong;
+      tong.phan = tong.cacPhan.join(', ');
       return tong;
     });
   }

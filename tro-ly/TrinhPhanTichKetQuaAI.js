@@ -15,6 +15,38 @@ export class TrinhPhanTichKetQuaAI {
 
   static KIEU_DOAN_HOP_LE = ['TieuDe1', 'TieuDe2', 'Doan'];
 
+  /** Khối dữ liệu đặt trong cặp ``` (có hoặc không có tên ngôn ngữ). */
+  static MAU_KHOI_RAO = /```[ \t]*([A-Za-z]*)[ \t]*\r?\n([\s\S]*?)```/gu;
+
+  /**
+   * Tách chữ dán vào thành từng câu trả lời (QĐ-43): mỗi khối dữ liệu có `maGoi` mang cặp (mã gói, phần) riêng là một
+   * câu trả lời. Chỉ một khối, hoặc có khối trùng cặp (mã gói, phần) → trả nguyên chữ để `TachKhoiJson` xử lý như cũ.
+   * @param {string} vanBan
+   * @returns {string[]}
+   */
+  static TachCacCauTraLoi(vanBan) {
+    const T = TrinhPhanTichKetQuaAI;
+    const chu = String(vanBan || '');
+    const cacKhoi = [];
+    for (const m of chu.matchAll(T.MAU_KHOI_RAO)) {
+      const doc = T.ThuDoc(m[2].trim());
+      if (doc && T.CoMaGoi(doc.duLieu)) cacKhoi.push({ chu: m[0], duLieu: doc.duLieu });
+    }
+    if (!cacKhoi.length) {
+      for (let i = chu.indexOf('{'); i >= 0; i = chu.indexOf('{', i + 1)) {
+        const ung = T.CatDoiTuong(chu, i);
+        if (!ung || !ung.includes('maGoi')) continue;
+        const doc = T.ThuDoc(ung);
+        if (!doc || !T.CoMaGoi(doc.duLieu)) continue;
+        cacKhoi.push({ chu: ung, duLieu: doc.duLieu });
+        i += ung.length - 1;
+      }
+    }
+    const cacKhoa = cacKhoi.map((k) => `${k.duLieu.maGoi}|${String(k.duLieu.phan || '').replace(/\s+/gu, '')}`);
+    if (cacKhoi.length < 2 || new Set(cacKhoa).size !== cacKhoa.length) return [chu];
+    return cacKhoi.map((k) => k.chu);
+  }
+
   /** Kiểm "duThao" (phần việc SoanDanY) → {duThao|null, cacLoi}. */
   static KiemDuThao(ds) {
     const cacLoi = [];
@@ -74,7 +106,7 @@ export class TrinhPhanTichKetQuaAI {
     const chu = String(vanBan || '').replace(/^﻿/u, '');
     if (!chu.trim()) throw new LoiUngDung('E_KET_QUA_SAI_DINH_DANG', 'Chưa dán câu trả lời của AI.');
     const cacKhoi = [];
-    for (const m of chu.matchAll(/```[ \t]*([A-Za-z]*)[ \t]*\r?\n([\s\S]*?)```/gu)) {
+    for (const m of chu.matchAll(T.MAU_KHOI_RAO)) {
       const doc = T.ThuDoc(m[2].trim());
       if (doc && T.CoMaGoi(doc.duLieu)) cacKhoi.push(doc);
     }
