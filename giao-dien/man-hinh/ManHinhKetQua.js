@@ -41,7 +41,7 @@ export class ManHinhKetQua extends ManHinhCoSo {
           choAI ? DungPhanTu.Nut('Tiếp tục với AI', () => this.giaoDien.DiToi('CauNoi', { phienId: tt.phienId }), { lop: 'nut' }) : null,
           DungPhanTu.Nut('Tổng hợp số liệu vào dự thảo', () => this.giaoDien.DiToi('TongHop', { phienId: tt.phienId }), { lop: 'nut' }),
           DungPhanTu.Nut('Tải về', () => this.giaoDien.DiToi('TaiVe', { phienId: tt.phienId }), { lop: 'nut nut-nhan' }))),
-      ThanhPhanDaiBuoc.Ve(kq.trangThaiBuoc),
+      ThanhPhanDaiBuoc.Ve(kq.trangThaiBuoc, { gon: true }),
       DungPhanTu.Tao('div', { lop: 'hai-cot' }, this.cotVanBan, this.cotMuc),
     ];
   }
@@ -59,8 +59,25 @@ export class ManHinhKetQua extends ManHinhCoSo {
     DungPhanTu.Thay(this.cotVanBan, this.VeVanBan(mucChon));
     const choMay = this.kq.muc.filter((m) => m.nguonGoc === 'May' && m.trangThai === 'ChoDuyet').length;
     const choAI = this.kq.muc.filter((m) => m.nguonGoc === 'AI' && m.trangThai === 'ChoDuyet').length;
+    const DoiLoc = (bl) => { this.boLoc = bl; this.chiSoChon = 0; this.VeHaiCot(); };
+    const tong = this.kq.muc.length;
+    const daDuyet = this.kq.muc.filter((m) => m.trangThai !== 'ChoDuyet').length;
+    const thanh = DungPhanTu.Tao('span');
+    thanh.style.setProperty('width', `${tong ? Math.round((daDuyet / tong) * 100) : 100}%`);
+    // Phần lọc chi tiết mở sẵn khi bộ lọc đang dùng không phải lọc nhanh; giữ trạng thái đóng/mở qua các lần vẽ lại
+    if (!ThanhPhanBoLoc.LaLocNhanh(this.boLoc)) this.moLocChiTiet = true;
+    const locChiTiet = DungPhanTu.Tao('details', { lop: 'loc-chi-tiet', open: this.moLocChiTiet ? true : null },
+      DungPhanTu.Tao('summary', null, 'Lọc chi tiết (loại, trạng thái, nguồn, nhóm, mức)'),
+      ThanhPhanBoLoc.Ve(this.kq.muc, this.boLoc, DoiLoc));
+    locChiTiet.addEventListener('toggle', () => { this.moLocChiTiet = locChiTiet.open; });
     DungPhanTu.Thay(this.cotMuc,
-      ThanhPhanBoLoc.Ve(this.kq.muc, this.boLoc, (bl) => { this.boLoc = bl; this.chiSoChon = 0; this.VeHaiCot(); }),
+      tong ? DungPhanTu.Tao('div', { lop: 'tien-do-duyet' },
+        DungPhanTu.Tao('div', { lop: 'tien-do-duyet-chu' },
+          DungPhanTu.Tao('strong', null, `Đã duyệt ${daDuyet}/${tong}`),
+          DungPhanTu.Tao('span', { lop: 'chu-phu' }, daDuyet === tong ? 'Xong – có thể tải về' : `${tong - daDuyet} mục chờ duyệt`)),
+        DungPhanTu.Tao('div', { lop: 'tien-do', role: 'progressbar', ariaLabel: 'Tiến độ duyệt', ariaValuemin: '0', ariaValuemax: String(tong), ariaValuenow: String(daDuyet) }, thanh)) : null,
+      ThanhPhanBoLoc.VeNhanh(this.kq.muc, this.boLoc, DoiLoc),
+      locChiTiet,
       DungPhanTu.Tao('div', { lop: 'hang-nut' },
         choMay ? DungPhanTu.Nut(`Chấp nhận ${choMay} mục của máy đang chờ`, () => this.HangLoat({ nguonGoc: 'May', trangThai: 'ChoDuyet' }, 'ChapNhan'), { lop: 'nut nut-nho' }) : null,
         choAI ? DungPhanTu.Nut(`Chấp nhận ${choAI} mục của AI`, () => this.HangLoat({ nguonGoc: 'AI', trangThai: 'ChoDuyet' }, 'ChapNhan'), { lop: 'nut nut-nho' }) : null,

@@ -25,11 +25,11 @@ export class ThanhPhanDaiBuoc {
 
   /**
    * @param {Record<string,string>|null} trangThaiBuoc null: chỉ giới thiệu, không trạng thái
-   * @param {{vuaXong?:string|null}} [tuyChon] bước vừa xong (hoạt cảnh đánh dấu)
+   * @param {{vuaXong?:string|null, gon?:boolean}} [tuyChon] bước vừa xong (hoạt cảnh đánh dấu); `gon`: dải thấp, một hàng (màn Kết quả)
    * @returns {HTMLElement}
    */
-  static Ve(trangThaiBuoc = null, { vuaXong = null } = {}) {
-    return DungPhanTu.Tao('ol', { lop: 'dai-buoc', ariaLabel: 'Phiếu xử lý 7 bước' },
+  static Ve(trangThaiBuoc = null, { vuaXong = null, gon = false } = {}) {
+    return DungPhanTu.Tao('ol', { lop: ['dai-buoc', gon && 'dai-buoc-gon'], ariaLabel: 'Phiếu xử lý 7 bước' },
       ThanhPhanDaiBuoc.CAC_BUOC.map(([ma, ten, mo], k) => {
         const tt = trangThaiBuoc ? trangThaiBuoc[ma] : null;
         return DungPhanTu.Tao('li', { lop: ['o-buoc', tt ? `o-buoc-${tt}` : null, ma === vuaXong ? 'vua-xong' : null], ariaCurrent: tt === 'DangChay' ? 'step' : null },

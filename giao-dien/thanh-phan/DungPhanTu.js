@@ -9,6 +9,7 @@ export class DungPhanTu {
   static SU_KIEN = new Map([
     ['khiBam', 'click'], ['khiDoi', 'change'], ['khiNhap', 'input'], ['khiPhim', 'keydown'], ['khiDan', 'paste'],
     ['khiGui', 'submit'], ['khiKeoVao', 'dragenter'], ['khiKeoQua', 'dragover'], ['khiKeoRa', 'dragleave'], ['khiTha', 'drop'],
+    ['khiKeoBatDau', 'dragstart'], ['khiKeoXong', 'dragend'],
   ]);
 
   static TenThuocTinh(khoa) {
