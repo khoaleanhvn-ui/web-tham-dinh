@@ -3,6 +3,18 @@ export class DinhDangND30 {
   /** Lề phiếu trình (mm): trên, dưới, trái, phải. */
   static LE_MM = Object.freeze({ tren: 20, duoi: 20, trai: 30, phai: 15 });
 
+  /** Lề chuẩn khi tự căn chỉnh dự thảo (mm) – trong khoảng Phụ lục I NĐ 30, theo yêu cầu đơn vị (QĐ-49). */
+  static LE_VAN_BAN_MM = Object.freeze({ tren: 20, duoi: 20, trai: 30, phai: 20 });
+
+  /** Khổ A4 210×297 mm (twip). */
+  static KHO_A4_TWIP = Object.freeze({ rong: 11906, cao: 16838 });
+
+  /** Lùi đầu dòng khi căn chỉnh: 1 cm (NĐ 30: từ 1 cm đến 1,27 cm). */
+  static THUT_DONG_DAU_TWIP = 567;
+
+  /** Khoảng cách giữa các đoạn tối thiểu 6 pt (twip). */
+  static CACH_DOAN_TOI_THIEU_TWIP = 120;
+
   /** @returns {{tren:number, duoi:number, trai:number, phai:number}} */
   static LayThongSoLe() {
     return { ...DinhDangND30.LE_MM };

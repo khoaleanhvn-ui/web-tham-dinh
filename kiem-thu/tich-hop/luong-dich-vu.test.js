@@ -7,6 +7,7 @@ import { DongHoGia } from '../gia/DongHoGia.js';
 import { BoSinhMaGia } from '../gia/BoSinhMaGia.js';
 import { TaiXuongGia } from '../gia/TaiXuongGia.js';
 import { TaiLieuDocx } from '../../van-ban/TaiLieuDocx.js';
+import { NutXml } from '../../van-ban/NutXml.js';
 import { TroLyClaudeTrenClaudeAi } from '../../tro-ly/TroLyClaudeTrenClaudeAi.js';
 import { TrinhPhanTichKetQuaAI } from '../../tro-ly/TrinhPhanTichKetQuaAI.js';
 
@@ -45,6 +46,10 @@ test('luồng U1 qua tầng Dịch vụ: tạo phiên → chạy bước → gó
   assert.equal(kq1.duLieu.trangThaiBuoc.TheThuc, 'DaXong');
   assert.equal(kq1.duLieu.trangThaiBuoc.NoiDung, 'ChoAI');
   assert.ok(kq1.duLieu.muc.filter((m) => m.nguonGoc === 'May').length > 0);
+  // [QĐ-49] bước Thể thức sinh mục tự căn chỉnh (đã chấp nhận, không cần AI)
+  const canChinh = kq1.duLieu.muc.filter((m) => m.buoc === 'TheThuc' && m.duLieu.dinhDang);
+  assert.deepEqual(canChinh.map((m) => m.duLieu.dinhDang).sort(), ['canDeu', 'thutDauDong']);
+  assert.ok(canChinh.every((m) => m.loai === 'sua_doi' && m.trangThai === 'DaChapNhan' && m.duLieu.doan === null));
 
   const chuaXacNhan = await troLy.TaoGoiLenh({ phienId });
   assert.equal(chuaXacNhan.loi.ma, 'E_CHUA_XAC_NHAN_PHAM_VI');
@@ -85,6 +90,7 @@ test('luồng U1 qua tầng Dịch vụ: tạo phiên → chạy bước → gó
   assert.equal(banSua.duLieu.tenTep, 'du-thao_ban-sua.docx');
   const taiLieu = await TaiLieuDocx.Mo(taiXuong.LayTep('du-thao_ban-sua.docx').nhiPhan);
   assert.ok(taiLieu.TrichVanBan().length > 28);
+  assert.ok(NutXml.HauDue(taiLieu.LayThan(), 'pPrChange').length >= 9, '[QĐ-49] căn chỉnh thể thức ghi có theo dõi');
 
   const phieu = await raSoat.XuatTep({ phienId, loai: 'PhieuTrinh' });
   assert.equal(phieu.ok, true, JSON.stringify(phieu.loi));

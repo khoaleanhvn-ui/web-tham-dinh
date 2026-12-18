@@ -1,6 +1,7 @@
 import { BuocXuLy } from './BuocXuLy.js';
 import { BoKiemTraTuDong } from '../kiem-tra/BoKiemTraTuDong.js';
 import { BoNhanDienVanBan } from '../kiem-tra/BoNhanDienVanBan.js';
+import { TrinhCanChinhTheThuc } from '../../van-ban/TrinhCanChinhTheThuc.js';
 import { LoiUngDung } from '../../loi/LoiUngDung.js';
 
 /** Bước 1: nhận diện văn bản (Đảng, mật – kể cả đầu, chân trang), loại văn bản; chạy bộ dò máy một lần. */
@@ -34,6 +35,8 @@ export class BuocTiepNhan extends BuocXuLy {
     if (loai.trichYeu) phien.duLieu.vanBan.trich_yeu = loai.trichYeu;
     const mayKiem = await new BoKiemTraTuDong(cauHinh).ChayTatCa(taiLieu);
     phien.duLieu.mayKiem = mayKiem;
+    // Đo thể thức tự căn chỉnh được (QĐ-49) – dùng ở bước Thể thức, không cần mở lại tệp
+    phien.duLieu.dinhDangNd30 = await TrinhCanChinhTheThuc.Do(taiLieu);
     const canhBao = [...mayKiem.canh_bao];
     if (!loai.loai) canhBao.push('Chưa nhận ra tên loại văn bản ở đầu văn bản – kiểm tra nội dung theo danh mục chung.');
     phien.duLieu.canhBao = canhBao;

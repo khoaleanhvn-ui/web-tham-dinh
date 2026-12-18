@@ -3,6 +3,7 @@ import { NutXml } from './NutXml.js';
 import { TrinhSuaDoiTheoDoi } from './TrinhSuaDoiTheoDoi.js';
 import { TrinhChuThich } from './TrinhChuThich.js';
 import { TrinhTrangTheoDoi } from './TrinhTrangTheoDoi.js';
+import { TrinhCanChinhTheThuc } from './TrinhCanChinhTheThuc.js';
 import { LoiUngDung } from '../loi/LoiUngDung.js';
 
 /**
@@ -23,7 +24,18 @@ export class TrinhTaoBanSua {
       const goc = taiLieu.LayDanhSachDoan().map((d) => d.LayChu());
       const nhatKy = { goc, moTa: new Map(), loi: [] };
       const chuThich = await new TrinhChuThich({ tacGia: tuyChon.tacGia, ngay: tuyChon.ngay }).GanChuThich(taiLieu, ketQua.de_xuat || [], nhatKy);
-      const sua = new TrinhSuaDoiTheoDoi({ tacGia: tuyChon.tacGia, ngay: tuyChon.ngay }).ApDung(taiLieu, ketQua.sua_doi || [], nhatKy);
+      // Mục căn chỉnh thể thức (QĐ-49) không sửa chữ: tách khỏi chỗ sửa chữ, áp dụng thành thay đổi định dạng có theo dõi
+      const dinhDang = (ketQua.sua_doi || []).filter((s) => TrinhCanChinhTheThuc.CAC_LOAI.includes(s.dinhDang));
+      const suaChu = (ketQua.sua_doi || []).filter((s) => !dinhDang.includes(s));
+      const sua = new TrinhSuaDoiTheoDoi({ tacGia: tuyChon.tacGia, ngay: tuyChon.ngay }).ApDung(taiLieu, suaChu, nhatKy);
+      if (dinhDang.length) {
+        await TrinhCanChinhTheThuc.ApDung(taiLieu, dinhDang.map((s) => s.dinhDang), { theoDoi: true, tacGia: tuyChon.tacGia, ngay: tuyChon.ngay });
+        for (const s of dinhDang) {
+          nhatKy.moTa.set(`s:${s.id}`, s.vi_tri_mo_ta || 'Toàn văn bản');
+          sua.cacMaDaApDung.push(s.id);
+        }
+        sua.soSua += dinhDang.length;
+      }
       if (!tuyChon.khongPhuLuc) {
         new TrinhTrangTheoDoi().ThemTrang(taiLieu, TrinhTrangTheoDoi.LapDongBang(ketQua, nhatKy.moTa, tuyChon.gopNhomNho || []));
       }
@@ -88,6 +100,10 @@ export class TrinhTaoBanSua {
       if (!cha) continue;
       while (ins.firstChild) cha.insertBefore(ins.firstChild, ins);
       cha.removeChild(ins);
+    }
+    // Chấp nhận thay đổi định dạng: bỏ bản ghi định dạng cũ
+    for (const ten of ['pPrChange', 'sectPrChange', 'rPrChange']) {
+      for (const el of NutXml.HauDue(than, ten)) if (el.parentNode) el.parentNode.removeChild(el);
     }
     taiLieu.DanhDauDaSua();
   }

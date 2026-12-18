@@ -24,7 +24,12 @@ export class ThanhPhanMucRaSoat {
   static Ve(muc, { dangChon, khiChon, khiHanhDong }) {
     const d = muc.duLieu;
     const laSua = muc.loai === 'sua_doi';
-    const noiDung = laSua
+    // Mục căn chỉnh thể thức (QĐ-49): mô tả hiện trạng và cách sửa, không gạch chữ
+    const noiDung = laSua && d.dinhDang
+      ? DungPhanTu.Tao('div', { lop: 'muc-noi-dung' },
+        DungPhanTu.Tao('p', null, DungPhanTu.Tao('strong', null, 'Hiện tại: '), d.cu),
+        DungPhanTu.Tao('p', null, DungPhanTu.Tao('strong', null, 'Sửa thành: '), d.moi))
+      : laSua
       ? DungPhanTu.Tao('p', { lop: 'muc-noi-dung' },
         d.cu ? DungPhanTu.Tao('span', { lop: 'chu-cu' }, d.cu) : DungPhanTu.Tao('span', { lop: 'muc-phu' }, `(chèn sau “${d.chen_sau || ''}”)`),
         ' → ', DungPhanTu.Tao('span', { lop: 'cho-sua' }, d.moi === '' ? '(xoá)' : d.moi))
@@ -47,7 +52,7 @@ export class ThanhPhanMucRaSoat {
       khiBam: (e) => { if (!e.target.closest('button')) khiChon(); },
     },
     DungPhanTu.Tao('div', { lop: 'muc-dau' },
-      DungPhanTu.Tao('span', { lop: ['nhan', laSua ? 'nhan-da-sua' : 'nhan-de-xuat'] }, laSua ? '✓ Sửa' : '◆ Đề xuất'),
+      DungPhanTu.Tao('span', { lop: ['nhan', laSua ? 'nhan-da-sua' : 'nhan-de-xuat'] }, laSua ? (d.dinhDang ? '✓ Căn chỉnh' : '✓ Sửa') : '◆ Đề xuất'),
       !laSua ? ThanhPhanMucRaSoat.NhanMucDo(d.muc_do) : null,
       DungPhanTu.Tao('span', { lop: 'nhan' }, d.nhom || ''),
       DungPhanTu.Tao('span', { lop: 'nhan nhan-nguon' }, ThanhPhanMucRaSoat.NGUON_GOC[muc.nguonGoc] || muc.nguonGoc),
@@ -59,6 +64,7 @@ export class ThanhPhanMucRaSoat {
       apDungDuoc ? DungPhanTu.Nut('Áp dụng vào văn bản', () => khiHanhDong('ApDung'), { lop: 'nut nut-nho nut-chinh', ariaLabel: `Áp dụng đề xuất ${muc.id} vào văn bản` }) : null,
       DungPhanTu.Nut(coChoDuyet ? 'Chấp nhận' : 'Đã chấp nhận', () => khiHanhDong('ChapNhan'), { lop: coChoDuyet && !apDungDuoc ? 'nut nut-nho nut-chinh' : 'nut nut-nho', tatDi: !coChoDuyet, ariaLabel: `Chấp nhận mục ${muc.id}` }),
       DungPhanTu.Nut(muc.trangThai === 'Bo' ? 'Đã bỏ' : 'Bỏ', () => khiHanhDong('Bo'), { lop: 'nut nut-nho', tatDi: muc.trangThai === 'Bo', ariaLabel: `Bỏ mục ${muc.id}` }),
-      DungPhanTu.Nut('Sửa lại', () => khiHanhDong('SuaNoiDung'), { lop: 'nut nut-nho', ariaLabel: `Sửa lại mục ${muc.id}` })));
+      // Mục căn chỉnh thể thức (QĐ-49) không có chữ để sửa lại
+      d.dinhDang ? null : DungPhanTu.Nut('Sửa lại', () => khiHanhDong('SuaNoiDung'), { lop: 'nut nut-nho', ariaLabel: `Sửa lại mục ${muc.id}` })));
   }
 }
